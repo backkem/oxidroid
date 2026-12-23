@@ -1,0 +1,27 @@
+[package]
+name = "oxidroid-framework"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+# What is made from the API lists of the Android Open Source Project is under Apache 2.0 alone.
+license = "(MIT OR Apache-2.0) AND Apache-2.0"
+publish.workspace = true
+description = "Typed bindings to classes of Android's framework, written by oxidroid-bindgen from the API signature files of Android's source tree and bind.list"
+
+[lib]
+bench = false
+
+[dependencies]
+oxidroid-jni = { path = "../oxidroid-jni" }
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+# For whoever builds an app of it (`oxidroid-build`): which classes hand Android's calls to Rust, and what goes along.
+[package.metadata.oxidroid]
+notices = ["NOTICE", "LICENSE-APACHE"]
+forwarders = "src/forwarders.txt"

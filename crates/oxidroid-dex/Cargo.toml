@@ -1,0 +1,11 @@
+[package]
+name = "oxidroid-dex"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "A DEX file written from a description of its classes and their bytecode, with no Java and no dexer"
+
+[lints.rust]
+unsafe_code = "forbid"

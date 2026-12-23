@@ -1,0 +1,30 @@
+# Android development in pure Rust: libraries for an app (`crates/`), the tool that builds, packs,
+# signs and checks one (`crates/oxidroid-build`), and apps to begin from (`examples/`).
+[workspace]
+resolver = "3"
+members = ["crates/*", "examples/*", "xtask"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# What signs and packs an app does so in a build for development too: a hash over tens of megabytes.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+# The examples': an app is one library, which holds all it needs and nothing else.
+[profile.release]
+panic = "abort"
+lto = true
+codegen-units = 1
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"

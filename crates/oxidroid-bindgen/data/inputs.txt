@@ -1,0 +1,43 @@
+# What the model is cut from (`oxidroid-bindgen model`): one input a line.
+#
+#   api LEVEL FILE SHA256 URL   an API signature file of Android's source tree, at the release tag of
+#                               that level; a file of the highest level gives the facts, the older
+#                               ones only since when each is there
+#   licence FILE SHA256 URL     the file of the same project and revision that states its licence
+#   by-hand FILE                beside this file: written by hand, of every level
+#
+# FILE is the name the file has where it was put (outside the tree); a build result (prebuilts/), a
+# file of no source tree, libcore's and one of another content are refused.
+#
+# Connectivity's texts state no licence themselves, and its project has no NOTICE and no LICENSE. What the
+# licence rests on is the build file of the directory that holds api/: Apache 2.0 at its head, and as the
+# default licence of its package ("Android-Apache-2.0"), at each of the six revisions.
+api 34 fb-34.txt d1a4839312bf93d6dbef8ff1615875507129459dd50b06a2c78733c7a0809efb https://android.googlesource.com/platform/frameworks/base/+/299fe6f5d6fc6f1af7c3411dcf4e5efdf7217368/core/api/current.txt
+api 35 fb-35.txt a07b0a1df1b7aeeb42fd8859c07b5627ff4f7930948771ee545b004f46e73c6e https://android.googlesource.com/platform/frameworks/base/+/4e43ad12e1b211f15152e9c5b16b0fe88e6b93f3/core/api/current.txt
+api 36 fb-36.txt 1f84aa28d5e59cd4b24087032bdd6880d87570dda64a8a6474817fb043b39b16 https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/core/api/current.txt
+api 36.1 fb-36.1.txt 822ca8d406f1d5f35ac5115fa673c13723aab1d5941b117627cbea25e75b3c48 https://android.googlesource.com/platform/frameworks/base/+/45034f0663f960d9ee5fb0a101a4732b71f6e2f4/core/api/current.txt
+api 37 fb-37.txt 116c793ecd67c793fe3d51c0cbfa158dff2e7f2d8defcd1b9fc60d829547e18a https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/core/api/current.txt
+api 37.2 fb-37.2.txt f79a4cbb2859e5a3c259bf79c4b55b9a1bc300d4fefbcbebd69f209154be2885 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/api/current.txt
+api 37 telecom-37.txt 3b7010d92bc01d972f15788516e6b66da3a9930b3f70bffc5d5b73d78e83930e https://android.googlesource.com/platform/packages/modules/Telephony/+/d83f23a96fbe6d68942d8d7245dbd3db91e9c711/telecom/framework/api/current.txt
+api 37.2 telecom-37.2.txt c26fe169f56c6c412b746f6d8c14f3b7be4024fdacfe4e25961064604d8e490c https://android.googlesource.com/platform/packages/modules/Telephony/+/6cd5c73a2abaa1d246a23e3ed1fcab4c3707b051/telecom/framework/api/current.txt
+api 34 connectivity-34.txt 0f5eac1041b6af18f23c089152ba03ca3283db7a6003caa4ebfd865f4ebbc227 https://android.googlesource.com/platform/packages/modules/Connectivity/+/bd692130a596b4e9bc1ea6778db72c423bb8ab6f/framework/api/current.txt
+api 35 connectivity-35.txt 26bf1910035039b20ac6031ce143f3d1727a74973911305131de75eec30b90d1 https://android.googlesource.com/platform/packages/modules/Connectivity/+/355670c19612b43b73d496fee4b4fc7d4c13bf01/framework/api/current.txt
+api 36 connectivity-36.txt d5a8d26c8172e43258b709ca7b63ad3ed7bcb2d2c81fb188a1a6011c61d9c1a7 https://android.googlesource.com/platform/packages/modules/Connectivity/+/627eb3c63e7c7cb3cb9f8ea319e4bb1676079c3a/framework/api/current.txt
+api 36.1 connectivity-36.1.txt d5a8d26c8172e43258b709ca7b63ad3ed7bcb2d2c81fb188a1a6011c61d9c1a7 https://android.googlesource.com/platform/packages/modules/Connectivity/+/f930245ec39a510f37a9a7dfaded96d287491a61/framework/api/current.txt
+api 37 connectivity-37.txt 06554749e890673f9806bae8049a9494cb8d38f20dbb2c603ccf7a520be1934a https://android.googlesource.com/platform/packages/modules/Connectivity/+/347fbd34b368d19f0d87e908ea101eed3601a731/framework/api/current.txt
+api 37.2 connectivity-37.2.txt 78915bbd4e9632587e0772c268e73dca804d9795613c079f5fbdb9fe392493bc https://android.googlesource.com/platform/packages/modules/Connectivity/+/0aadd7d299818ab59e0b8e231dd280e5bf214e2e/framework/api/current.txt
+licence fb-34-NOTICE cf4dd7cea5b6bcd2622ddd3529b3c74d16ba2b4db444575bc6f5c33f8a960530 https://android.googlesource.com/platform/frameworks/base/+/299fe6f5d6fc6f1af7c3411dcf4e5efdf7217368/NOTICE
+licence fb-35-NOTICE cf4dd7cea5b6bcd2622ddd3529b3c74d16ba2b4db444575bc6f5c33f8a960530 https://android.googlesource.com/platform/frameworks/base/+/4e43ad12e1b211f15152e9c5b16b0fe88e6b93f3/NOTICE
+licence fb-36-NOTICE cf4dd7cea5b6bcd2622ddd3529b3c74d16ba2b4db444575bc6f5c33f8a960530 https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/NOTICE
+licence fb-36.1-NOTICE cf4dd7cea5b6bcd2622ddd3529b3c74d16ba2b4db444575bc6f5c33f8a960530 https://android.googlesource.com/platform/frameworks/base/+/45034f0663f960d9ee5fb0a101a4732b71f6e2f4/NOTICE
+licence fb-37-NOTICE cf4dd7cea5b6bcd2622ddd3529b3c74d16ba2b4db444575bc6f5c33f8a960530 https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/NOTICE
+licence fb-37.2-NOTICE cf4dd7cea5b6bcd2622ddd3529b3c74d16ba2b4db444575bc6f5c33f8a960530 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/NOTICE
+licence telecom-37-Android.bp 4d4e9139f84e020c567d7c322be7179d4d6a73e29828bdaf3d124497e044def7 https://android.googlesource.com/platform/packages/modules/Telephony/+/d83f23a96fbe6d68942d8d7245dbd3db91e9c711/telecom/framework/Android.bp
+licence telecom-37.2-Android.bp be47b4c5d831ba847f70ff7196a0f7f3cf176cda4346142b72ed6cc57de4809a https://android.googlesource.com/platform/packages/modules/Telephony/+/6cd5c73a2abaa1d246a23e3ed1fcab4c3707b051/telecom/framework/Android.bp
+licence connectivity-34-Android.bp 32d25d9206751fde9504793357790a0a65475ee5ea327ac2e9757b6c76618386 https://android.googlesource.com/platform/packages/modules/Connectivity/+/bd692130a596b4e9bc1ea6778db72c423bb8ab6f/framework/Android.bp
+licence connectivity-35-Android.bp 2183486cfa95fa16bcaf7e289f747f1a3adce2534978ef50841e321cd7b2ee9b https://android.googlesource.com/platform/packages/modules/Connectivity/+/355670c19612b43b73d496fee4b4fc7d4c13bf01/framework/Android.bp
+licence connectivity-36-Android.bp be388d2f86427a001796b469898a6baa1ef4f221f1cd668b3dcdabbc4fa98b42 https://android.googlesource.com/platform/packages/modules/Connectivity/+/627eb3c63e7c7cb3cb9f8ea319e4bb1676079c3a/framework/Android.bp
+licence connectivity-36.1-Android.bp 943e7931de7046f034c9129850694e47062a491009bc8f28cecc89641baaeac0 https://android.googlesource.com/platform/packages/modules/Connectivity/+/f930245ec39a510f37a9a7dfaded96d287491a61/framework/Android.bp
+licence connectivity-37-Android.bp c849c61254d23ebc906de5ff850307ad2a224b6314546567db7851ddc413110f https://android.googlesource.com/platform/packages/modules/Connectivity/+/347fbd34b368d19f0d87e908ea101eed3601a731/framework/Android.bp
+licence connectivity-37.2-Android.bp 4e8a29f1b7c452dd7c621da02b343d5256502796025d579c4fe511fc3408f194 https://android.googlesource.com/platform/packages/modules/Connectivity/+/0aadd7d299818ab59e0b8e231dd280e5bf214e2e/framework/Android.bp
+by-hand java.txt

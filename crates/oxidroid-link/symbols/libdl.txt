@@ -1,0 +1,13 @@
+# libdl.so's symbols for an app: NAME [LEVEL] [var]. Cut from libdl.map.txt by `cargo xtask symbols`.
+__cfi_shadow_size 27
+__cfi_slowpath 27
+__cfi_slowpath_diag 27
+android_dlopen_ext
+android_get_application_target_sdk_version 24
+dl_iterate_phdr
+dladdr
+dlclose
+dlerror
+dlopen
+dlsym
+dlvsym 24

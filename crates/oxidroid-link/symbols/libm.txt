@@ -1,0 +1,288 @@
+# libm.so's symbols for an app: NAME [LEVEL] [var]. Cut from libm.map.txt by `cargo xtask symbols`.
+__fe_dfl_env var
+__signbit
+__signbitf
+__signbitl
+acos
+acosf
+acosh
+acoshf
+acoshl
+acosl
+asin
+asinf
+asinh
+asinhf
+asinhl
+asinl
+atan
+atan2
+atan2f
+atan2l
+atanf
+atanh
+atanhf
+atanhl
+atanl
+cabs 23
+cabsf 23
+cabsl 23
+cacos 23
+cacosf 23
+cacosh 23
+cacoshf 23
+cacoshl 26
+cacosl 26
+carg 23
+cargf 23
+cargl 23
+casin 23
+casinf 23
+casinh 23
+casinhf 23
+casinhl 26
+casinl 26
+catan 23
+catanf 23
+catanh 23
+catanhf 23
+catanhl 26
+catanl 26
+cbrt
+cbrtf
+cbrtl
+ccos 23
+ccosf 23
+ccosh 23
+ccoshf 23
+ccoshl 26
+ccosl 26
+ceil
+ceilf
+ceill
+cexp 23
+cexpf 23
+cexpl 26
+cimag 23
+cimagf 23
+cimagl 23
+clog 26
+clogf 26
+clogl 26
+conj 23
+conjf 23
+conjl 23
+copysign
+copysignf
+copysignl
+cos
+cosf
+cosh
+coshf
+coshl
+cosl
+cpow 26
+cpowf 26
+cpowl 26
+cproj 23
+cprojf 23
+cprojl 23
+creal 23
+crealf 23
+creall 23
+csin 23
+csinf 23
+csinh 23
+csinhf 23
+csinhl 26
+csinl 26
+csqrt 23
+csqrtf 23
+csqrtl 23
+ctan 23
+ctanf 23
+ctanh 23
+ctanhf 23
+ctanhl 26
+ctanl 26
+drem
+dremf
+erf
+erfc
+erfcf
+erfcl
+erff
+erfl
+exp
+exp10f 38
+exp2
+exp2f
+exp2l
+expf
+expl
+expm1
+expm1f
+expm1l
+fabs
+fabsf
+fabsl
+fdim
+fdimf
+fdiml
+feclearexcept
+fedisableexcept
+feenableexcept
+fegetenv
+fegetexcept
+fegetexceptflag
+fegetround
+feholdexcept
+feraiseexcept
+fesetenv
+fesetexceptflag
+fesetround
+fetestexcept
+feupdateenv
+finite
+finitef
+floor
+floorf
+floorl
+fma
+fmaf
+fmal
+fmax
+fmaxf
+fmaxl
+fmin
+fminf
+fminl
+fmod
+fmodf
+fmodl
+frexp
+frexpf
+frexpl
+gamma
+gamma_r
+gammaf
+gammaf_r
+hypot
+hypotf
+hypotl
+ilogb
+ilogbf
+ilogbl
+j0
+j0f
+j1
+j1f
+jn
+jnf
+ldexpf
+ldexpl
+lgamma
+lgamma_r
+lgammaf
+lgammaf_r
+lgammal
+lgammal_r 23
+llrint
+llrintf
+llrintl
+llround
+llroundf
+llroundl
+log
+log10
+log10f
+log10l
+log1p
+log1pf
+log1pl
+log2
+log2f
+log2l
+logb
+logbf
+logbl
+logf
+logl
+lrint
+lrintf
+lrintl
+lround
+lroundf
+lroundl
+modf
+modff
+modfl
+nan
+nanf
+nanl
+nearbyint
+nearbyintf
+nearbyintl
+nextafter
+nextafterf
+nextafterl
+nexttoward
+nexttowardf
+nexttowardl
+pow
+powf
+powl
+remainder
+remainderf
+remainderl
+remquo
+remquof
+remquol
+rint
+rintf
+rintl
+round
+roundf
+roundl
+scalb
+scalbf
+scalbln
+scalblnf
+scalblnl
+scalbn
+scalbnf
+scalbnl
+signgam var
+significand
+significandf
+significandl
+sin
+sincos
+sincosf
+sincosl
+sinf
+sinh
+sinhf
+sinhl
+sinl
+sqrt
+sqrtf
+sqrtl
+tan
+tanf
+tanh
+tanhf
+tanhl
+tanl
+tgamma
+tgammaf
+tgammal
+trunc
+truncf
+truncl
+y0
+y0f
+y1
+y1f
+yn
+ynf

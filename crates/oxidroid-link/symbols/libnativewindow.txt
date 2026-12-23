@@ -1,0 +1,34 @@
+# libnativewindow.so's symbols for an app: NAME [LEVEL] [var]. Cut from libnativewindow.map.txt by `cargo xtask symbols`.
+AHardwareBuffer_acquire
+AHardwareBuffer_allocate
+AHardwareBuffer_describe
+AHardwareBuffer_getId 31
+AHardwareBuffer_isSupported 29
+AHardwareBuffer_lock
+AHardwareBuffer_lockAndGetInfo 29
+AHardwareBuffer_lockPlanes 29
+AHardwareBuffer_readFromParcel 34
+AHardwareBuffer_recvHandleFromUnixSocket
+AHardwareBuffer_release
+AHardwareBuffer_sendHandleToUnixSocket
+AHardwareBuffer_unlock
+AHardwareBuffer_writeToParcel 34
+ANativeWindow_acquire
+ANativeWindow_getBuffersDataSpace 28
+ANativeWindow_getBuffersDefaultDataSpace 34
+ANativeWindow_getFormat
+ANativeWindow_getHeight
+ANativeWindow_getWidth
+ANativeWindow_isProducerThrottlingEnabled 37
+ANativeWindow_lock
+ANativeWindow_readFromParcel 34
+ANativeWindow_release
+ANativeWindow_setBuffersDataSpace 28
+ANativeWindow_setBuffersGeometry
+ANativeWindow_setBuffersTransform
+ANativeWindow_setFrameRate 30
+ANativeWindow_setFrameRateWithChangeStrategy 31
+ANativeWindow_setProducerThrottlingEnabled 37
+ANativeWindow_tryAllocateBuffers 30
+ANativeWindow_unlockAndPost
+ANativeWindow_writeToParcel 34

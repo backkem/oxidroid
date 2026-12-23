@@ -1,0 +1,94 @@
+// The few items of the Java language's own library (java.*) that the bindings use, written by hand
+// for this project from what the Java SE API documentation and the JNI specification state publicly:
+// names, types and declared exceptions. Nothing here is taken from a file of Android's: its java.*
+// is libcore's, whose LICENSE is the GNU General Public License, version 2, with the Classpath
+// exception. In the form of the signature text, with only the supertypes and members the bindings
+// need. An interface that Rust implements (`Runnable`, `Consumer`) is said with every method its
+// implementer must give; `List` and `Collection`, which Rust only calls, are not. All of it is of
+// Java 8 or before, so of every API level the bindings are for (34 and up). An item more is written
+// here by hand, never copied from libcore's list.
+package java.io {
+
+  public interface Closeable extends java.lang.AutoCloseable {
+  }
+
+  public class File {
+    method @NonNull public String getPath();
+  }
+
+  public class IOException extends java.lang.Exception {
+  }
+
+  public abstract class InputStream implements java.io.Closeable {
+    method public void close() throws java.io.IOException;
+    method public int read(byte[]) throws java.io.IOException;
+  }
+
+}
+
+package java.lang {
+
+  public interface AutoCloseable {
+  }
+
+  public final class Boolean {
+    field public static final Boolean FALSE;
+    field public static final Boolean TRUE;
+  }
+
+  public interface CharSequence {
+  }
+
+  public final class Class<T> {
+  }
+
+  public class Exception extends java.lang.Throwable {
+  }
+
+  public class Object {
+  }
+
+  public interface Runnable {
+    method public void run();
+  }
+
+  public class RuntimeException extends java.lang.Exception {
+  }
+
+  public final class String implements java.lang.CharSequence {
+  }
+
+  public class Throwable {
+  }
+
+  public final class Void {
+  }
+
+}
+
+package java.util {
+
+  public interface Collection<E> {
+    method public int size();
+  }
+
+  public interface List<E> extends java.util.Collection<E> {
+    method public E get(int);
+  }
+
+}
+
+package java.util.concurrent {
+
+  public interface Executor {
+  }
+
+}
+
+package java.util.function {
+
+  public interface Consumer<T> {
+    method public void accept(T);
+  }
+
+}

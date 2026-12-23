@@ -1,0 +1,3083 @@
+# Android's public resources: TYPE NAME ID, and for an attribute what it holds. Cut from the framework's
+# public-final.xml, attrs.xml and attrs_manifest.xml by `cargo xtask platform`.
+anim accelerate_decelerate_interpolator 010a0004
+anim accelerate_interpolator 010a0005
+anim anticipate_interpolator 010a0007
+anim anticipate_overshoot_interpolator 010a0009
+anim bounce_interpolator 010a000a
+anim cycle_interpolator 010a000c
+anim decelerate_interpolator 010a0006
+anim fade_in 010a0000
+anim fade_out 010a0001
+anim linear_interpolator 010a000b
+anim overshoot_interpolator 010a0008
+anim slide_in_left 010a0002
+anim slide_out_right 010a0003
+animator fade_in 010b0000
+animator fade_out 010b0001
+array config_keySystemUuidMapping 01070005
+array config_optionalIpSecAlgorithms 01070006
+array emailAddressTypes 01070000
+array imProtocols 01070001
+array organizationTypes 01070002
+array phoneTypes 01070003
+array postalAddressTypes 01070004
+attr absListViewStyle 0101006a reference
+attr accessibilityDataSensitive 01010677 integer|enum auto=0 yes=1 no=2
+attr accessibilityEventTypes 01010380 flags typeViewClicked=1 typeViewLongClicked=2 typeViewSelected=4 typeViewFocused=8 typeViewTextChanged=10 typeWindowStateChanged=20 typeNotificationStateChanged=40 typeViewHoverEnter=80 typeViewHoverExit=100 typeTouchExplorationGestureStart=200 typeTouchExplorationGestureEnd=400 typeWindowContentChanged=800 typeViewScrolled=1000 typeViewTextSelectionChanged=2000 typeAnnouncement=4000 typeViewAccessibilityFocused=8000 typeViewAccessibilityFocusCleared=10000 typeViewTextTraversedAtMovementGranularity=20000 typeGestureDetectionStart=40000 typeGestureDetectionEnd=80000 typeTouchInteractionStart=100000 typeTouchInteractionEnd=200000 typeWindowsChanged=400000 typeContextClicked=800000 typeAssistReadingContext=1000000 typeSpeechStateChange=2000000 typeAllMask=ffffffff
+attr accessibilityFeedbackType 01010382 flags feedbackSpoken=1 feedbackHaptic=2 feedbackAudible=4 feedbackVisual=8 feedbackGeneric=10 feedbackAllMask=ffffffff
+attr accessibilityFlags 01010384 flags flagDefault=1 flagIncludeNotImportantViews=2 flagRequestTouchExplorationMode=4 flagRequestEnhancedWebAccessibility=8 flagReportViewIds=10 flagRequestFilterKeyEvents=20 flagRetrieveInteractiveWindows=40 flagEnableAccessibilityVolume=80 flagRequestAccessibilityButton=100 flagRequestFingerprintGestures=200 flagRequestShortcutWarningDialogSpokenFeedback=400 flagServiceHandlesDoubleTap=800 flagRequestMultiFingerGestures=1000 flagSendMotionEvents=4000 flagInputMethodEditor=8000 flagRequireShortcut=20000
+attr accessibilityHeading 01010580 boolean
+attr accessibilityLiveRegion 010103ee integer|enum none=0 polite=1 assertive=2
+attr accessibilityPaneTitle 0101057c string
+attr accessibilityTraversalAfter 010104d2 integer
+attr accessibilityTraversalBefore 010104d1 integer
+attr accountPreferences 0101029f reference
+attr accountType 0101028f string
+attr action 0101002d string
+attr actionBarDivider 0101039b reference
+attr actionBarItemBackground 0101039c reference
+attr actionBarPopupTheme 0101048d reference
+attr actionBarSize 010102eb dimension|enum wrap_content=0
+attr actionBarSplitStyle 01010388 reference
+attr actionBarStyle 010102ce reference
+attr actionBarTabBarStyle 010102f4 reference
+attr actionBarTabStyle 010102f3 reference
+attr actionBarTabTextStyle 010102f5 reference
+attr actionBarTheme 01010431 reference
+attr actionBarWidgetTheme 01010397 reference
+attr actionButtonStyle 010102d8 reference
+attr actionDropDownStyle 010102d7 reference
+attr actionLayout 010102fb reference
+attr actionMenuTextAppearance 01010360 reference
+attr actionMenuTextColor 01010361 color|reference
+attr actionModeBackground 010102db reference
+attr actionModeCloseButtonStyle 010102f7 reference
+attr actionModeCloseDrawable 010102dc reference
+attr actionModeCopyDrawable 01010312 reference
+attr actionModeCutDrawable 01010311 reference
+attr actionModeFindDrawable 0101047a reference
+attr actionModeLookUpDrawable 010106bd reference
+attr actionModePasteDrawable 01010313 reference
+attr actionModeSelectAllDrawable 0101037e reference
+attr actionModeShareDrawable 01010479 reference
+attr actionModeSplitBackground 0101039d reference
+attr actionModeStyle 01010394 reference
+attr actionModeWebSearchDrawable 0101047b reference
+attr actionOverflowButtonStyle 010102f6 reference
+attr actionOverflowMenuStyle 01010444 reference
+attr actionProviderClass 01010389 string
+attr actionViewClass 010102fc string
+attr activatedBackgroundIndicator 010102fd reference
+attr activityCloseEnterAnimation 010100ba reference
+attr activityCloseExitAnimation 010100bb reference
+attr activityOpenEnterAnimation 010100b8 reference
+attr activityOpenExitAnimation 010100b9 reference
+attr adServiceTypes 010106a4 reference
+attr addPrintersActivity 010103e6 string
+attr addStatesFromChildren 010100f0 boolean
+attr additionalBytesPerDisplayPixel 010106c1 integer
+attr additionalMbPerDensity 010106c2 integer
+attr adjustViewBounds 0101011e boolean
+attr advancedPrintOptionsActivity 10103f1 string
+attr alertDialogIcon 01010355 reference
+attr alertDialogStyle 0101005d reference
+attr alertDialogTheme 01010309 reference
+attr alignmentMode 0101037a enum alignBounds=0 alignMargins=1
+attr allContactsName 010102cc string
+attr allow 0101068e boolean
+attr allowAudioPlaybackCapture 01010601 boolean
+attr allowBackup 01010280 boolean
+attr allowClearUserData 01010005 boolean
+attr allowClearUserDataOnFailedRestore 01010600 boolean
+attr allowClickWhenDisabled 01010618 boolean
+attr allowCrossUidActivitySwitchFromBelow 010106a1 boolean
+attr allowEmbedded 10103f5 boolean
+attr allowGameAngleDriver 01010658 boolean
+attr allowGameDownscaling 01010659 boolean
+attr allowGameFpsOverride 0101065a boolean
+attr allowNativeHeapPointerTagging 01010612 boolean
+attr allowParallelSyncs 01010332 boolean
+attr allowSharedIsolatedProcess 0101067d boolean
+attr allowSingleTap 01010259 boolean
+attr allowTaskReparenting 01010204 boolean
+attr allowUndo 010104df boolean
+attr allowUntrustedActivityEmbedding 01010669 boolean
+attr allowUpdateOwnership 01010680 boolean
+attr alpha 0101031f float
+attr alphabeticModifiers 0101054e flags META=10000 CTRL=1000 ALT=2 SHIFT=1 SYM=4 FUNCTION=8
+attr alphabeticShortcut 010101e3 string
+attr alwaysDrawnWithCache 010100ef boolean
+attr alwaysRetainTaskState 01010203 boolean
+attr amPmBackgroundColor 010104a5 color
+attr amPmTextColor 010104a4 color
+attr ambientShadowAlpha 010104be float
+attr angle 010101a0 float
+attr animateFirstView 010102d5 boolean
+attr animateLayoutChanges 010102f2 boolean
+attr animateOnClick 0101025c boolean
+attr animatedImageDrawable 0101060a reference
+attr animation 010101cd reference
+attr animationCache 010100ed boolean
+attr animationDuration 01010112 integer
+attr animationOrder 010101ce enum normal=0 reverse=1 random=2
+attr animationResolution 0101031a integer
+attr antialias 0101011a boolean
+attr anyDensity 0101026c boolean
+attr apduServiceBanner 010103ed reference
+attr apiKey 01010211 string
+attr appCategory 01010545 enum game=0 audio=1 video=2 image=3 social=4 news=5 maps=6 productivity=7 accessibility=8
+attr appComponentFactory 0101057a string
+attr attributionTags 01010642 string
+attr attributionsAreUserVisible 0101064b boolean
+attr author 010102b4 reference
+attr authorities 01010018 string
+attr autoAdvanceViewId 0101030f reference
+attr autoCompleteTextViewStyle 0101006b reference
+attr autoHandwritingEnabled 0101065e boolean
+attr autoLink 010100b0 flags none=0 web=1 email=2 phone=4 map=8 all=f
+attr autoMirrored 010103ea boolean
+attr autoRemoveFromRecents 01010447 boolean
+attr autoRevokePermissions 01010613 enum allowed=0 discouraged=1 disallowed=2
+attr autoSizeMaxTextSize 01010546 dimension
+attr autoSizeMinTextSize 01010538 dimension
+attr autoSizePresetSizes 01010537
+attr autoSizeStepGranularity 01010536 dimension
+attr autoSizeTextType 01010535 enum none=0 uniform=1
+attr autoStart 010102b5 boolean
+attr autoText 0101016a boolean
+attr autoTransact 01010699 boolean
+attr autoUrlDetect 0101028c boolean
+attr autoVerify 010104ee boolean
+attr autofillHints 01010556 string|reference
+attr autofilledHighlight 01010568 reference
+attr backdropColor 01010672 color
+attr background 010100d4 reference|color
+attr backgroundDimAmount 01010032 float
+attr backgroundDimColor 010106bc color
+attr backgroundDimEnabled 0101021f boolean
+attr backgroundPermission 010106a7 string
+attr backgroundSplit 0101038b reference|color
+attr backgroundStacked 0101038a reference|color
+attr backgroundTint 0101046b color
+attr backgroundTintMode 0101046c enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr backupAgent 0101027f string
+attr backupAgentProcess 010106b6 enum main=0 privateComputeCore=1
+attr backupInForeground 0101051a boolean
+attr banner 10103f2 reference
+attr baseline 0101031c dimension
+attr baselineAlignBottom 01010122 boolean
+attr baselineAligned 01010126 boolean
+attr baselineAlignedChildIndex 01010127 integer
+attr bitmap 01010516 reference
+attr borderlessButtonStyle 0101032b reference
+attr bottom 010101b0 dimension
+attr bottomBright 010100cd reference|color
+attr bottomDark 010100c9 reference|color
+attr bottomLeftRadius 010101ab dimension
+attr bottomMedium 010100ce reference|color
+attr bottomOffset 01010257 dimension
+attr bottomRightRadius 010101ac dimension
+attr breadCrumbShortTitle 01010304 string
+attr breadCrumbTitle 01010303 string
+attr breakStrategy 010104dd enum simple=0 high_quality=1 balanced=2
+attr bufferType 0101014e enum normal=0 spannable=1 editable=2
+attr button 01010107 reference
+attr buttonBarButtonStyle 0101032f reference
+attr buttonBarNegativeButtonStyle 0101048b reference
+attr buttonBarNeutralButtonStyle 0101048a reference
+attr buttonBarPositiveButtonStyle 01010489 reference
+attr buttonBarStyle 0101032e reference
+attr buttonCornerRadius 01010575 dimension
+attr buttonGravity 010104fe flags top=30 bottom=50
+attr buttonStyle 01010048 reference
+attr buttonStyleInset 0101004a reference
+attr buttonStyleSmall 01010049 reference
+attr buttonStyleToggle 0101004b reference
+attr buttonTint 0101046f color
+attr buttonTintMode 01010470 enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr cacheColorHint 01010101 color
+attr calendarTextColor 0101049b color
+attr calendarViewShown 0101034c boolean
+attr calendarViewStyle 0101035d reference
+attr canControlMagnification 01010507 boolean
+attr canDisplayOnRemoteDevices 01010650 boolean
+attr canPauseRecording 0101061a boolean
+attr canPerformGestures 0101050d boolean
+attr canRecord 0101051c boolean
+attr canRequestEnhancedWebAccessibility 010103d8 boolean
+attr canRequestFilterKeyEvents 010103d9 boolean
+attr canRequestFingerprintGestures 0101054d boolean
+attr canRequestTouchExplorationMode 010103d7 boolean
+attr canRetrieveWindowContent 01010385 boolean
+attr canTakeScreenshot 0101060f boolean
+attr candidatesTextStyleSpans 01010230 reference|string
+attr cantSaveState 0101056e boolean
+attr capability 01010687 string
+attr capitalize 01010169 enum none=0 sentences=1 words=2 characters=3
+attr category 010103e8 string
+attr centerBright 010100cc reference|color
+attr centerColor 0101020b color
+attr centerDark 010100c8 reference|color
+attr centerMedium 010100cf reference|color
+attr centerX 010101a2 float|fraction
+attr centerY 010101a3 float|fraction
+attr certDigest 01010548 string
+attr checkBoxPreferenceStyle 0101008f reference
+attr checkMark 01010108 reference
+attr checkMarkTint 010104a7 color
+attr checkMarkTintMode 010104a8 enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr checkable 010101e5 boolean
+attr checkableBehavior 010101e0 enum none=0 all=1 single=2
+attr checkboxStyle 0101006c reference
+attr checked 01010106 boolean
+attr checkedButton 01010148 integer
+attr checkedTextViewStyle 010103c8 reference
+attr childDivider 01010111 reference|color
+attr childIndicator 0101010c reference
+attr childIndicatorEnd 010103d4 dimension
+attr childIndicatorLeft 0101010f dimension
+attr childIndicatorRight 01010110 dimension
+attr childIndicatorStart 010103d3 dimension
+attr choiceMode 0101012b enum none=0 singleChoice=1 multipleChoice=2 multipleChoiceModal=3
+attr classLoader 0101056b string
+attr clearTaskOnLaunch 01010015 boolean
+attr clickable 010100e5 boolean
+attr clipChildren 010100ea boolean
+attr clipOrientation 0101020a flags horizontal=1 vertical=2
+attr clipToOutline 01010628 boolean
+attr clipToPadding 010100eb boolean
+attr closeIcon 01010481 reference
+attr codes 01010242 integer|string
+attr collapseColumns 0101014b string
+attr collapseContentDescription 010104d0 string
+attr collapseIcon 010104ff reference
+attr color 010101a5 color
+attr colorAccent 01010435 color
+attr colorActivatedHighlight 01010390 color
+attr colorBackground 01010031 color
+attr colorBackgroundCacheHint 010102ab color
+attr colorBackgroundFloating 010104e2 color
+attr colorButtonNormal 0101042b color
+attr colorControlActivated 0101042a color
+attr colorControlHighlight 0101042c color
+attr colorControlNormal 01010429 color
+attr colorEdgeEffect 010104ce color
+attr colorError 01010543 reference|color
+attr colorFocusedHighlight 0101038f color
+attr colorForeground 01010030 color
+attr colorForegroundInverse 01010206 color
+attr colorLongPressedHighlight 0101038e color
+attr colorMode 0101054a enum default=0 wideColorGamut=1 hdr=2
+attr colorMultiSelectHighlight 01010391 color
+attr colorPressedHighlight 0101038d color
+attr colorPrimary 01010433 color
+attr colorPrimaryDark 01010434 color
+attr colorSecondary 01010530 color
+attr columnCount 01010377 integer
+attr columnDelay 010101cf float|fraction
+attr columnOrderPreserved 01010378 boolean
+attr columnWidth 01010117 dimension
+attr commitIcon 01010485 reference
+attr compatibleWidthLimitDp 01010365 integer
+attr compileSdkVersion 01010572 integer
+attr compileSdkVersionCodename 01010573 string
+attr completionHint 01010172 string
+attr completionHintView 01010173 reference
+attr completionThreshold 01010174 integer
+attr configChanges 0101001f flags mcc=1 mnc=2 locale=4 touchscreen=8 keyboard=10 keyboardHidden=20 navigation=40 orientation=80 screenLayout=100 uiMode=200 screenSize=400 smallestScreenSize=800 density=1000 layoutDirection=2000 colorMode=4000 grammaticalGender=8000 fontScale=40000000 fontWeightAdjustment=10000000 assetsPaths=80000000 resourcesUnused=8000000
+attr configure 0101025d string
+attr constantSize 01010196 boolean
+attr content 0101025b reference
+attr contentAgeHint 010104b9 integer
+attr contentAuthority 01010290 string
+attr contentDescription 01010273 string
+attr contentInsetEnd 01010454 dimension
+attr contentInsetEndWithActions 01010523 dimension
+attr contentInsetLeft 01010455 dimension
+attr contentInsetRight 01010456 dimension
+attr contentInsetStart 01010453 dimension
+attr contentInsetStartWithNavigation 01010522 dimension
+attr contentSensitivity 0101069e enum auto=0 sensitive=1 notSensitive=2
+attr contextClickable 010104e7 boolean
+attr contextDescription 0101052e reference
+attr contextPopupMenuStyle 01010501 reference
+attr contextUri 0101052d reference
+attr controlX1 010103fc float
+attr controlX2 010103fe float
+attr controlY1 010103fd float
+attr controlY2 010103ff float
+attr countDown 0101051b boolean
+attr country 010104ba string
+attr cropToPadding 01010123 boolean
+attr crossProfile 0101060e boolean
+attr cursorVisible 01010152 boolean
+attr customNavigationLayout 010102d2 reference
+attr customTokens 0101033b boolean
+attr cycles 010101d4 float
+attr dashGap 010101a7 dimension
+attr dashWidth 010101a6 dimension
+attr data 0101002e string
+attr dataExtractionRules 0101063e reference
+attr datePickerDialogTheme 010104ac reference
+attr datePickerMode 010104b3 enum spinner=1 calendar=2
+attr datePickerStyle 0101035c reference
+attr dateTextAppearance 01010349 reference
+attr dayOfWeekBackground 01010494 color
+attr dayOfWeekTextAppearance 01010495 reference
+attr debuggable 0101000f boolean
+attr defaultFocusHighlightEnabled 01010562 boolean
+attr defaultHeight 010104f5 dimension|fraction
+attr defaultLocale 01010688 string
+attr defaultToDeviceProtectedStorage 01010504 boolean
+attr defaultValue 010101ed string|boolean|integer|reference|float
+attr defaultWidth 010104f4 dimension|fraction
+attr delay 010101cc float|fraction
+attr dependency 010101ec string
+attr descendantFocusability 010100f1 enum beforeDescendants=0 afterDescendants=1 blocksDescendants=2
+attr description 01010020 reference
+attr detachWallpaper 010102a6 boolean
+attr detailColumn 010102a3 string
+attr detailSocialSummary 010102a4 boolean
+attr detailsElementBackground 0101034e reference
+attr dial 01010102 reference
+attr dialTint 01010636 color
+attr dialTintMode 01010637 enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr dialogCornerRadius 01010571 dimension
+attr dialogIcon 010101f4 reference
+attr dialogLayout 010101f7 reference
+attr dialogMessage 010101f3 string
+attr dialogPreferenceStyle 01010091 reference
+attr dialogPreferredPadding 010104d3 dimension
+attr dialogTheme 01010308 reference
+attr dialogTitle 010101f2 string
+attr digits 01010166 string
+attr directBootAware 01010505 boolean
+attr direction 010101d1 flags left_to_right=0 right_to_left=1 top_to_bottom=0 bottom_to_top=2
+attr directionDescriptions 010103a1 reference
+attr directionPriority 010101d2 enum none=0 column=1 row=2
+attr disableDependentsState 010101f1 boolean
+attr disabledAlpha 01010033 float
+attr displayOptions 010102d0 flags none=0 useLogo=1 showHome=2 homeAsUp=4 showTitle=8 showCustom=10 disableHome=20
+attr dither 0101011c boolean
+attr divider 01010129 reference|color
+attr dividerHeight 0101012a dimension
+attr dividerHorizontal 0101032c reference
+attr dividerPadding 0101032a dimension
+attr dividerVertical 0101030a reference
+attr documentLaunchMode 01010445 enum none=0 intoExisting=1 always=2 never=3
+attr drawSelectorOnTop 010100fc boolean
+attr drawable 01010199 reference
+attr drawableBottom 0101016e reference|color
+attr drawableEnd 01010393 reference|color
+attr drawableLeft 0101016f reference|color
+attr drawablePadding 01010171 dimension
+attr drawableRight 01010170 reference|color
+attr drawableStart 01010392 reference|color
+attr drawableTint 010104d6 color
+attr drawableTintMode 010104d7 enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr drawableTop 0101016d reference|color
+attr drawingCacheQuality 010100e8 enum auto=0 low=1 high=2
+attr dreamCategory 010106a6 integer|flags none=0 low_light=1 home_panel=2
+attr dropDownAnchor 01010263 reference
+attr dropDownHeight 01010283 dimension|enum fill_parent=ffffffff match_parent=ffffffff wrap_content=fffffffe
+attr dropDownHintAppearance 01010088 reference
+attr dropDownHorizontalOffset 010102ac dimension
+attr dropDownItemStyle 01010086 reference
+attr dropDownListViewStyle 0101006d reference
+attr dropDownSelector 01010175 reference|color
+attr dropDownSpinnerStyle 010102d6 reference
+attr dropDownVerticalOffset 010102ad dimension
+attr dropDownWidth 01010262 dimension|enum fill_parent=ffffffff match_parent=ffffffff wrap_content=fffffffe
+attr duplicateParentState 010100e9 boolean
+attr duration 01010198 integer
+attr editTextBackground 01010352 reference
+attr editTextColor 01010351 reference|color
+attr editTextPreferenceStyle 01010092 reference
+attr editTextStyle 0101006e reference
+attr editable 0101016b boolean
+attr editorExtras 01010224 reference
+attr effectColor 01010649 color
+attr elegantTextHeight 0101045d boolean
+attr elevation 01010440 dimension
+attr ellipsize 010100ab enum none=0 start=1 middle=2 end=3 marquee=4
+attr embeddedViewTheme 010106ba reference
+attr ems 01010158 integer
+attr enableOnBackInvokedCallback 0101066c boolean
+attr enableTextStylingShortcuts 01010678 boolean
+attr enableVrMode 01010525 string
+attr enabled 0101000e boolean
+attr end 010104dc dimension
+attr endColor 0101019e color
+attr endX 01010512 float
+attr endY 01010513 float
+attr endYear 0101017d integer
+attr enforceNavigationBarContrast 01010605 boolean
+attr enforceStatusBarContrast 01010604 boolean
+attr enterFadeDuration 0101030c integer
+attr entries 010100b2 reference
+attr entryValues 010101f8 reference
+attr eventsInterceptionEnabled 0101027d boolean
+attr excludeClass 01010442 string
+attr excludeFromRecents 01010017 boolean
+attr excludeId 01010441 reference
+attr excludeName 0101044e string
+attr exitFadeDuration 0101030d integer
+attr expandableListPreferredChildIndicatorLeft 01010052 dimension
+attr expandableListPreferredChildIndicatorRight 01010053 dimension
+attr expandableListPreferredChildPaddingLeft 0101004f dimension
+attr expandableListPreferredItemIndicatorLeft 01010050 dimension
+attr expandableListPreferredItemIndicatorRight 01010051 dimension
+attr expandableListPreferredItemPaddingLeft 0101004e dimension
+attr expandableListViewStyle 0101006f reference
+attr expandableListViewWhiteStyle 010102b6 reference
+attr exported 01010010 boolean
+attr externalService 0101050e boolean
+attr extraTension 0101026b float
+attr extractNativeLibs 010104ea boolean
+attr factor 010101d3 float
+attr fadeDuration 01010278 integer
+attr fadeEnabled 0101027e boolean
+attr fadeOffset 01010277 integer
+attr fadeScrollbars 010102aa boolean
+attr fadingEdge 010100df flags none=0 horizontal=1000 vertical=2000
+attr fadingEdgeLength 010100e0 dimension
+attr fadingMode 010103e1 enum fade_in=1 fade_out=2 fade_in_out=3
+attr fallbackLineSpacing 0101057b boolean
+attr fastScrollAlwaysVisible 01010335 boolean
+attr fastScrollEnabled 01010226 boolean
+attr fastScrollOverlayPosition 0101033a enum floating=0 atThumb=1 aboveThumb=2
+attr fastScrollPreviewBackgroundLeft 01010337 reference
+attr fastScrollPreviewBackgroundRight 01010338 reference
+attr fastScrollStyle 010103f7 reference
+attr fastScrollTextColor 01010359 color
+attr fastScrollThumbDrawable 01010336 reference
+attr fastScrollTrackDrawable 01010339 reference
+attr feature 010106c0 enum unspecified=0 automotive=1 leanback=2 watch=3
+attr featureFlag 0101068c string
+attr fillAfter 010101bd boolean
+attr fillAlpha 010104cc float
+attr fillBefore 010101bc boolean
+attr fillColor 01010404 color
+attr fillEnabled 0101024f boolean
+attr fillType 0101051e enum nonZero=0 evenOdd=1
+attr fillViewport 0101017a boolean
+attr filter 0101011b boolean
+attr filterTouchesWhenObscured 010102c4 boolean
+attr fingerprintAuthDrawable 010104e8 reference
+attr finishOnCloseSystemDialogs 010102a7 boolean
+attr finishOnTaskLaunch 01010014 boolean
+attr firstBaselineToTopHeight 0101057d dimension
+attr firstDayOfWeek 0101033d integer
+attr fitsSystemWindows 010100dd boolean
+attr flipInterval 01010179 integer
+attr focusable 010100da boolean|enum auto=10
+attr focusableInTouchMode 010100db boolean
+attr focusedByDefault 01010544 boolean
+attr focusedMonthDateColor 01010343 color|reference
+attr focusedSearchResultHighlightColor 01010683 color
+attr font 01010532 reference
+attr fontFamily 010103ac string
+attr fontFeatureSettings 010104b7 string
+attr fontProviderAuthority 01010550 string
+attr fontProviderCerts 0101055d reference
+attr fontProviderPackage 01010557 string
+attr fontProviderQuery 01010551 string
+attr fontProviderSystemFontFamily 01010622 string
+attr fontStyle 0101053f enum normal=0 italic=1
+attr fontVariationSettings 01010570 string
+attr fontWeight 01010533 integer
+attr footerDividersEnabled 0101022f boolean
+attr forceDarkAllowed 0101058c boolean
+attr forceHasOverlappingRendering 01010521 boolean
+attr forceQueryable 01010608 boolean
+attr forceUriPermissions 0101059f boolean
+attr foreground 01010109 reference|color
+attr foregroundGravity 01010200 flags top=30 bottom=50 left=3 right=5 center_vertical=10 fill_vertical=70 center_horizontal=1 fill_horizontal=7 center=11 fill=77 clip_vertical=80 clip_horizontal=8
+attr foregroundServiceType 01010599 flags dataSync=1 mediaPlayback=2 phoneCall=4 location=8 connectedDevice=10 mediaProjection=20 camera=40 microphone=80 health=100 remoteMessaging=200 systemExempted=400 shortService=800 mediaProcessing=2000 specialUse=40000000
+attr foregroundTint 0101046d color
+attr foregroundTintMode 0101046e enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr format 01010105 string
+attr format12Hour 010103ca string
+attr format24Hour 010103cb string
+attr fraction 010104d8 float
+attr fragment 010102e3 string
+attr fragmentAdvancedPattern 01010696 string
+attr fragmentAllowEnterTransitionOverlap 010104c8 reference
+attr fragmentAllowReturnTransitionOverlap 010104c9 reference
+attr fragmentCloseEnterAnimation 010102e7 reference
+attr fragmentCloseExitAnimation 010102e8 reference
+attr fragmentEnterTransition 010104c3 reference
+attr fragmentExitTransition 010104c2 reference
+attr fragmentFadeEnterAnimation 010102e9 reference
+attr fragmentFadeExitAnimation 010102ea reference
+attr fragmentOpenEnterAnimation 010102e5 reference
+attr fragmentOpenExitAnimation 010102e6 reference
+attr fragmentPattern 01010695 string
+attr fragmentPrefix 01010694 string
+attr fragmentReenterTransition 010104c7 reference
+attr fragmentReturnTransition 010104c5 reference
+attr fragmentSharedElementEnterTransition 010104c4 reference
+attr fragmentSharedElementReturnTransition 010104c6 reference
+attr fragmentSuffix 01010697 string
+attr freezesText 0101016c boolean
+attr fromAlpha 010101ca float
+attr fromDegrees 010101b3 float
+attr fromExtendBottom 01010662 float|fraction|dimension
+attr fromExtendLeft 0101065f float|fraction|dimension
+attr fromExtendRight 01010661 float|fraction|dimension
+attr fromExtendTop 01010660 float|fraction|dimension
+attr fromId 0101044a reference
+attr fromScene 010103dd reference
+attr fromXDelta 010101c6 float|fraction|dimension
+attr fromXScale 010101c2 float|fraction|dimension
+attr fromYDelta 010101c8 float|fraction|dimension
+attr fromYScale 010101c4 float|fraction|dimension
+attr fullBackupContent 010104eb reference|boolean
+attr fullBackupOnly 01010473 boolean
+attr fullBright 010100ca reference|color
+attr fullDark 010100c6 reference|color
+attr functionalTest 01010023 boolean
+attr galleryItemBackground 0101004c reference
+attr galleryStyle 01010070 reference
+attr gameSessionService 01010655 string
+attr gestureColor 01010275 color
+attr gestureStrokeAngleThreshold 0101027c float
+attr gestureStrokeLengthThreshold 0101027a float
+attr gestureStrokeSquarenessThreshold 0101027b float
+attr gestureStrokeType 01010279 enum single=0 multiple=1
+attr gestureStrokeWidth 01010274 float
+attr glEsVersion 01010281 integer
+attr goIcon 01010482 reference
+attr gradientRadius 010101a4 float|fraction|dimension
+attr grantUriPermissions 0101001b boolean
+attr gravity 010100af flags top=30 bottom=50 left=3 right=5 center_vertical=10 fill_vertical=70 center_horizontal=1 fill_horizontal=7 center=11 fill=77 clip_vertical=80 clip_horizontal=8 start=800003 end=800005
+attr gridViewStyle 01010071 reference
+attr groupIndicator 0101010b reference
+attr gwpAsanMode 01010616 enum default=ffffffff never=0 always=1
+attr hand_hour 01010103 reference
+attr hand_hourTint 01010638 color
+attr hand_hourTintMode 01010639 enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr hand_minute 01010104 reference
+attr hand_minuteTint 0101063a color
+attr hand_minuteTintMode 0101063b enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr hand_second 01010623 reference
+attr hand_secondTint 0101063c color
+attr hand_secondTintMode 0101063d enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr handle 0101025a reference
+attr handleProfiling 01010022 boolean
+attr handwritingBoundsOffsetBottom 01010676 dimension
+attr handwritingBoundsOffsetLeft 01010673 dimension
+attr handwritingBoundsOffsetRight 01010675 dimension
+attr handwritingBoundsOffsetTop 01010674 dimension
+attr hapticFeedbackEnabled 0101025e boolean
+attr hardwareAccelerated 010102d3 boolean
+attr hasCode 0101000c boolean
+attr hasFragileUserData 0101059a boolean
+attr hash 01010526 string
+attr headerAmPmTextAppearance 010104a0 reference
+attr headerBackground 0101012f color|reference
+attr headerDayOfMonthTextAppearance 01010497 reference
+attr headerDividersEnabled 0101022e boolean
+attr headerMonthTextAppearance 01010496 reference
+attr headerTimeTextAppearance 0101049f reference
+attr headerYearTextAppearance 01010498 reference
+attr height 01010155 dimension
+attr hideOnContentScroll 01010443 boolean
+attr hint 01010150 string
+attr homeAsUpIndicator 0101030b reference
+attr homeLayout 0101031d reference
+attr horizontalDivider 0101012d reference
+attr horizontalGap 0101023f dimension|fraction
+attr horizontalScrollViewStyle 01010353 reference
+attr horizontalSpacing 01010114 dimension
+attr host 01010028 string
+attr hotSpotX 01010517 dimension
+attr hotSpotY 01010518 dimension
+attr hotwordDetectionService 01010626 string
+attr htmlDescription 0101060b reference
+attr hyphenationFrequency 010104de enum none=0 normal=1 full=2 normalFast=3 fullFast=4
+attr icon 01010002 reference
+attr iconColor 010106b7 reference|color
+attr iconPreview 01010249 reference
+attr iconSpaceReserved 01010561 boolean
+attr iconTint 0101055e color
+attr iconTintMode 0101055f enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr iconifiedByDefault 010102fa boolean
+attr id 010100d0 reference
+attr identifier 01010606 string
+attr ignoreGravity 010101ff reference
+attr imageButtonStyle 01010072 reference
+attr imageWellStyle 01010073 reference
+attr imeActionId 01010266 integer
+attr imeActionLabel 01010265 string
+attr imeExtractEnterAnimation 01010268 reference
+attr imeExtractExitAnimation 01010269 reference
+attr imeFullscreenBackground 0101022c reference|color
+attr imeOptions 01010264 flags normal=0 actionUnspecified=0 actionNone=1 actionGo=2 actionSearch=3 actionSend=4 actionNext=5 actionDone=6 actionPrevious=7 flagNoPersonalizedLearning=1000000 flagNoFullscreen=2000000 flagNavigatePrevious=4000000 flagNavigateNext=8000000 flagNoExtractUi=10000000 flagNoAccessoryAction=20000000 flagNoEnterAction=40000000 flagForceAscii=80000000
+attr imeSubtypeExtraValue 010102ee string
+attr imeSubtypeLocale 010102ec string
+attr imeSubtypeMode 010102ed string
+attr immersive 010102c0 boolean
+attr importantForAccessibility 010103aa integer|enum auto=0 yes=1 no=2 noHideDescendants=4
+attr importantForAutofill 01010558 flags auto=0 yes=1 no=2 yesExcludeDescendants=4 noExcludeDescendants=8
+attr importantForContentCapture 01010607 flags auto=0 yes=1 no=2 yesExcludeDescendants=4 noExcludeDescendants=8
+attr inAnimation 01010177 reference
+attr includeFontPadding 0101015f boolean
+attr includeInGlobalSearch 0101026e boolean
+attr indeterminate 01010139 boolean
+attr indeterminateBehavior 0101013e enum repeat=1 cycle=2
+attr indeterminateDrawable 0101013b reference
+attr indeterminateDuration 0101013d integer
+attr indeterminateOnly 0101013a boolean
+attr indeterminateProgressStyle 01010318 reference
+attr indeterminateTint 01010469 color
+attr indeterminateTintMode 0101046a enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr indicatorEnd 010103d2 dimension
+attr indicatorLeft 0101010d dimension
+attr indicatorRight 0101010e dimension
+attr indicatorStart 010103d1 dimension
+attr inflatedId 010100f3 reference
+attr inheritShowWhenLocked 0101059c boolean
+attr initOrder 0101001a integer
+attr initialKeyguardLayout 010103c2 reference
+attr initialLayout 01010251 reference
+attr inlineSuggestion 010106bb reference
+attr innerRadius 0101025f dimension
+attr innerRadiusRatio 0101019b float
+attr inputMethod 01010168 string
+attr inputType 01010220 flags none=0 text=1 textCapCharacters=1001 textCapWords=2001 textCapSentences=4001 textAutoCorrect=8001 textAutoComplete=10001 textMultiLine=20001 textImeMultiLine=40001 textNoSuggestions=80001 textEnableTextConversionSuggestions=100001 textEnableTextSuggestionSelected=200000 textUri=11 textEmailAddress=21 textEmailSubject=31 textShortMessage=41 textLongMessage=51 textPersonName=61 textPostalAddress=71 textPassword=81 textVisiblePassword=91 textWebEditText=a1 textFilter=b1 textPhonetic=c1 textWebEmailAddress=d1 textWebPassword=e1 number=2 numberSigned=1002 numberDecimal=2002 numberPassword=12 phone=3 datetime=4 date=14 time=24
+attr inset 010104b5 fraction|dimension
+attr insetBottom 010101ba fraction|dimension
+attr insetLeft 010101b7 fraction|dimension
+attr insetRight 010101b8 fraction|dimension
+attr insetTop 010101b9 fraction|dimension
+attr installLocation 010102b7 enum auto=0 internalOnly=1 preferExternal=2
+attr intentMatchingFlags 010106a9 flags none=1 enforceIntentFilter=2 allowNullAction=4
+attr interactiveUiTimeout 01010595 integer
+attr interpolator 01010141 reference
+attr intro 0101066b reference
+attr isAccessibilityTool 01010641 boolean
+attr isAlwaysSyncable 01010333 boolean
+attr isAsciiCapable 010103e9 boolean
+attr isAuxiliary 0101037f boolean
+attr isCredential 01010681 boolean
+attr isDefault 01010221 boolean
+attr isFeatureSplit 0101055b boolean
+attr isGame 10103f4 boolean
+attr isIndicator 01010147 boolean
+attr isLightTheme 01010590 boolean
+attr isModifier 01010246 boolean
+attr isRepeatable 01010248 boolean
+attr isScrollContainer 0101024e boolean
+attr isSplitRequired 01010591 boolean
+attr isStatic 0101055a boolean
+attr isSticky 01010247 boolean
+attr isVirtualDeviceOnly 01010689 boolean
+attr isVrOnly 01010578 boolean
+attr isolatedProcess 010103a9 boolean
+attr isolatedSplits 0101054b boolean
+attr itemBackground 01010130 color|reference
+attr itemIconDisabledAlpha 01010131 float
+attr itemPadding 0101032d dimension
+attr itemTextAppearance 0101012c reference
+attr justificationMode 01010567 enum none=0 inter_word=1 inter_character=2
+attr keepScreenOn 01010216 boolean
+attr key 010101e8 string
+attr keyBackground 01010233 reference
+attr keyEdgeFlags 01010245 flags left=1 right=2
+attr keyHeight 0101023e dimension|fraction
+attr keyIcon 0101024c reference
+attr keyLabel 0101024b string
+attr keyOutputText 0101024a string
+attr keyPreviewHeight 01010239 dimension
+attr keyPreviewLayout 01010237 reference
+attr keyPreviewOffset 01010238 dimension
+attr keySet 010103db
+attr keyTextColor 01010236 color
+attr keyTextSize 01010234 dimension
+attr keyWidth 0101023d dimension|fraction
+attr keyboardLayout 010103ab reference
+attr keyboardLayoutType 0101067f enum qwerty=1 qwertz=2 azerty=3 dvorak=4 colemak=5 workman=6 turkish_q=7 turkish_f=8 extended=9
+attr keyboardLocale 0101067e string
+attr keyboardMode 0101024d reference
+attr keyboardNavigationCluster 01010540 boolean
+attr keycode 010100c5 enum KEYCODE_UNKNOWN=0 KEYCODE_SOFT_LEFT=1 KEYCODE_SOFT_RIGHT=2 KEYCODE_HOME=3 KEYCODE_BACK=4 KEYCODE_CALL=5 KEYCODE_ENDCALL=6 KEYCODE_0=7 KEYCODE_1=8 KEYCODE_2=9 KEYCODE_3=a KEYCODE_4=b KEYCODE_5=c KEYCODE_6=d KEYCODE_7=e KEYCODE_8=f KEYCODE_9=10 KEYCODE_STAR=11 KEYCODE_POUND=12 KEYCODE_DPAD_UP=13 KEYCODE_DPAD_DOWN=14 KEYCODE_DPAD_LEFT=15 KEYCODE_DPAD_RIGHT=16 KEYCODE_DPAD_CENTER=17 KEYCODE_VOLUME_UP=18 KEYCODE_VOLUME_DOWN=19 KEYCODE_POWER=1a KEYCODE_CAMERA=1b KEYCODE_CLEAR=1c KEYCODE_A=1d KEYCODE_B=1e KEYCODE_C=1f KEYCODE_D=20 KEYCODE_E=21 KEYCODE_F=22 KEYCODE_G=23 KEYCODE_H=24 KEYCODE_I=25 KEYCODE_J=26 KEYCODE_K=27 KEYCODE_L=28 KEYCODE_M=29 KEYCODE_N=2a KEYCODE_O=2b KEYCODE_P=2c KEYCODE_Q=2d KEYCODE_R=2e KEYCODE_S=2f KEYCODE_T=30 KEYCODE_U=31 KEYCODE_V=32 KEYCODE_W=33 KEYCODE_X=34 KEYCODE_Y=35 KEYCODE_Z=36 KEYCODE_COMMA=37 KEYCODE_PERIOD=38 KEYCODE_ALT_LEFT=39 KEYCODE_ALT_RIGHT=3a KEYCODE_SHIFT_LEFT=3b KEYCODE_SHIFT_RIGHT=3c KEYCODE_TAB=3d KEYCODE_SPACE=3e KEYCODE_SYM=3f KEYCODE_EXPLORER=40 KEYCODE_ENVELOPE=41 KEYCODE_ENTER=42 KEYCODE_DEL=43 KEYCODE_GRAVE=44 KEYCODE_MINUS=45 KEYCODE_EQUALS=46 KEYCODE_LEFT_BRACKET=47 KEYCODE_RIGHT_BRACKET=48 KEYCODE_BACKSLASH=49 KEYCODE_SEMICOLON=4a KEYCODE_APOSTROPHE=4b KEYCODE_SLASH=4c KEYCODE_AT=4d KEYCODE_NUM=4e KEYCODE_HEADSETHOOK=4f KEYCODE_FOCUS=50 KEYCODE_PLUS=51 KEYCODE_MENU=52 KEYCODE_NOTIFICATION=53 KEYCODE_SEARCH=54 KEYCODE_MEDIA_PLAY_PAUSE=55 KEYCODE_MEDIA_STOP=56 KEYCODE_MEDIA_NEXT=57 KEYCODE_MEDIA_PREVIOUS=58 KEYCODE_MEDIA_REWIND=59 KEYCODE_MEDIA_FAST_FORWARD=5a KEYCODE_MUTE=5b KEYCODE_PAGE_UP=5c KEYCODE_PAGE_DOWN=5d KEYCODE_PICTSYMBOLS=5e KEYCODE_SWITCH_CHARSET=5f KEYCODE_BUTTON_A=60 KEYCODE_BUTTON_B=61 KEYCODE_BUTTON_C=62 KEYCODE_BUTTON_X=63 KEYCODE_BUTTON_Y=64 KEYCODE_BUTTON_Z=65 KEYCODE_BUTTON_L1=66 KEYCODE_BUTTON_R1=67 KEYCODE_BUTTON_L2=68 KEYCODE_BUTTON_R2=69 KEYCODE_BUTTON_THUMBL=6a KEYCODE_BUTTON_THUMBR=6b KEYCODE_BUTTON_START=6c KEYCODE_BUTTON_SELECT=6d KEYCODE_BUTTON_MODE=6e KEYCODE_ESCAPE=6f KEYCODE_FORWARD_DEL=70 KEYCODE_CTRL_LEFT=71 KEYCODE_CTRL_RIGHT=72 KEYCODE_CAPS_LOCK=73 KEYCODE_SCROLL_LOCK=74 KEYCODE_META_LEFT=75 KEYCODE_META_RIGHT=76 KEYCODE_FUNCTION=77 KEYCODE_SYSRQ=78 KEYCODE_BREAK=79 KEYCODE_MOVE_HOME=7a KEYCODE_MOVE_END=7b KEYCODE_INSERT=7c KEYCODE_FORWARD=7d KEYCODE_MEDIA_PLAY=7e KEYCODE_MEDIA_PAUSE=7f KEYCODE_MEDIA_CLOSE=80 KEYCODE_MEDIA_EJECT=81 KEYCODE_MEDIA_RECORD=82 KEYCODE_F1=83 KEYCODE_F2=84 KEYCODE_F3=85 KEYCODE_F4=86 KEYCODE_F5=87 KEYCODE_F6=88 KEYCODE_F7=89 KEYCODE_F8=8a KEYCODE_F9=8b KEYCODE_F10=8c KEYCODE_F11=8d KEYCODE_F12=8e KEYCODE_NUM_LOCK=8f KEYCODE_NUMPAD_0=90 KEYCODE_NUMPAD_1=91 KEYCODE_NUMPAD_2=92 KEYCODE_NUMPAD_3=93 KEYCODE_NUMPAD_4=94 KEYCODE_NUMPAD_5=95 KEYCODE_NUMPAD_6=96 KEYCODE_NUMPAD_7=97 KEYCODE_NUMPAD_8=98 KEYCODE_NUMPAD_9=99 KEYCODE_NUMPAD_DIVIDE=9a KEYCODE_NUMPAD_MULTIPLY=9b KEYCODE_NUMPAD_SUBTRACT=9c KEYCODE_NUMPAD_ADD=9d KEYCODE_NUMPAD_DOT=9e KEYCODE_NUMPAD_COMMA=9f KEYCODE_NUMPAD_ENTER=a0 KEYCODE_NUMPAD_EQUALS=a1 KEYCODE_NUMPAD_LEFT_PAREN=a2 KEYCODE_NUMPAD_RIGHT_PAREN=a3 KEYCODE_VOLUME_MUTE=a4 KEYCODE_INFO=a5 KEYCODE_CHANNEL_UP=a6 KEYCODE_CHANNEL_DOWN=a7 KEYCODE_ZOOM_IN=a8 KEYCODE_ZOOM_OUT=a9 KEYCODE_TV=aa KEYCODE_WINDOW=ab KEYCODE_GUIDE=ac KEYCODE_DVR=ad KEYCODE_BOOKMARK=ae KEYCODE_CAPTIONS=af KEYCODE_SETTINGS=b0 KEYCODE_TV_POWER=b1 KEYCODE_TV_INPUT=b2 KEYCODE_STB_POWER=b3 KEYCODE_STB_INPUT=b4 KEYCODE_AVR_POWER=b5 KEYCODE_AVR_INPUT=b6 KEYCODE_PROG_GRED=b7 KEYCODE_PROG_GREEN=b8 KEYCODE_PROG_YELLOW=b9 KEYCODE_PROG_BLUE=ba KEYCODE_APP_SWITCH=bb KEYCODE_BUTTON_1=bc KEYCODE_BUTTON_2=bd KEYCODE_BUTTON_3=be KEYCODE_BUTTON_4=bf KEYCODE_BUTTON_5=c0 KEYCODE_BUTTON_6=c1 KEYCODE_BUTTON_7=c2 KEYCODE_BUTTON_8=c3 KEYCODE_BUTTON_9=c4 KEYCODE_BUTTON_10=c5 KEYCODE_BUTTON_11=c6 KEYCODE_BUTTON_12=c7 KEYCODE_BUTTON_13=c8 KEYCODE_BUTTON_14=c9 KEYCODE_BUTTON_15=ca KEYCODE_BUTTON_16=cb KEYCODE_LANGUAGE_SWITCH=cc KEYCODE_MANNER_MODE=cd KEYCODE_3D_MODE=ce KEYCODE_CONTACTS=cf KEYCODE_CALENDAR=d0 KEYCODE_MUSIC=d1 KEYCODE_CALCULATOR=d2 KEYCODE_ZENKAKU_HANKAKU=d3 KEYCODE_EISU=d4 KEYCODE_MUHENKAN=d5 KEYCODE_HENKAN=d6 KEYCODE_KATAKANA_HIRAGANA=d7 KEYCODE_YEN=d8 KEYCODE_RO=d9 KEYCODE_KANA=da KEYCODE_ASSIST=db KEYCODE_BRIGHTNESS_DOWN=dc KEYCODE_BRIGHTNESS_UP=dd KEYCODE_MEDIA_AUDIO_TRACK=de KEYCODE_MEDIA_SLEEP=df KEYCODE_MEDIA_WAKEUP=e0 KEYCODE_PAIRING=e1 KEYCODE_MEDIA_TOP_MENU=e2 KEYCODE_11=e3 KEYCODE_12=e4 KEYCODE_LAST_CHANNEL=e5 KEYCODE_TV_DATA_SERVICE=e6 KEYCODE_VOICE_ASSIST=e7 KEYCODE_TV_RADIO_SERVICE=e8 KEYCODE_TV_TELETEXT=e9 KEYCODE_TV_NUMBER_ENTRY=ea KEYCODE_TV_TERRESTRIAL_ANALOG=eb KEYCODE_TV_TERRESTRIAL_DIGITAL=ec KEYCODE_TV_SATELLITE=ed KEYCODE_TV_SATELLITE_BS=ee KEYCODE_TV_SATELLITE_CS=ef KEYCODE_TV_SATELLITE_SERVICE=f0 KEYCODE_TV_NETWORK=f1 KEYCODE_TV_ANTENNA_CABLE=f2 KEYCODE_TV_INPUT_HDMI_1=f3 KEYCODE_TV_INPUT_HDMI_2=f4 KEYCODE_TV_INPUT_HDMI_3=f5 KEYCODE_TV_INPUT_HDMI_4=f6 KEYCODE_TV_INPUT_COMPOSITE_1=f7 KEYCODE_TV_INPUT_COMPOSITE_2=f8 KEYCODE_TV_INPUT_COMPONENT_1=f9 KEYCODE_TV_INPUT_COMPONENT_2=fa KEYCODE_TV_INPUT_VGA_1=fb KEYCODE_TV_AUDIO_DESCRIPTION=fc KEYCODE_TV_AUDIO_DESCRIPTION_MIX_UP=fd KEYCODE_TV_AUDIO_DESCRIPTION_MIX_DOWN=fe KEYCODE_TV_ZOOM_MODE=ff KEYCODE_TV_CONTENTS_MENU=100 KEYCODE_TV_MEDIA_CONTEXT_MENU=101 KEYCODE_TV_TIMER_PROGRAMMING=102 KEYCODE_HELP=103 KEYCODE_NAVIGATE_PREVIOUS=104 KEYCODE_NAVIGATE_NEXT=105 KEYCODE_NAVIGATE_IN=106 KEYCODE_NAVIGATE_OUT=107 KEYCODE_STEM_PRIMARY=108 KEYCODE_STEM_1=109 KEYCODE_STEM_2=10a KEYCODE_STEM_3=10b KEYCODE_DPAD_UP_LEFT=10c KEYCODE_DPAD_DOWN_LEFT=10d KEYCODE_DPAD_UP_RIGHT=10e KEYCODE_DPAD_DOWN_RIGHT=10f KEYCODE_MEDIA_SKIP_FORWARD=110 KEYCODE_MEDIA_SKIP_BACKWARD=111 KEYCODE_MEDIA_STEP_FORWARD=112 KEYCODE_MEDIA_STEP_BACKWARD=113 KEYCODE_SOFT_SLEEP=114 KEYCODE_CUT=115 KEYCODE_COPY=116 KEYCODE_PASTE=117 KEYCODE_SYSTEM_NAVIGATION_UP=118 KEYCODE_SYSTEM_NAVIGATION_DOWN=119 KEYCODE_SYSTEM_NAVIGATION_LEFT=11a KEYCODE_SYSTEM_NAVIGATION_RIGHT=11b KEYCODE_ALL_APPS=11c KEYCODE_REFRESH=11d KEYCODE_THUMBS_UP=11e KEYCODE_THUMBS_DOWN=11f KEYCODE_PROFILE_SWITCH=120 KEYCODE_VIDEO_APP_1=121 KEYCODE_VIDEO_APP_2=122 KEYCODE_VIDEO_APP_3=123 KEYCODE_VIDEO_APP_4=124 KEYCODE_VIDEO_APP_5=125 KEYCODE_VIDEO_APP_6=126 KEYCODE_VIDEO_APP_7=127 KEYCODE_VIDEO_APP_8=128 KEYCODE_FEATURED_APP_1=129 KEYCODE_FEATURED_APP_2=12a KEYCODE_FEATURED_APP_3=12b KEYCODE_FEATURED_APP_4=12c KEYCODE_DEMO_APP_1=12d KEYCODE_DEMO_APP_2=12e KEYCODE_DEMO_APP_3=12f KEYCODE_DEMO_APP_4=130 KEYCODE_KEYBOARD_BACKLIGHT_DOWN=131 KEYCODE_KEYBOARD_BACKLIGHT_UP=132 KEYCODE_KEYBOARD_BACKLIGHT_TOGGLE=133 KEYCODE_STYLUS_BUTTON_PRIMARY=134 KEYCODE_STYLUS_BUTTON_SECONDARY=135 KEYCODE_STYLUS_BUTTON_TERTIARY=136 KEYCODE_STYLUS_BUTTON_TAIL=137 KEYCODE_RECENT_APPS=138 KEYCODE_MACRO_1=139 KEYCODE_MACRO_2=13a KEYCODE_MACRO_3=13b KEYCODE_MACRO_4=13c KEYCODE_EMOJI_PICKER=13d KEYCODE_SCREENSHOT=13e KEYCODE_DICTATE=13f KEYCODE_NEW=140 KEYCODE_CLOSE=141 KEYCODE_DO_NOT_DISTURB=142 KEYCODE_PRINT=143 KEYCODE_LOCK=144 KEYCODE_FULLSCREEN=145 KEYCODE_F13=146 KEYCODE_F14=147 KEYCODE_F15=148 KEYCODE_F16=149 KEYCODE_F17=14a KEYCODE_F18=14b KEYCODE_F19=14c KEYCODE_F20=14d KEYCODE_F21=14e KEYCODE_F22=14f KEYCODE_F23=150 KEYCODE_F24=151 KEYCODE_ACCESSIBILITY=152 KEYCODE_CONTEXTUAL_SEARCH=153 KEYCODE_CONTEXTUAL_INSERT=154 KEYCODE_CONTEXTUAL_QUERY=155 KEYCODE_STEM_CROWN=156
+attr killAfterRestore 0101029c boolean
+attr knownActivityEmbeddingCerts 0101066a reference|string
+attr knownCerts 0101062a reference|string
+attr lStar 01010647 float
+attr label 01010001 reference|string
+attr labelFor 010103c6 reference
+attr labelTextSize 01010235 dimension
+attr languageSettingsActivity 010106a5 string
+attr languageTag 01010508 string
+attr largeHeap 0101035a boolean
+attr largeScreens 01010286 boolean
+attr largestWidthLimitDp 01010366 integer
+attr lastBaselineToBottomHeight 0101057e dimension
+attr launchMode 0101001d enum standard=0 singleTop=1 singleTask=2 singleInstance=3 singleInstancePerTask=4
+attr launchTaskBehindSourceAnimation 01010492 reference
+attr launchTaskBehindTargetAnimation 01010491 reference
+attr layerType 01010354 enum none=0 software=1 hardware=2
+attr layout 010100f2 reference
+attr layoutAnimation 010100ec reference
+attr layoutDirection 010103b2 enum ltr=0 rtl=1 inherit=2 locale=3
+attr layoutLabel 010106aa reference
+attr layoutMode 010103da enum clipBounds=0 opticalBounds=1
+attr layout_above 01010184 reference
+attr layout_alignBaseline 01010186 reference
+attr layout_alignBottom 0101018a reference
+attr layout_alignEnd 010103ba reference
+attr layout_alignLeft 01010187 reference
+attr layout_alignParentBottom 0101018e boolean
+attr layout_alignParentEnd 010103bc boolean
+attr layout_alignParentLeft 0101018b boolean
+attr layout_alignParentRight 0101018d boolean
+attr layout_alignParentStart 010103bb boolean
+attr layout_alignParentTop 0101018c boolean
+attr layout_alignRight 01010189 reference
+attr layout_alignStart 010103b9 reference
+attr layout_alignTop 01010188 reference
+attr layout_alignWithParentIfMissing 01010192 boolean
+attr layout_below 01010185 reference
+attr layout_centerHorizontal 01010190 boolean
+attr layout_centerInParent 0101018f boolean
+attr layout_centerVertical 01010191 boolean
+attr layout_column 0101014c integer
+attr layout_columnSpan 0101037d integer
+attr layout_columnWeight 01010459 float
+attr layout_gravity 010100b3 flags top=30 bottom=50 left=3 right=5 center_vertical=10 fill_vertical=70 center_horizontal=1 fill_horizontal=7 center=11 fill=77 clip_vertical=80 clip_horizontal=8 start=800003 end=800005
+attr layout_height 010100f5 dimension|enum fill_parent=ffffffff match_parent=ffffffff wrap_content=fffffffe
+attr layout_margin 010100f6 dimension
+attr layout_marginBottom 010100fa dimension
+attr layout_marginEnd 010103b6 dimension
+attr layout_marginHorizontal 0101053b dimension
+attr layout_marginLeft 010100f7 dimension
+attr layout_marginRight 010100f9 dimension
+attr layout_marginStart 010103b5 dimension
+attr layout_marginTop 010100f8 dimension
+attr layout_marginVertical 0101053c dimension
+attr layout_row 0101037b integer
+attr layout_rowSpan 0101037c integer
+attr layout_rowWeight 01010458 float
+attr layout_scale 01010193 float
+attr layout_span 0101014d integer
+attr layout_toEndOf 010103b8 reference
+attr layout_toLeftOf 01010182 reference
+attr layout_toRightOf 01010183 reference
+attr layout_toStartOf 010103b7 reference
+attr layout_weight 01010181 float
+attr layout_width 010100f4 dimension|enum fill_parent=ffffffff match_parent=ffffffff wrap_content=fffffffe
+attr layout_x 0101017f dimension
+attr layout_y 01010180 dimension
+attr left 010101ad dimension
+attr letterSpacing 010104b6 float
+attr level 01010500 integer
+attr lineBreakStyle 0101066e enum none=0 loose=1 normal=2 strict=3
+attr lineBreakWordStyle 0101066f enum none=0 phrase=1
+attr lineHeight 0101057f dimension
+attr lineSpacingExtra 01010217 dimension
+attr lineSpacingMultiplier 01010218 float
+attr lines 01010154 integer
+attr linksClickable 010100b1 boolean
+attr listChoiceBackgroundIndicator 010102f0 reference
+attr listChoiceIndicatorMultiple 0101021a reference
+attr listChoiceIndicatorSingle 01010219 reference
+attr listDivider 01010214 reference
+attr listDividerAlertDialog 01010305 reference
+attr listMenuViewStyle 010104f2 reference
+attr listPopupWindowStyle 010102ff reference
+attr listPreferredItemHeight 0101004d dimension
+attr listPreferredItemHeightLarge 01010386 dimension
+attr listPreferredItemHeightSmall 01010387 dimension
+attr listPreferredItemPaddingEnd 010103be dimension
+attr listPreferredItemPaddingLeft 010103a3 dimension
+attr listPreferredItemPaddingRight 010103a4 dimension
+attr listPreferredItemPaddingStart 010103bd dimension
+attr listSelector 010100fb color|reference
+attr listSeparatorTextViewStyle 01010208 reference
+attr listViewStyle 01010074 reference
+attr listViewWhiteStyle 01010075 reference
+attr localeConfig 0101065b reference
+attr lockTaskMode 010104ed enum normal=0 never=1 always=2 if_whitelisted=3
+attr logo 010102be reference
+attr logoDescription 010104e9 string
+attr longClickable 010100e6 boolean
+attr loopViews 01010307 boolean
+attr manageSpaceActivity 01010004 string
+attr mapViewStyle 0101008a reference
+attr marqueeRepeatLimit 0101021d integer|enum marquee_forever=ffffffff
+attr matchOrder 0101044f string
+attr max 01010136 integer
+attr maxAspectRatio 01010560 float
+attr maxButtonHeight 010104fd dimension
+attr maxDate 01010340 string
+attr maxDrawableHeight 01010671 dimension
+attr maxDrawableWidth 01010670 dimension
+attr maxEms 01010157 integer
+attr maxHeight 01010120 dimension
+attr maxItemsPerRow 01010134 integer
+attr maxLength 01010160 integer
+attr maxLevel 010101b2 integer
+attr maxLines 01010153 integer
+attr maxLongVersionCode 01010583 string
+attr maxMb 010106be integer
+attr maxRecents 01010446 integer
+attr maxResizeHeight 01010633 dimension
+attr maxResizeWidth 01010632 dimension
+attr maxRows 01010133 integer
+attr maxSdkVersion 01010271 integer
+attr maxWidth 0101011f dimension
+attr maximumAngle 0101047f float
+attr measureAllChildren 0101010a boolean
+attr measureWithLargestChild 010102d4 boolean
+attr mediaRouteButtonStyle 010103ad reference
+attr mediaRouteTypes 010103ae integer|enum liveAudio=1 user=800000
+attr memtagMode 01010624 enum default=ffffffff off=0 async=1 sync=2
+attr menuCategory 010101de enum container=10000 system=20000 secondary=30000 alternative=40000
+attr mimeGroup 01010615 string
+attr mimeType 01010026 string
+attr min 01010539 integer
+attr minAspectRatio 0101059b float
+attr minDate 0101033f string
+attr minEms 0101015a integer
+attr minExtensionVersion 01010611 integer
+attr minHeight 01010140 dimension
+attr minLevel 010101b1 integer
+attr minLines 01010156 integer
+attr minResizeHeight 01010396 dimension
+attr minResizeWidth 01010395 dimension
+attr minSdkVersion 0101020c integer|string
+attr minWidth 0101013f dimension
+attr minimumHorizontalAngle 0101047d float
+attr minimumVerticalAngle 0101047e float
+attr mipMap 010103cd boolean
+attr mirrorForRtl 010103ce boolean
+attr mode 0101017e enum oneLine=1 collapsing=2 twoLine=3
+attr moreIcon 01010135 reference
+attr multiArch 0101048e boolean
+attr multiprocess 01010013 boolean
+attr name 01010003 string
+attr nativeHeapZeroInitialized 01010625 boolean
+attr nativeService 010106ae boolean
+attr navigationBarColor 01010452 color
+attr navigationBarDividerColor 0101056d color
+attr navigationContentDescription 010104c1 string
+attr navigationIcon 010104c0 reference
+attr navigationMode 010102cf enum normal=0 listMode=1 tabMode=2
+attr negativeButtonText 010101f6 string
+attr nestedScrollingEnabled 01010436 boolean
+attr networkSecurityConfig 01010527 reference
+attr nextClusterForward 01010542 reference
+attr nextFocusDown 010100e4 reference
+attr nextFocusForward 0101033c reference
+attr nextFocusLeft 010100e1 reference
+attr nextFocusRight 010100e2 reference
+attr nextFocusUp 010100e3 reference
+attr noHistory 0101022d boolean
+attr nonInteractiveUiTimeout 0101058f integer
+attr normalScreens 01010285 boolean
+attr notificationTimeout 01010383 integer
+attr numColumns 01010118 integer|enum auto_fit=ffffffff
+attr numStars 01010144 integer
+attr numberPickerStyle 01010524 reference
+attr numbersBackgroundColor 010104a2 color
+attr numbersInnerTextColor 010104e1 color
+attr numbersSelectorColor 010104a3 color
+attr numbersTextColor 010104a1 color
+attr numeric 01010165 flags integer=1 signed=3 decimal=5
+attr numericModifiers 0101054f flags META=10000 CTRL=1000 ALT=2 SHIFT=1 SYM=4 FUNCTION=8
+attr numericShortcut 010101e4 string
+attr offset 01010514 float
+attr onClick 0101026f string
+attr oneshot 01010197 boolean
+attr opacity 0101031e enum opaque=ffffffff transparent=fffffffe translucent=fffffffd
+attr opticalInsetBottom 0101058b dimension
+attr opticalInsetLeft 01010588 dimension
+attr opticalInsetRight 0101058a dimension
+attr opticalInsetTop 01010589 dimension
+attr order 010101ea integer
+attr orderInCategory 010101df integer
+attr ordering 010102e2 enum together=0 sequentially=1
+attr orderingFromXml 010101e7 boolean
+attr orientation 010100c4 enum horizontal=0 vertical=1
+attr outAnimation 01010178 reference
+attr outlineAmbientShadowColor 01010582 color
+attr outlineProvider 010104b8 enum background=0 none=1 bounds=2 paddedBounds=3
+attr outlineSpotShadowColor 01010581 color
+attr overScrollFooter 010102c3 reference|color
+attr overScrollHeader 010102c2 reference|color
+attr overScrollMode 010102c1 enum always=0 ifContentScrolls=1 never=2
+attr overlapAnchor 01010462 boolean
+attr overridesImplicitlyEnabledSubtype 010103a2 boolean
+attr packageNames 01010381 string
+attr packageType 01010587 string
+attr padding 010100d5 dimension
+attr paddingBottom 010100d9 dimension
+attr paddingEnd 010103b4 dimension
+attr paddingHorizontal 0101053d dimension
+attr paddingLeft 010100d6 dimension
+attr paddingMode 01010457 enum nest=0 stack=1
+attr paddingRight 010100d8 dimension
+attr paddingStart 010103b3 dimension
+attr paddingTop 010100d7 dimension
+attr paddingVertical 0101053e dimension
+attr pageSizeCompat 010106ab enum enabled=20 disabled=40
+attr panelBackground 0101005e reference|color
+attr panelColorBackground 01010061 reference|color
+attr panelColorForeground 01010060 reference|color
+attr panelFullBackground 0101005f reference|color
+attr panelTextAppearance 01010062 reference
+attr parentActivityName 010103a7 string
+attr password 0101015c boolean
+attr passwordsActivity 0101063f string
+attr path 0101002a string
+attr pathAdvancedPattern 01010620 string
+attr pathData 01010405 string
+attr pathPattern 0101002c string
+attr pathPrefix 0101002b string
+attr pathSuffix 0101061e string
+attr patternPathData 010104ca string
+attr permission 01010006 string
+attr permissionFlags 010103c7 flags costsMoney=1 removed=2 hardRestricted=4 softRestricted=8 immutablyRestricted=10 allowedInPrivateComputeCore=20
+attr permissionGroup 0101000a string
+attr permissionGroupFlags 010103c5 flags personalInfo=1
+attr persistableMode 0101042d enum persistRootOnly=0 persistNever=1 persistAcrossReboots=2
+attr persistent 0101000d boolean
+attr persistentDrawingCache 010100ee flags none=0 animation=1 scrolling=2 all=3
+attr persistentWhenFeatureAvailable 01010563 string
+attr phoneNumber 01010167 boolean
+attr physicalKeyboardHintLanguageTag 0101067b string
+attr physicalKeyboardHintLayoutType 0101067c string
+attr pivotX 010101b5 float|fraction
+attr pivotY 010101b6 float|fraction
+attr playHomeTransitionSound 01010646 boolean
+attr pointerIcon 01010509 enum none=0 arrow=3e8 context_menu=3e9 hand=3ea help=3eb wait=3ec cell=3ee crosshair=3ef text=3f0 vertical_text=3f1 alias=3f2 copy=3f3 no_drop=3f4 all_scroll=3f5 horizontal_double_arrow=3f6 vertical_double_arrow=3f7 top_right_diagonal_double_arrow=3f8 top_left_diagonal_double_arrow=3f9 zoom_in=3fa zoom_out=3fb grab=3fc grabbing=3fd handwriting=3fe
+attr popupAnimationStyle 010102c9 reference
+attr popupBackground 01010176 reference|color
+attr popupCharacters 01010244 string
+attr popupElevation 0101048c dimension
+attr popupEnterTransition 0101051f reference
+attr popupExitTransition 01010520 reference
+attr popupKeyboard 01010243 reference
+attr popupLayout 0101023b reference
+attr popupMenuStyle 01010300 reference
+attr popupTheme 010104a9 reference
+attr popupWindowStyle 01010076 reference
+attr port 01010029 string
+attr positiveButtonText 010101f5 string
+attr preferKeepClear 0101065d boolean
+attr preferMinimalPostProcessing 0101060c boolean
+attr preferenceCategoryStyle 0101008c reference
+attr preferenceFragmentStyle 01010506 reference
+attr preferenceInformationStyle 0101008d reference
+attr preferenceLayoutChild 01010094 reference
+attr preferenceScreenStyle 0101008b reference
+attr preferenceStyle 0101008e reference
+attr presentationTheme 010103c0 reference
+attr preserveLegacyExternalStorage 01010614 boolean
+attr previewImage 010102da reference
+attr previewLayout 01010627 reference
+attr primaryContentAlpha 01010552 float
+attr priority 0101001c integer
+attr privateComputeCore 010106b5 boolean
+attr privateImeOptions 01010223 string
+attr process 01010011 string
+attr progress 01010137 integer
+attr progressBackgroundTint 01010465 color
+attr progressBackgroundTintMode 01010466 enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr progressBarPadding 01010319 dimension
+attr progressBarStyle 01010077 reference
+attr progressBarStyleHorizontal 01010078 reference
+attr progressBarStyleInverse 01010287 reference
+attr progressBarStyleLarge 0101007a reference
+attr progressBarStyleLargeInverse 01010289 reference
+attr progressBarStyleSmall 01010079 reference
+attr progressBarStyleSmallInverse 01010288 reference
+attr progressBarStyleSmallTitle 0101020f reference
+attr progressDrawable 0101013c reference
+attr progressTint 01010463 color
+attr progressTintMode 01010464 enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr prompt 0101017b reference
+attr propertyName 010102e1 string
+attr propertyXName 01010474 string
+attr propertyYName 01010475 string
+attr protectionLevel 01010009 flags normal=0 dangerous=1 signature=2 signatureOrSystem=3 internal=4 privileged=10 system=10 development=20 appop=40 pre23=80 installer=100 verifier=200 preinstalled=400 setup=800 instant=1000 runtime=2000 oem=4000 vendorPrivileged=8000 textClassifier=10000 configurator=80000 incidentReportApprover=100000 appPredictor=200000 module=400000 companion=800000 retailDemo=1000000 recents=2000000 role=4000000 knownSigner=8000000
+attr publicKey 010103a6 string
+attr query 0101068f string
+attr queryActionMsg 010101db string
+attr queryAdvancedPattern 01010692 string
+attr queryAfterZeroResults 01010282 boolean
+attr queryBackground 01010487 reference
+attr queryHint 01010358 string
+attr queryPattern 01010691 string
+attr queryPrefix 01010690 string
+attr querySuffix 01010693 string
+attr quickContactBadgeStyleSmallWindowLarge 010102b3 reference
+attr quickContactBadgeStyleSmallWindowMedium 010102b2 reference
+attr quickContactBadgeStyleSmallWindowSmall 010102b1 reference
+attr quickContactBadgeStyleWindowLarge 010102b0 reference
+attr quickContactBadgeStyleWindowMedium 010102af reference
+attr quickContactBadgeStyleWindowSmall 010102ae reference
+attr radioButtonStyle 0101007e reference
+attr radius 010101a8 dimension
+attr rating 01010145 float
+attr ratingBarStyle 0101007c reference
+attr ratingBarStyleIndicator 01010210 reference
+attr ratingBarStyleSmall 0101007d reference
+attr readPermission 01010007 string
+attr recognitionService 0101049c string
+attr recreateOnConfigChanges 01010547 flags mcc=1 mnc=2 touchscreen=8 keyboard=10 keyboardHidden=20 navigation=40 colorMode=4000
+attr recycleEnabled 01010559 boolean
+attr relinquishTaskIdentity 01010476 boolean
+attr reparent 010104bc boolean
+attr reparentWithOverlay 010104bd boolean
+attr repeatCount 010101bf integer|enum infinite=ffffffff
+attr repeatMode 010101c0 enum restart=1 reverse=2
+attr reqFiveWayNav 01010232 boolean
+attr reqHardKeyboard 01010229 boolean
+attr reqKeyboardType 01010228 enum undefined=0 nokeys=1 qwerty=2 twelvekey=3
+attr reqNavigation 0101022a enum undefined=0 nonav=1 dpad=2 trackball=3 wheel=4
+attr reqTouchScreen 01010227 enum undefined=0 notouch=1 stylus=2 finger=3
+attr requestForegroundServiceExemption 0101064a boolean
+attr requestLegacyExternalStorage 01010603 boolean
+attr requestRawExternalStorageAccess 01010645 boolean
+attr requireContentUriPermissionFromCaller 0101069b string|enum none=0 read=1 write=2 readOrWrite=3 readAndWrite=4
+attr requireDeviceScreenOn 0101061d boolean
+attr requireDeviceUnlock 010103ec boolean
+attr required 0101028e boolean
+attr requiredAccountType 010103d6 string
+attr requiredDisplayCategory 01010679 string
+attr requiredFeature 01010554 string
+attr requiredForAllUsers 010103d0 boolean
+attr requiredNotFeature 01010555 string
+attr requiredSplitTypes 0101064e string
+attr requiredSystemPropertyName 01010565 string
+attr requiredSystemPropertyValue 01010566 string
+attr requiresFadingEdge 010103a5 flags none=0 horizontal=1000 vertical=2000
+attr requiresSmallestWidthDp 01010364 integer
+attr resetEnabledSettingsOnAppDataCleared 01010652 boolean
+attr resizeClip 010104cf boolean
+attr resizeMode 01010363 integer|flags none=0 horizontal=1 vertical=2
+attr resizeable 0101028d boolean
+attr resizeableActivity 010104f6 boolean
+attr resource 01010025 reference
+attr resourcesMap 01010609 reference
+attr restoreAnyVersion 010102ba boolean
+attr restoreNeedsApplication 0101029d boolean
+attr restrictedAccountType 010103d5 string
+attr restrictionType 01010493 enum hidden=0 bool=1 choice=2 multi-select=4 integer=5 string=6 bundle=7 bundle_array=8
+attr resumeWhilePausing 010104b2 boolean
+attr reversible 0101044b boolean
+attr revisionCode 010104d5 integer
+attr right 010101af dimension
+attr ringtonePreferenceStyle 01010093 reference
+attr ringtoneType 010101f9 flags ringtone=1 notification=2 alarm=4 all=7
+attr rollbackDataPolicy 01010617 enum restore=0 wipe=1 retain=2
+attr rotation 01010326 float
+attr rotationAnimation 0101053a flags rotate=0 crossfade=1 jumpcut=2 seamless=3
+attr rotationX 01010327 float
+attr rotationY 01010328 float
+attr roundIcon 0101052c reference
+attr rowCount 01010375 integer
+attr rowDelay 010101d0 float|fraction
+attr rowEdgeFlags 01010241 flags top=4 bottom=8
+attr rowHeight 01010132 dimension
+attr rowOrderPreserved 01010376 boolean
+attr saveEnabled 010100e7 boolean
+attr scaleGravity 010101fe flags top=30 bottom=50 left=3 right=5 center_vertical=10 fill_vertical=70 center_horizontal=1 fill_horizontal=7 center=11 fill=77 clip_vertical=80 clip_horizontal=8 start=800003 end=800005
+attr scaleHeight 010101fd string
+attr scaleType 0101011d enum matrix=0 fitXY=1 fitStart=2 fitCenter=3 fitEnd=4 center=5 centerCrop=6 centerInside=7
+attr scaleWidth 010101fc string
+attr scaleX 01010324 float
+attr scaleY 01010325 float
+attr scheme 01010027 string
+attr screenDensity 010102cb integer|enum ldpi=78 mdpi=a0 hdpi=f0 xhdpi=140 xxhdpi=1e0 xxxhdpi=280
+attr screenOrientation 0101001e enum unspecified=ffffffff landscape=0 portrait=1 user=2 behind=3 sensor=4 nosensor=5 sensorLandscape=6 sensorPortrait=7 reverseLandscape=8 reversePortrait=9 fullSensor=a userLandscape=b userPortrait=c fullUser=d locked=e
+attr screenReaderFocusable 01010574 boolean
+attr screenSize 010102ca enum small=c8 normal=12c large=190 xlarge=1f4
+attr scrollHorizontally 0101015b boolean
+attr scrollIndicators 010104e6 flags none=0 top=1 bottom=2 left=4 right=8 start=10 end=20
+attr scrollViewStyle 01010080 reference
+attr scrollX 010100d2 dimension
+attr scrollY 010100d3 dimension
+attr scrollbarAlwaysDrawHorizontalTrack 01010068 boolean
+attr scrollbarAlwaysDrawVerticalTrack 01010069 boolean
+attr scrollbarDefaultDelayBeforeFade 010102a9 integer
+attr scrollbarFadeDuration 010102a8 integer
+attr scrollbarSize 01010063 dimension
+attr scrollbarStyle 0101007f enum insideOverlay=0 insideInset=1000000 outsideOverlay=2000000 outsideInset=3000000
+attr scrollbarThumbHorizontal 01010064 reference
+attr scrollbarThumbVertical 01010065 reference
+attr scrollbarTrackHorizontal 01010066 reference
+attr scrollbarTrackVertical 01010067 reference
+attr scrollbars 010100de flags none=0 horizontal=100 vertical=200
+attr scrollingCache 010100fe boolean
+attr sdkVersion 01010610 integer
+attr searchButtonText 01010205 string
+attr searchHintIcon 010104d4 reference
+attr searchIcon 01010483 reference
+attr searchKeyphrase 0101045f string
+attr searchKeyphraseId 0101045e integer
+attr searchKeyphraseRecognitionFlags 010104a6 flags none=0 voiceTrigger=1 userIdentification=2
+attr searchKeyphraseSupportedLocales 01010460 string
+attr searchMode 010101d5 flags showSearchLabelAsBadge=4 showSearchIconAsBadge=8 queryRewriteFromData=10 queryRewriteFromText=20
+attr searchResultHighlightColor 01010682 color
+attr searchSettingsDescription 0101028a string
+attr searchSuggestAuthority 010101d6 string
+attr searchSuggestIntentAction 010101d9 string
+attr searchSuggestIntentData 010101da string
+attr searchSuggestPath 010101d7 string
+attr searchSuggestSelection 010101d8 string
+attr searchSuggestThreshold 0101026d integer
+attr searchViewStyle 01010480 reference
+attr secondaryContentAlpha 01010553 float
+attr secondaryProgress 01010138 integer
+attr secondaryProgressTint 01010467 color
+attr secondaryProgressTintMode 01010468 enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr secureElementName 01010602 string
+attr seekBarStyle 0101007b reference
+attr segmentedButtonStyle 01010330 reference
+attr selectAllOnFocus 0101015e boolean
+attr selectable 010101e6 boolean
+attr selectableAsDefault 01010640 boolean
+attr selectableItemBackground 0101030e reference
+attr selectableItemBackgroundBorderless 0101045c reference
+attr selectedDateVerticalBar 01010347 reference
+attr selectedWeekBackgroundColor 01010342 color|reference
+attr selectionDividerHeight 01010598 dimension
+attr sessionService 0101043d string
+attr settingsActivity 01010225 string
+attr settingsSliceUri 01010593 string
+attr settingsSubtitle 01010686 string
+attr setupActivity 10103f6 string
+attr shadowColor 01010161 color
+attr shadowDx 01010162 float
+attr shadowDy 01010163 float
+attr shadowRadius 01010164 float
+attr shape 0101019a enum rectangle=0 oval=1 line=2 ring=3 arc=4
+attr shareInterpolator 010101bb boolean
+attr sharedUserId 0101000b string
+attr sharedUserLabel 01010261 reference
+attr sharedUserMaxSdkVersion 0101064d integer
+attr shell 01010594 boolean
+attr shiftDrawingOffsetForStartOverhang 010106a2 boolean
+attr shortLabel 010106b4 string
+attr shortcutDisabledMessage 0101052b reference
+attr shortcutId 01010528 string
+attr shortcutLongLabel 0101052a reference
+attr shortcutShortLabel 01010529 reference
+attr shouldDefaultToObserveMode 010106a0 boolean
+attr shouldDisableView 010101ee boolean
+attr shouldUseDefaultUnfoldTransition 0101064c boolean
+attr showAsAction 010102d9 flags never=0 ifRoom=1 always=2 withText=4 collapseActionView=8
+attr showBackdrop 0101065c boolean
+attr showClockAndComplications 01010654 boolean
+attr showDefault 010101fa boolean
+attr showDividers 01010329 flags none=0 beginning=1 middle=2 end=4
+attr showForAllUsers 010104ef boolean
+attr showInInputMethodPicker 01010648 boolean
+attr showMetadataInPreview 0101052f boolean
+attr showOnLockScreen 010103c9 boolean
+attr showSilent 010101fb boolean
+attr showText 010104ad boolean
+attr showWeekNumber 0101033e boolean
+attr showWhenLocked 01010569 boolean
+attr shownWeekCount 01010341 integer
+attr shrinkColumns 0101014a string
+attr singleLine 0101015d boolean
+attr singleLineTitle 0101055c boolean
+attr singleUser 010103bf boolean
+attr slideEdge 01010430 enum left=3 top=30 right=5 bottom=50 start=800003 end=800005
+attr smallIcon 0101029e reference
+attr smallScreens 01010284 boolean
+attr smoothScrollbar 01010231 boolean
+attr solidColor 0101034a color|reference
+attr soundEffectsEnabled 01010215 boolean
+attr spacing 01010113 dimension
+attr spinnerDropDownItemStyle 01010087 reference
+attr spinnerItemStyle 01010089 reference
+attr spinnerMode 010102f1 enum dialog=0 dropdown=1
+attr spinnerStyle 01010081 reference
+attr spinnersShown 0101034b boolean
+attr splashScreenTheme 01010631 reference
+attr splitMotionEvents 010102ef boolean
+attr splitName 01010549 string
+attr splitTrack 0101044c boolean
+attr splitTypes 0101064f string
+attr spotShadowAlpha 010104bf float
+attr src 01010119 reference|color
+attr ssp 010103e3 string
+attr sspAdvancedPattern 01010621 string
+attr sspPattern 010103e5 string
+attr sspPrefix 010103e4 string
+attr sspSuffix 0101061f string
+attr stackFromBottom 010100fd boolean
+attr stackViewStyle 0101043e reference
+attr starStyle 01010082 reference
+attr start 010104db dimension
+attr startColor 0101019d color
+attr startDelay 010103e2 integer
+attr startOffset 010101be integer
+attr startX 01010510 float
+attr startY 01010511 float
+attr startYear 0101017c integer
+attr state 010106bf enum foreground=64 perceptible=c8 background=12c
+attr stateListAnimator 01010448 reference
+attr stateNotNeeded 01010016 boolean
+attr state_above_anchor 010100aa boolean
+attr state_accelerated 0101031b boolean
+attr state_activated 010102fe boolean
+attr state_active 010100a2 boolean
+attr state_checkable 0101009f boolean
+attr state_checked 010100a0 boolean
+attr state_drag_can_accept 01010368 boolean
+attr state_drag_hovered 01010369 boolean
+attr state_empty 010100a9 boolean
+attr state_enabled 0101009e boolean
+attr state_expanded 010100a8 boolean
+attr state_first 010100a4 boolean
+attr state_focused 0101009c boolean
+attr state_hovered 01010367 boolean
+attr state_last 010100a6 boolean
+attr state_long_pressable 0101023c boolean
+attr state_middle 010100a5 boolean
+attr state_multiline 0101034d boolean
+attr state_pressed 010100a7 boolean
+attr state_selected 010100a1 boolean
+attr state_single 010100a3 boolean
+attr state_window_focused 0101009d boolean
+attr staticWallpaperPreview 01010331 reference
+attr statusBarColor 01010451 color
+attr stepSize 01010146 float
+attr stopWithTask 0101036a boolean
+attr streamType 01010209 enum voice=0 system=1 ring=2 music=3 alarm=4
+attr stretchColumns 01010149 string
+attr stretchMode 01010116 enum none=0 spacingWidth=1 columnWidth=2 spacingWidthUniform=3
+attr strokeAlpha 010104cb float
+attr strokeColor 01010406 color
+attr strokeLineCap 0101040b enum butt=0 round=1 square=2
+attr strokeLineJoin 0101040c enum miter=0 round=1 bevel=2
+attr strokeMiterLimit 0101040d float
+attr strokeWidth 01010407 float
+attr stylusHandwritingSettingsActivity 01010684 string
+attr subMenuArrow 010104f3 reference
+attr submitBackground 01010488 reference
+attr subtitle 010102d1 string
+attr subtitleTextAppearance 0101042f reference
+attr subtitleTextColor 010104e4 color
+attr subtitleTextStyle 010102f9 reference
+attr subtypeExtraValue 0101039a string
+attr subtypeId 010103c1 integer
+attr subtypeLocale 01010399 string
+attr suggestActionMsg 010101dc string
+attr suggestActionMsgColumn 010101dd string
+attr suggestionBackgroundColor 010106b8 reference|color
+attr suggestionCornerRadius 010106b9 dimension
+attr suggestionRowLayout 01010486 reference
+attr summary 010101e9 string
+attr summaryColumn 010102a2 string
+attr summaryOff 010101f0 string
+attr summaryOn 010101ef string
+attr supplementalDescription 010106a8 string
+attr supportedTypes 01010651 reference
+attr supportsAmbientMode 0101058d boolean
+attr supportsAssist 010104f0 boolean
+attr supportsBatteryGameMode 01010656 boolean
+attr supportsConnectionlessStylusHandwriting 0101069f boolean
+attr supportsInlineSuggestions 0101060d boolean
+attr supportsInlineSuggestionsWithTouchExploration 0101066d boolean
+attr supportsLaunchVoiceAssistFromKeyguard 010104f1 boolean
+attr supportsLocalInteraction 0101050f boolean
+attr supportsMultipleDisplays 01010596 boolean
+attr supportsPerformanceGameMode 01010657 boolean
+attr supportsPictureInPicture 010104f7 boolean
+attr supportsRtl 010103af boolean
+attr supportsStylusHandwriting 01010653 boolean
+attr supportsSwitchingToNextInputMethod 010103eb boolean
+attr supportsUploading 0101029b boolean
+attr suppressesSpellChecker 01010643 boolean
+attr switchMinWidth 01010370 dimension
+attr switchPadding 01010371 dimension
+attr switchPreferenceStyle 0101036d reference
+attr switchStyle 0101043f reference
+attr switchTextAppearance 0101036e reference
+attr switchTextOff 0101036c string
+attr switchTextOn 0101036b string
+attr syncable 01010019 boolean
+attr systemUserOnly 0101068d boolean
+attr tabStripEnabled 010102bd boolean
+attr tabStripLeft 010102bb reference
+attr tabStripRight 010102bc reference
+attr tabWidgetStyle 01010083 reference
+attr tag 010100d1 string
+attr targetActivity 01010202 string
+attr targetCellHeight 01010635 integer
+attr targetCellWidth 01010634 integer
+attr targetClass 0101002f string
+attr targetDescriptions 010103a0 reference
+attr targetId 010103dc reference
+attr targetName 0101044d string
+attr targetPackage 01010021 string
+attr targetProcesses 01010541 string
+attr targetSandboxVersion 0101054c integer
+attr targetSdkVersion 01010270 integer|string
+attr taskAffinity 01010012 string
+attr taskCloseEnterAnimation 010100be reference
+attr taskCloseExitAnimation 010100bf reference
+attr taskOpenEnterAnimation 010100bc reference
+attr taskOpenExitAnimation 010100bd reference
+attr taskToBackEnterAnimation 010100c2 reference
+attr taskToBackExitAnimation 010100c3 reference
+attr taskToFrontEnterAnimation 010100c0 reference
+attr taskToFrontExitAnimation 010100c1 reference
+attr tension 0101026a float
+attr testOnly 01010272 boolean
+attr text 0101014f string
+attr textAlignment 010103b1 integer|enum inherit=0 gravity=1 textStart=2 textEnd=3 center=4 viewStart=5 viewEnd=6
+attr textAllCaps 0101038c boolean
+attr textAppearance 01010034 reference
+attr textAppearanceButton 01010207 reference
+attr textAppearanceInverse 01010035 reference
+attr textAppearanceLarge 01010040 reference
+attr textAppearanceLargeInverse 01010043 reference
+attr textAppearanceLargePopupMenu 01010301 reference
+attr textAppearanceListItem 0101039e reference
+attr textAppearanceListItemSecondary 01010432 reference
+attr textAppearanceListItemSmall 0101039f reference
+attr textAppearanceMedium 01010041 reference
+attr textAppearanceMediumInverse 01010044 reference
+attr textAppearancePopupMenuHeader 01010502 reference
+attr textAppearanceSearchResultSubtitle 010102a0 reference
+attr textAppearanceSearchResultTitle 010102a1 reference
+attr textAppearanceSmall 01010042 reference
+attr textAppearanceSmallInverse 01010045 reference
+attr textAppearanceSmallPopupMenu 01010302 reference
+attr textCheckMark 01010046 reference
+attr textCheckMarkInverse 01010047 reference
+attr textColor 01010098 reference|color
+attr textColorAlertDialogListItem 01010306 reference|color
+attr textColorHighlight 01010099 reference|color
+attr textColorHighlightInverse 0101034f reference|color
+attr textColorHint 0101009a reference|color
+attr textColorHintInverse 0101003f reference|color
+attr textColorLink 0101009b reference|color
+attr textColorLinkInverse 01010350 reference|color
+attr textColorPrimary 01010036 reference|color
+attr textColorPrimaryDisableOnly 01010037 reference|color
+attr textColorPrimaryInverse 01010039 reference|color
+attr textColorPrimaryInverseDisableOnly 0101028b reference|color
+attr textColorPrimaryInverseNoDisable 0101003d reference|color
+attr textColorPrimaryNoDisable 0101003b reference|color
+attr textColorSecondary 01010038 reference|color
+attr textColorSecondaryInverse 0101003a reference|color
+attr textColorSecondaryInverseNoDisable 0101003e reference|color
+attr textColorSecondaryNoDisable 0101003c reference|color
+attr textColorTertiary 01010212 reference|color
+attr textColorTertiaryInverse 01010213 reference|color
+attr textCursorDrawable 01010362 reference
+attr textDirection 010103b0 integer|enum inherit=0 firstStrong=1 anyRtl=2 ltr=3 rtl=4 locale=5 firstStrongLtr=6 firstStrongRtl=7
+attr textEditNoPasteWindowLayout 01010315 reference
+attr textEditPasteWindowLayout 01010314 reference
+attr textEditSideNoPasteWindowLayout 0101035f reference
+attr textEditSidePasteWindowLayout 0101035e reference
+attr textEditSuggestionItemLayout 01010374 reference
+attr textFilterEnabled 010100ff boolean
+attr textFontWeight 01010585 integer
+attr textIsSelectable 01010316 boolean
+attr textLocale 01010592 string
+attr textOff 01010125 string
+attr textOn 01010124 string
+attr textScaleX 01010151 float
+attr textSelectHandle 010102c7 reference
+attr textSelectHandleLeft 010102c5 reference
+attr textSelectHandleRight 010102c6 reference
+attr textSelectHandleWindowStyle 010102c8 reference
+attr textSize 01010095 dimension
+attr textStyle 01010097 flags normal=0 bold=1 italic=2
+attr textSuggestionsWindowStyle 01010373 reference
+attr textViewStyle 01010084 reference
+attr theme 01010000 reference
+attr thickness 01010260 dimension
+attr thicknessRatio 0101019c float
+attr thumb 01010142 reference
+attr thumbOffset 01010143 dimension
+attr thumbPosition 010104e5 enum midpoint=0 inside=1
+attr thumbTextPadding 01010372 dimension
+attr thumbTint 01010471 color
+attr thumbTintMode 01010472 enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr thumbnail 010102a5 reference
+attr tickMark 0101050a reference
+attr tickMarkTint 0101050b color
+attr tickMarkTintMode 0101050c enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr tileMode 01010201 enum disabled=ffffffff clamp=0 repeat=1 mirror=2
+attr tileModeX 01010477 enum disabled=ffffffff clamp=0 repeat=1 mirror=2
+attr tileModeY 01010478 enum disabled=ffffffff clamp=0 repeat=1 mirror=2
+attr tileService 01010667 string
+attr timePickerDialogTheme 0101049e reference
+attr timePickerMode 010104b4 enum spinner=1 clock=2
+attr timePickerStyle 0101049d reference
+attr timeZone 010103cc string
+attr tint 01010121 color
+attr tintMode 010103fb enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr title 010101e1 string
+attr titleCondensed 010101e2 string
+attr titleMargin 010104f8 dimension
+attr titleMarginBottom 010104fc dimension
+attr titleMarginEnd 010104fa dimension
+attr titleMarginStart 010104f9 dimension
+attr titleMarginTop 010104fb dimension
+attr titleTextAppearance 0101042e reference
+attr titleTextColor 010104e3 color
+attr titleTextStyle 010102f8 reference
+attr toAlpha 010101cb float
+attr toDegrees 010101b4 float
+attr toExtendBottom 01010666 float|fraction|dimension
+attr toExtendLeft 01010663 float|fraction|dimension
+attr toExtendRight 01010665 float|fraction|dimension
+attr toExtendTop 01010664 float|fraction|dimension
+attr toId 01010449 reference
+attr toScene 010103de reference
+attr toXDelta 010101c7 float|fraction|dimension
+attr toXScale 010101c3 float|fraction|dimension
+attr toYDelta 010101c9 float|fraction|dimension
+attr toYScale 010101c5 float|fraction|dimension
+attr toolbarStyle 010104aa reference
+attr tooltipText 01010534 string
+attr top 010101ae dimension
+attr topBright 010100cb reference|color
+attr topDark 010100c7 reference|color
+attr topLeftRadius 010101a9 dimension
+attr topOffset 01010258 dimension
+attr topRightRadius 010101aa dimension
+attr touchscreenBlocksFocus 0101048f boolean
+attr track 0101036f reference
+attr trackTint 010104d9 color
+attr trackTintMode 010104da enum src_over=3 src_in=5 src_atop=9 multiply=e screen=f add=10
+attr transcriptMode 01010100 enum disabled=0 normal=1 alwaysScroll=2
+attr transformPivotX 01010320 dimension
+attr transformPivotY 01010321 dimension
+attr transition 010103df reference
+attr transitionGroup 01010401 boolean
+attr transitionName 01010400 string
+attr transitionOrdering 010103e0 enum together=0 sequential=1
+attr transitionVisibilityMode 0101047c flags mode_in=1 mode_out=2
+attr translateX 0101045a float
+attr translateY 0101045b float
+attr translationX 01010322 dimension
+attr translationY 01010323 dimension
+attr translationZ 010103fa dimension
+attr trimPathEnd 01010409 float
+attr trimPathOffset 0101040a float
+attr trimPathStart 01010408 float
+attr ttcIndex 0101056f integer
+attr tunerCount 0101051d integer
+attr turnScreenOn 0101056a boolean
+attr type 010101a1 enum linear=0 radial=1 sweep=2
+attr typeface 01010096 enum normal=0 sans=1 serif=2 monospace=3
+attr uiOptions 01010398 flags none=0 splitActionBarWhenNarrow=1
+attr uncertainGestureColor 01010276 color
+attr unfocusedMonthDateColor 01010344 color|reference
+attr unselectedAlpha 0101020e float
+attr updatePeriodMillis 01010250 integer
+attr use32bitAbi 01010515
+attr useAppZygote 01010597 boolean
+attr useBoundsForWidth 01010698 boolean
+attr useDefaultMargins 01010379 boolean
+attr useEmbeddedDex 0101059e boolean
+attr useIntrinsicSizeAsMinimum 01010310 boolean
+attr useLevel 0101019f boolean
+attr useLocalePreferredLineHeightForMinimum 0101069d boolean
+attr userRestriction 01010584 string
+attr userSelectable 010106ad boolean
+attr userVisible 01010291 boolean
+attr usesAssistData 010106b1 boolean
+attr usesAssistScreenshots 010106b2 boolean
+attr usesAssistStructureScreenContent 010106b3 boolean
+attr usesCleartextTraffic 010104ec boolean
+attr usesNonSdkApi 0101058e boolean
+attr usesPermissionFlags 01010644 flags neverForLocation=10000 onlyForLocationButton=20000 onlyForPrivateComputeCore=40000
+attr value 01010024 string|integer|color|float|boolean
+attr valueFrom 010102de float|integer|color|dimension|string
+attr valueTo 010102df float|integer|color|dimension|string
+attr valueType 010102e0 enum floatType=0 intType=1 pathType=2 colorType=3
+attr variablePadding 01010195 boolean
+attr vendor 010103e7 string
+attr version 01010519 integer
+attr versionCode 0101021b integer
+attr versionCodeMajor 01010576 integer
+attr versionMajor 01010577 integer
+attr versionName 0101021c string
+attr verticalCorrection 0101023a dimension
+attr verticalDivider 0101012e reference
+attr verticalGap 01010240 dimension|fraction
+attr verticalScrollbarPosition 01010334 enum defaultPosition=0 left=1 right=2
+attr verticalSpacing 01010115 dimension
+attr viewportHeight 01010403 float
+attr viewportWidth 01010402 float
+attr visibility 010100dc enum visible=0 invisible=1 gone=2
+attr visible 01010194 boolean
+attr visibleToInstantApps 01010531 boolean
+attr visualQueryDetectionService 0101067a string
+attr vmSafeMode 010102b8 boolean
+attr voiceIcon 01010484 reference
+attr voiceLanguage 01010255 string
+attr voiceLanguageModel 01010253 string
+attr voiceMaxResults 01010256 integer
+attr voicePromptText 01010254 string
+attr voiceSearchMode 01010252 flags showVoiceSearchButton=1 launchWebSearch=2 launchRecognizer=4
+attr wallpaperCloseEnterAnimation 01010295 reference
+attr wallpaperCloseExitAnimation 01010296 reference
+attr wallpaperIntraCloseEnterAnimation 01010299 reference
+attr wallpaperIntraCloseExitAnimation 0101029a reference
+attr wallpaperIntraOpenEnterAnimation 01010297 reference
+attr wallpaperIntraOpenExitAnimation 01010298 reference
+attr wallpaperOpenEnterAnimation 01010293 reference
+attr wallpaperOpenExitAnimation 01010294 reference
+attr wantsRoleHolderPriority 010106ac boolean
+attr webTextViewStyle 010102b9 reference
+attr webViewStyle 01010085 reference
+attr weekDayTextAppearance 01010348 reference
+attr weekNumberColor 01010345 color|reference
+attr weekSeparatorLineColor 01010346 color|reference
+attr weightSum 01010128 float
+attr widgetCategory 010103c4 integer|flags home_screen=1 keyguard=2 searchbox=4 not_keyguard=8
+attr widgetFeatures 01010579 integer|flags reconfigurable=1 hide_from_picker=2 configuration_optional=4
+attr widgetLayout 010101eb reference
+attr width 01010159 dimension
+attr windowActionBar 010102cd boolean
+attr windowActionBarOverlay 010102e4 boolean
+attr windowActionModeOverlay 010102dd boolean
+attr windowActivityTransitions 010104cd boolean
+attr windowAllowEnterTransitionOverlap 0101043c boolean
+attr windowAllowReturnTransitionOverlap 0101043b boolean
+attr windowAnimationStyle 010100ae reference
+attr windowBackground 01010054 reference|color
+attr windowBackgroundBlurRadius 0101062b dimension
+attr windowBackgroundFallback 01010503 reference|color
+attr windowBlurBehindEnabled 0101061c boolean
+attr windowBlurBehindRadius 0101061b dimension
+attr windowClipToOutline 010104ab boolean
+attr windowCloseOnTouchOutside 0101035b boolean
+attr windowContentOverlay 01010059 reference
+attr windowContentTransitionManager 010103f9 reference
+attr windowContentTransitions 010103f8 boolean
+attr windowDisablePreview 01010222 boolean
+attr windowDrawsSystemBarBackgrounds 01010450 boolean
+attr windowElevation 01010490 dimension
+attr windowEnableSplitTouch 01010317 boolean
+attr windowEnterAnimation 010100b4 reference
+attr windowEnterTransition 01010437 reference
+attr windowExitAnimation 010100b5 reference
+attr windowExitTransition 01010438 reference
+attr windowFrame 01010055 reference
+attr windowFullscreen 0101020d boolean
+attr windowHideAnimation 010100b7 reference
+attr windowIsFloating 01010057 boolean
+attr windowIsFrameRatePowerSavingsBalanced 010106a3 boolean
+attr windowIsTranslucent 01010058 boolean
+attr windowLayoutAffinity 01010619 string
+attr windowLayoutInDisplayCutoutMode 01010586 enum default=0 shortEdges=1 never=2 always=3
+attr windowLightNavigationBar 0101056c boolean
+attr windowLightStatusBar 010104e0 boolean
+attr windowMinWidthMajor 01010356 dimension|fraction
+attr windowMinWidthMinor 01010357 dimension|fraction
+attr windowNoDisplay 0101021e boolean
+attr windowNoMoveAnimation 01010685 boolean
+attr windowNoTitle 01010056 boolean
+attr windowOptOutEdgeToEdgeEnforcement 0101069a boolean
+attr windowOverscan 010103cf boolean
+attr windowReenterTransition 010104af reference
+attr windowReturnTransition 010104ae reference
+attr windowSharedElementEnterTransition 01010439 reference
+attr windowSharedElementExitTransition 0101043a reference
+attr windowSharedElementReenterTransition 010104b1 reference
+attr windowSharedElementReturnTransition 010104b0 reference
+attr windowSharedElementsUseOverlay 010104bb boolean
+attr windowShowAnimation 010100b6 reference
+attr windowShowWallpaper 01010292 boolean
+attr windowSoftInputMode 0101022b flags stateUnspecified=0 stateUnchanged=1 stateHidden=2 stateAlwaysHidden=3 stateVisible=4 stateAlwaysVisible=5 adjustUnspecified=0 adjustResize=10 adjustPan=20 adjustNothing=30
+attr windowSplashScreenAnimatedIcon 0101062d reference
+attr windowSplashScreenAnimationDuration 0101062e integer
+attr windowSplashScreenBackground 0101062c color
+attr windowSplashScreenBehavior 01010668 enum default=0 icon_preferred=1
+attr windowSplashScreenBrandingImage 0101062f reference
+attr windowSplashScreenIconBackgroundColor 01010630 color
+attr windowSplashscreenContent 01010564 reference
+attr windowSwipeToDismiss 10103f3 boolean
+attr windowTitleBackgroundStyle 0101005c reference
+attr windowTitleSize 0101005a dimension
+attr windowTitleStyle 0101005b reference
+attr windowTransitionBackgroundFadeDuration 01010461 integer
+attr windowTranslucentNavigation 010103f0 boolean
+attr windowTranslucentStatus 010103ef boolean
+attr writePermission 01010008 string
+attr x 010100ac dimension
+attr xlargeScreens 010102bf boolean
+attr y 010100ad dimension
+attr yearListItemTextAppearance 01010499 reference
+attr yearListSelectorColor 0101049a color
+attr yesNoPreferenceStyle 01010090 reference
+attr zAdjustment 010101c1 enum normal=0 top=1 bottom=ffffffff
+attr zygotePreloadName 0101059d string
+attr zygotePreloadNativeFunc 010106b0 string
+attr zygotePreloadNativeLib 010106af string
+bool config_assistantOnTopOfDream 01110005
+bool config_enableDefaultNotes 0111000a
+bool config_enableDefaultNotesForWorkProfile 0111000b
+bool config_enableMaterialDesignInPackageInstaller 0111000c
+bool config_enableQrCodeScannerOnLockScreen 01110008
+bool config_perDisplayFocusEnabled 01110004
+bool config_preventImeStartupUnlessTextEditor 01110007
+bool config_remoteInsetsControllerControlsSystemBars 01110006
+bool config_safetyProtectionEnabled 01110009
+bool config_sendPackageName 01110000
+bool config_showDefaultAssistant 01110001
+bool config_showDefaultEmergency 01110002
+bool config_showDefaultHome 01110003
+color background_dark 0106000e
+color background_light 0106000f
+color black 0106000c
+color darker_gray 01060000
+color holo_blue_bright 0106001b
+color holo_blue_dark 01060013
+color holo_blue_light 01060012
+color holo_green_dark 01060015
+color holo_green_light 01060014
+color holo_orange_dark 01060019
+color holo_orange_light 01060018
+color holo_purple 0106001a
+color holo_red_dark 01060017
+color holo_red_light 01060016
+color primary_text_dark 01060001
+color primary_text_dark_nodisable 01060002
+color primary_text_light 01060003
+color primary_text_light_nodisable 01060004
+color secondary_text_dark 01060005
+color secondary_text_dark_nodisable 01060006
+color secondary_text_light 01060007
+color secondary_text_light_nodisable 01060008
+color system_accent1_0 01060037
+color system_accent1_10 01060038
+color system_accent1_100 0106003a
+color system_accent1_1000 01060043
+color system_accent1_200 0106003b
+color system_accent1_300 0106003c
+color system_accent1_400 0106003d
+color system_accent1_50 01060039
+color system_accent1_500 0106003e
+color system_accent1_600 0106003f
+color system_accent1_700 01060040
+color system_accent1_800 01060041
+color system_accent1_900 01060042
+color system_accent2_0 01060044
+color system_accent2_10 01060045
+color system_accent2_100 01060047
+color system_accent2_1000 01060050
+color system_accent2_200 01060048
+color system_accent2_300 01060049
+color system_accent2_400 0106004a
+color system_accent2_50 01060046
+color system_accent2_500 0106004b
+color system_accent2_600 0106004c
+color system_accent2_700 0106004d
+color system_accent2_800 0106004e
+color system_accent2_900 0106004f
+color system_accent3_0 01060051
+color system_accent3_10 01060052
+color system_accent3_100 01060054
+color system_accent3_1000 0106005d
+color system_accent3_200 01060055
+color system_accent3_300 01060056
+color system_accent3_400 01060057
+color system_accent3_50 01060053
+color system_accent3_500 01060058
+color system_accent3_600 01060059
+color system_accent3_700 0106005a
+color system_accent3_800 0106005b
+color system_accent3_900 0106005c
+color system_background_dark 01060095
+color system_background_light 0106006a
+color system_control_activated_dark 010600a7
+color system_control_activated_light 0106007c
+color system_control_highlight_dark 010600a9
+color system_control_highlight_light 0106007e
+color system_control_normal_dark 010600a8
+color system_control_normal_light 0106007d
+color system_error_0 010600c5
+color system_error_10 010600c6
+color system_error_100 010600c8
+color system_error_1000 010600d1
+color system_error_200 010600c9
+color system_error_300 010600ca
+color system_error_400 010600cb
+color system_error_50 010600c7
+color system_error_500 010600cc
+color system_error_600 010600cd
+color system_error_700 010600ce
+color system_error_800 010600cf
+color system_error_900 010600d0
+color system_error_container_dark 010600a5
+color system_error_container_light 0106007a
+color system_error_dark 010600a3
+color system_error_dim_dark 010600e3
+color system_error_dim_light 010600de
+color system_error_light 01060078
+color system_inverse_on_surface_dark 010600d8
+color system_inverse_on_surface_light 010600d2
+color system_inverse_primary_dark 010600d9
+color system_inverse_primary_light 010600d3
+color system_inverse_surface_dark 010600da
+color system_inverse_surface_light 010600d4
+color system_neutral1_0 0106001d
+color system_neutral1_10 0106001e
+color system_neutral1_100 01060020
+color system_neutral1_1000 01060029
+color system_neutral1_200 01060021
+color system_neutral1_300 01060022
+color system_neutral1_400 01060023
+color system_neutral1_50 0106001f
+color system_neutral1_500 01060024
+color system_neutral1_600 01060025
+color system_neutral1_700 01060026
+color system_neutral1_800 01060027
+color system_neutral1_900 01060028
+color system_neutral2_0 0106002a
+color system_neutral2_10 0106002b
+color system_neutral2_100 0106002d
+color system_neutral2_1000 01060036
+color system_neutral2_200 0106002e
+color system_neutral2_300 0106002f
+color system_neutral2_400 01060030
+color system_neutral2_50 0106002c
+color system_neutral2_500 01060031
+color system_neutral2_600 01060032
+color system_neutral2_700 01060033
+color system_neutral2_800 01060034
+color system_neutral2_900 01060035
+color system_notification_accent_color 0106001c
+color system_on_background_dark 01060096
+color system_on_background_light 0106006b
+color system_on_error_container_dark 010600a6
+color system_on_error_container_light 0106007b
+color system_on_error_dark 010600a4
+color system_on_error_light 01060079
+color system_on_primary_container_dark 0106008a
+color system_on_primary_container_light 0106005f
+color system_on_primary_dark 0106008c
+color system_on_primary_fixed 010600b6
+color system_on_primary_fixed_dark 010600f4
+color system_on_primary_fixed_light 010600e8
+color system_on_primary_fixed_variant 010600b7
+color system_on_primary_fixed_variant_dark 010600f5
+color system_on_primary_fixed_variant_light 010600e9
+color system_on_primary_light 01060061
+color system_on_secondary_container_dark 0106008e
+color system_on_secondary_container_light 01060063
+color system_on_secondary_dark 01060090
+color system_on_secondary_fixed 010600ba
+color system_on_secondary_fixed_dark 010600f6
+color system_on_secondary_fixed_light 010600ea
+color system_on_secondary_fixed_variant 010600bb
+color system_on_secondary_fixed_variant_dark 010600f7
+color system_on_secondary_fixed_variant_light 010600eb
+color system_on_secondary_light 01060065
+color system_on_surface_dark 01060098
+color system_on_surface_disabled 010600c3
+color system_on_surface_light 0106006d
+color system_on_surface_variant_dark 010600a1
+color system_on_surface_variant_light 01060076
+color system_on_tertiary_container_dark 01060092
+color system_on_tertiary_container_light 01060067
+color system_on_tertiary_dark 01060094
+color system_on_tertiary_fixed 010600be
+color system_on_tertiary_fixed_dark 010600f8
+color system_on_tertiary_fixed_light 010600ec
+color system_on_tertiary_fixed_variant 010600bf
+color system_on_tertiary_fixed_variant_dark 010600f9
+color system_on_tertiary_fixed_variant_light 010600ed
+color system_on_tertiary_light 01060069
+color system_outline_dark 010600a2
+color system_outline_disabled 010600c4
+color system_outline_light 01060077
+color system_outline_variant_dark 010600c1
+color system_outline_variant_light 010600c0
+color system_palette_key_color_error_dark 010600e4
+color system_palette_key_color_error_light 010600df
+color system_palette_key_color_neutral_dark 010600b2
+color system_palette_key_color_neutral_light 01060087
+color system_palette_key_color_neutral_variant_dark 010600b3
+color system_palette_key_color_neutral_variant_light 01060088
+color system_palette_key_color_primary_dark 010600af
+color system_palette_key_color_primary_light 01060084
+color system_palette_key_color_secondary_dark 010600b0
+color system_palette_key_color_secondary_light 01060085
+color system_palette_key_color_tertiary_dark 010600b1
+color system_palette_key_color_tertiary_light 01060086
+color system_primary_container_dark 01060089
+color system_primary_container_light 0106005e
+color system_primary_dark 0106008b
+color system_primary_dim_dark 010600e5
+color system_primary_dim_light 010600e0
+color system_primary_fixed 010600b4
+color system_primary_fixed_dark 010600fa
+color system_primary_fixed_dim 010600b5
+color system_primary_fixed_dim_dark 010600fb
+color system_primary_fixed_dim_light 010600ef
+color system_primary_fixed_light 010600ee
+color system_primary_light 01060060
+color system_scrim_dark 010600db
+color system_scrim_light 010600d5
+color system_secondary_container_dark 0106008d
+color system_secondary_container_light 01060062
+color system_secondary_dark 0106008f
+color system_secondary_dim_dark 010600e6
+color system_secondary_dim_light 010600e1
+color system_secondary_fixed 010600b8
+color system_secondary_fixed_dark 010600fc
+color system_secondary_fixed_dim 010600b9
+color system_secondary_fixed_dim_dark 010600fd
+color system_secondary_fixed_dim_light 010600f1
+color system_secondary_fixed_light 010600f0
+color system_secondary_light 01060064
+color system_shadow_dark 010600dc
+color system_shadow_light 010600d6
+color system_surface_bright_dark 0106009e
+color system_surface_bright_light 01060073
+color system_surface_container_dark 0106009b
+color system_surface_container_high_dark 0106009c
+color system_surface_container_high_light 01060071
+color system_surface_container_highest_dark 0106009d
+color system_surface_container_highest_light 01060072
+color system_surface_container_light 01060070
+color system_surface_container_low_dark 01060099
+color system_surface_container_low_light 0106006e
+color system_surface_container_lowest_dark 0106009a
+color system_surface_container_lowest_light 0106006f
+color system_surface_dark 01060097
+color system_surface_dim_dark 0106009f
+color system_surface_dim_light 01060074
+color system_surface_disabled 010600c2
+color system_surface_light 0106006c
+color system_surface_tint_dark 010600dd
+color system_surface_tint_light 010600d7
+color system_surface_variant_dark 010600a0
+color system_surface_variant_light 01060075
+color system_tertiary_container_dark 01060091
+color system_tertiary_container_light 01060066
+color system_tertiary_dark 01060093
+color system_tertiary_dim_dark 010600e7
+color system_tertiary_dim_light 010600e2
+color system_tertiary_fixed 010600bc
+color system_tertiary_fixed_dark 010600fe
+color system_tertiary_fixed_dim 010600bd
+color system_tertiary_fixed_dim_dark 010600ff
+color system_tertiary_fixed_dim_light 010600f3
+color system_tertiary_fixed_light 010600f2
+color system_tertiary_light 01060068
+color system_text_hint_inverse_dark 010600ae
+color system_text_hint_inverse_light 01060083
+color system_text_primary_inverse_dark 010600aa
+color system_text_primary_inverse_disable_only_dark 010600ac
+color system_text_primary_inverse_disable_only_light 01060081
+color system_text_primary_inverse_light 0106007f
+color system_text_secondary_and_tertiary_inverse_dark 010600ab
+color system_text_secondary_and_tertiary_inverse_disabled_dark 010600ad
+color system_text_secondary_and_tertiary_inverse_disabled_light 01060082
+color system_text_secondary_and_tertiary_inverse_light 01060080
+color tab_indicator_text 01060009
+color tertiary_text_dark 01060010
+color tertiary_text_light 01060011
+color transparent 0106000d
+color white 0106000b
+color widget_edittext_dark 0106000a
+dimen app_icon_size 01050000
+dimen config_motionExpressiveDefaultEffectDamping 01050014
+dimen config_motionExpressiveDefaultSpatialDamping 01050013
+dimen config_motionExpressiveFastEffectDamping 01050012
+dimen config_motionExpressiveFastSpatialDamping 01050011
+dimen config_motionExpressiveSlowEffectDamping 01050016
+dimen config_motionExpressiveSlowSpatialDamping 01050015
+dimen config_motionStandardDefaultEffectDamping 0105000e
+dimen config_motionStandardDefaultSpatialDamping 0105000d
+dimen config_motionStandardFastEffectDamping 0105000c
+dimen config_motionStandardFastSpatialDamping 0105000b
+dimen config_motionStandardSlowEffectDamping 01050010
+dimen config_motionStandardSlowSpatialDamping 0105000f
+dimen config_restrictedIconSize 01050007
+dimen config_shapeCornerRadiusLarge 0105001a
+dimen config_shapeCornerRadiusMedium 01050019
+dimen config_shapeCornerRadiusSmall 01050018
+dimen config_shapeCornerRadiusXlarge 0105001b
+dimen config_shapeCornerRadiusXsmall 01050017
+dimen config_viewConfigurationHandwritingGestureLineMargin 0105000a
+dimen dialog_min_width_major 01050003
+dimen dialog_min_width_minor 01050004
+dimen notification_large_icon_height 01050006
+dimen notification_large_icon_width 01050005
+dimen system_app_widget_background_radius 01050008
+dimen system_app_widget_inner_radius 01050009
+dimen thumbnail_height 01050001
+dimen thumbnail_width 01050002
+drawable alert_dark_frame 01080000
+drawable alert_light_frame 01080001
+drawable arrow_down_float 01080002
+drawable arrow_up_float 01080003
+drawable bottom_bar 0108009a
+drawable btn_default 01080004
+drawable btn_default_small 01080005
+drawable btn_dialog 01080017
+drawable btn_dropdown 01080006
+drawable btn_minus 01080007
+drawable btn_plus 01080008
+drawable btn_radio 01080009
+drawable btn_star 0108000a
+drawable btn_star_big_off 0108000b
+drawable btn_star_big_on 0108000c
+drawable button_onoff_indicator_off 0108000e
+drawable button_onoff_indicator_on 0108000d
+drawable checkbox_off_background 0108000f
+drawable checkbox_on_background 01080010
+drawable dark_header 010800a5
+drawable dialog_frame 01080011
+drawable dialog_holo_dark_frame 010800b2
+drawable dialog_holo_light_frame 010800b3
+drawable divider_horizontal_bright 01080012
+drawable divider_horizontal_dark 01080014
+drawable divider_horizontal_dim_dark 01080015
+drawable divider_horizontal_textfield 01080013
+drawable edit_text 01080016
+drawable editbox_background 01080018
+drawable editbox_background_normal 01080019
+drawable editbox_dropdown_dark_frame 0108001a
+drawable editbox_dropdown_light_frame 0108001b
+drawable gallery_thumb 0108001c
+drawable ic_btn_speak_now 010800a4
+drawable ic_delete 0108001d
+drawable ic_dialog_alert 01080027
+drawable ic_dialog_dialer 01080028
+drawable ic_dialog_email 01080029
+drawable ic_dialog_info 0108009b
+drawable ic_dialog_map 0108002a
+drawable ic_info 010800b4
+drawable ic_input_add 0108002b
+drawable ic_input_delete 0108002c
+drawable ic_input_get 0108002d
+drawable ic_lock_idle_alarm 0108002e
+drawable ic_lock_idle_charging 0108001e
+drawable ic_lock_idle_lock 0108001f
+drawable ic_lock_idle_low_battery 01080020
+drawable ic_lock_lock 0108002f
+drawable ic_lock_power_off 01080030
+drawable ic_lock_silent_mode 01080031
+drawable ic_lock_silent_mode_off 01080032
+drawable ic_media_ff 01080021
+drawable ic_media_next 01080022
+drawable ic_media_pause 01080023
+drawable ic_media_play 01080024
+drawable ic_media_previous 01080025
+drawable ic_media_rew 01080026
+drawable ic_menu_add 01080033
+drawable ic_menu_agenda 01080034
+drawable ic_menu_always_landscape_portrait 01080035
+drawable ic_menu_call 01080036
+drawable ic_menu_camera 01080037
+drawable ic_menu_close_clear_cancel 01080038
+drawable ic_menu_compass 01080039
+drawable ic_menu_crop 0108003a
+drawable ic_menu_day 0108003b
+drawable ic_menu_delete 0108003c
+drawable ic_menu_directions 0108003d
+drawable ic_menu_edit 0108003e
+drawable ic_menu_gallery 0108003f
+drawable ic_menu_help 01080040
+drawable ic_menu_info_details 01080041
+drawable ic_menu_manage 01080042
+drawable ic_menu_mapmode 01080043
+drawable ic_menu_month 01080044
+drawable ic_menu_more 01080045
+drawable ic_menu_my_calendar 01080046
+drawable ic_menu_mylocation 01080047
+drawable ic_menu_myplaces 01080048
+drawable ic_menu_preferences 01080049
+drawable ic_menu_recent_history 0108004a
+drawable ic_menu_report_image 0108004b
+drawable ic_menu_revert 0108004c
+drawable ic_menu_rotate 0108004d
+drawable ic_menu_save 0108004e
+drawable ic_menu_search 0108004f
+drawable ic_menu_send 01080050
+drawable ic_menu_set_as 01080051
+drawable ic_menu_share 01080052
+drawable ic_menu_slideshow 01080053
+drawable ic_menu_sort_alphabetically 0108009c
+drawable ic_menu_sort_by_size 0108009d
+drawable ic_menu_today 01080054
+drawable ic_menu_upload 01080055
+drawable ic_menu_upload_you_tube 01080056
+drawable ic_menu_view 01080057
+drawable ic_menu_week 01080058
+drawable ic_menu_zoom 01080059
+drawable ic_notification_clear_all 0108005a
+drawable ic_notification_overlay 0108005b
+drawable ic_partial_secure 0108005c
+drawable ic_popup_disk_full 0108005d
+drawable ic_popup_reminder 0108005e
+drawable ic_popup_sync 0108005f
+drawable ic_safety_protection 010800b5
+drawable ic_search_category_default 01080060
+drawable ic_secure 01080061
+drawable list_selector_background 01080062
+drawable menu_frame 01080063
+drawable menu_full_frame 01080064
+drawable menuitem_background 01080065
+drawable picture_frame 01080066
+drawable presence_audio_away 010800af
+drawable presence_audio_busy 010800b0
+drawable presence_audio_online 010800b1
+drawable presence_away 01080067
+drawable presence_busy 01080068
+drawable presence_invisible 01080069
+drawable presence_offline 0108006a
+drawable presence_online 0108006b
+drawable presence_video_away 010800ac
+drawable presence_video_busy 010800ad
+drawable presence_video_online 010800ae
+drawable progress_horizontal 0108006c
+drawable progress_indeterminate_horizontal 0108006d
+drawable radiobutton_off_background 0108006e
+drawable radiobutton_on_background 0108006f
+drawable screen_background_dark 01080098
+drawable screen_background_dark_transparent 010800a9
+drawable screen_background_light 01080099
+drawable screen_background_light_transparent 010800aa
+drawable spinner_background 01080070
+drawable spinner_dropdown_background 01080071
+drawable star_big_off 01080073
+drawable star_big_on 01080072
+drawable star_off 01080075
+drawable star_on 01080074
+drawable stat_notify_call_mute 01080076
+drawable stat_notify_chat 01080077
+drawable stat_notify_error 01080078
+drawable stat_notify_missed_call 0108007f
+drawable stat_notify_more 01080079
+drawable stat_notify_sdcard 0108007a
+drawable stat_notify_sdcard_prepare 010800ab
+drawable stat_notify_sdcard_usb 0108007b
+drawable stat_notify_sync 0108007c
+drawable stat_notify_sync_noanim 0108007d
+drawable stat_notify_voicemail 0108007e
+drawable stat_sys_data_bluetooth 01080080
+drawable stat_sys_download 01080081
+drawable stat_sys_download_done 01080082
+drawable stat_sys_headset 01080083
+drawable stat_sys_phone_call 01080084
+drawable stat_sys_phone_call_forward 01080085
+drawable stat_sys_phone_call_on_hold 01080086
+drawable stat_sys_speakerphone 01080087
+drawable stat_sys_upload 01080088
+drawable stat_sys_upload_done 01080089
+drawable stat_sys_vp_phone_call 010800a7
+drawable stat_sys_vp_phone_call_on_hold 010800a8
+drawable stat_sys_warning 0108008a
+drawable status_bar_item_app_background 0108008b
+drawable status_bar_item_background 0108008c
+drawable sym_action_call 0108008d
+drawable sym_action_chat 0108008e
+drawable sym_action_email 0108008f
+drawable sym_call_incoming 01080090
+drawable sym_call_missed 01080091
+drawable sym_call_outgoing 01080092
+drawable sym_contact_card 01080094
+drawable sym_def_app_icon 01080093
+drawable title_bar 01080095
+drawable title_bar_tall 010800a6
+drawable toast_frame 01080096
+drawable zoom_plate 01080097
+id accessibilityActionContextClick 0102003c
+id accessibilityActionDragCancel 01020057
+id accessibilityActionDragDrop 01020056
+id accessibilityActionDragStart 01020055
+id accessibilityActionHideTooltip 01020045
+id accessibilityActionImeEnter 01020054
+id accessibilityActionMoveWindow 01020042
+id accessibilityActionPageDown 01020047
+id accessibilityActionPageLeft 01020048
+id accessibilityActionPageRight 01020049
+id accessibilityActionPageUp 01020046
+id accessibilityActionPressAndHold 0102004a
+id accessibilityActionScrollDown 0102003a
+id accessibilityActionScrollInDirection 0102005e
+id accessibilityActionScrollLeft 01020039
+id accessibilityActionScrollRight 0102003b
+id accessibilityActionScrollToPosition 01020037
+id accessibilityActionScrollUp 01020038
+id accessibilityActionSetExtendedSelection 0102005f
+id accessibilityActionSetProgress 0102003d
+id accessibilityActionShowOnScreen 01020036
+id accessibilityActionShowTextSuggestions 01020058
+id accessibilityActionShowTooltip 01020044
+id accessibilitySystemActionBack 0102004b
+id accessibilitySystemActionHome 0102004c
+id accessibilitySystemActionLockScreen 01020052
+id accessibilitySystemActionNotifications 0102004e
+id accessibilitySystemActionPowerDialog 01020050
+id accessibilitySystemActionQuickSettings 0102004f
+id accessibilitySystemActionRecents 0102004d
+id accessibilitySystemActionTakeScreenshot 01020053
+id accessibilitySystemActionToggleSplitScreen 01020051
+id addToDictionary 0102002a
+id autofill 01020043
+id background 01020000
+id bold 0102005b
+id button1 01020019
+id button2 0102001a
+id button3 0102001b
+id candidatesArea 0102001d
+id checkbox 01020001
+id closeButton 01020027
+id content 01020002
+id copy 01020021
+id copyUrl 01020023
+id custom 0102002b
+id cut 01020020
+id edit 01020003
+id empty 01020004
+id extractArea 0102001c
+id hint 01020005
+id home 0102002c
+id icon 01020006
+id icon1 01020007
+id icon2 01020008
+id icon_frame 0102003e
+id input 01020009
+id inputArea 0102001e
+id inputExtractAccessories 0102005a
+id inputExtractAction 01020059
+id inputExtractEditText 01020025
+id italic 0102005c
+id keyboardView 01020026
+id list 0102000a
+id list_container 0102003f
+id lookUpText 01020060
+id mask 0102002e
+id message 0102000b
+id navigationBarBackground 01020030
+id paste 01020022
+id pasteAsPlainText 01020031
+id primary 0102000c
+id progress 0102000d
+id redo 01020033
+id replaceText 01020034
+id secondaryProgress 0102000f
+id selectAll 0102001f
+id selectTextMode 0102002d
+id selectedIcon 0102000e
+id shareText 01020035
+id startSelectingText 01020028
+id statusBarBackground 0102002f
+id stopSelectingText 01020029
+id summary 01020010
+id switchInputMethod 01020024
+id switch_widget 01020040
+id tabcontent 01020011
+id tabhost 01020012
+id tabs 01020013
+id text1 01020014
+id text2 01020015
+id textAssist 01020041
+id title 01020016
+id toggle 01020017
+id underline 0102005d
+id undo 01020032
+id widget_frame 01020018
+integer config_longAnimTime 010e0002
+integer config_mediumAnimTime 010e0001
+integer config_motionExpressiveDefaultEffectStiffness 010e000d
+integer config_motionExpressiveDefaultSpatialStiffness 010e000c
+integer config_motionExpressiveFastEffectStiffness 010e000b
+integer config_motionExpressiveFastSpatialStiffness 010e000a
+integer config_motionExpressiveSlowEffectStiffness 010e000f
+integer config_motionExpressiveSlowSpatialStiffness 010e000e
+integer config_motionStandardDefaultEffectStiffness 010e0007
+integer config_motionStandardDefaultSpatialStiffness 010e0006
+integer config_motionStandardFastEffectStiffness 010e0005
+integer config_motionStandardFastSpatialStiffness 010e0004
+integer config_motionStandardSlowEffectStiffness 010e0009
+integer config_motionStandardSlowSpatialStiffness 010e0008
+integer config_shortAnimTime 010e0000
+integer status_bar_notification_info_maxnum 010e0003
+interpolator accelerate_cubic 010c0002
+interpolator accelerate_decelerate 010c0006
+interpolator accelerate_quad 010c0000
+interpolator accelerate_quint 010c0004
+interpolator anticipate 010c0007
+interpolator anticipate_overshoot 010c0009
+interpolator bounce 010c000a
+interpolator cycle 010c000c
+interpolator decelerate_cubic 010c0003
+interpolator decelerate_quad 010c0001
+interpolator decelerate_quint 010c0005
+interpolator fast_out_extra_slow_in 10c001a
+interpolator fast_out_linear_in 010c000f
+interpolator fast_out_slow_in 010c000d
+interpolator linear 010c000b
+interpolator linear_out_slow_in 010c000e
+interpolator overshoot 010c0008
+layout activity_list_item 01090000
+layout browser_link_context_header 0109000e
+layout expandable_list_content 01090001
+layout list_content 01090014
+layout preference_category 01090002
+layout select_dialog_item 01090011
+layout select_dialog_multichoice 01090013
+layout select_dialog_singlechoice 01090012
+layout simple_dropdown_item_1line 0109000a
+layout simple_expandable_list_item_1 01090006
+layout simple_expandable_list_item_2 01090007
+layout simple_gallery_item 0109000b
+layout simple_list_item_1 01090003
+layout simple_list_item_2 01090004
+layout simple_list_item_activated_1 01090016
+layout simple_list_item_activated_2 01090017
+layout simple_list_item_checked 01090005
+layout simple_list_item_multiple_choice 01090010
+layout simple_list_item_single_choice 0109000f
+layout simple_selectable_list_item 01090015
+layout simple_spinner_dropdown_item 01090009
+layout simple_spinner_item 01090008
+layout test_list_item 0109000c
+layout two_line_list_item 0109000d
+mipmap sym_def_app_icon 010d0000
+raw loaderror 01100000
+raw nodomain 01100001
+string VideoView_error_button 01040010
+string VideoView_error_text_invalid_progressive_playback 01040015
+string VideoView_error_text_unknown 01040011
+string VideoView_error_title 01040012
+string autofill 0104001a
+string cancel 01040000
+string config_customMediaKeyDispatcher 0104002c
+string config_customMediaSessionPolicyProvider 0104002d
+string config_defaultAssistant 01040021
+string config_defaultAutomotiveNavigation 01040040
+string config_defaultBrowser 01040022
+string config_defaultCallRedirection 01040025
+string config_defaultCallScreening 01040026
+string config_defaultDialer 01040023
+string config_defaultNotes 01040045
+string config_defaultRetailDemo 01040048
+string config_defaultRingtoneVibrationSound 0104003b
+string config_defaultSearchEngine 0104004d
+string config_defaultSms 01040024
+string config_defaultWallet 01040049
+string config_devicePolicyManagement 0104003d
+string config_feedbackIntentExtraKey 0104001f
+string config_feedbackIntentNameKey 01040020
+string config_helpIntentExtraKey 0104001d
+string config_helpIntentNameKey 0104001e
+string config_helpPackageNameKey 0104001b
+string config_helpPackageNameValue 0104001c
+string config_systemActivityRecognizer 01040038
+string config_systemAmbientAudioIntelligence 01040033
+string config_systemAppProtectionService 0104003e
+string config_systemAudioIntelligence 01040034
+string config_systemAutomotiveCalendarSyncManager 0104003f
+string config_systemAutomotiveCluster 01040028
+string config_systemAutomotiveProjection 01040029
+string config_systemBluetoothStack 01040043
+string config_systemCallStreaming 01040047
+string config_systemCompanionDeviceProvider 01040039
+string config_systemContacts 0104002b
+string config_systemDependencyInstaller 0104004a
+string config_systemFinancedDeviceController 01040046
+string config_systemGallery 01040027
+string config_systemNotificationIntelligence 01040035
+string config_systemSettingsIntelligence 01040042
+string config_systemShell 0104002a
+string config_systemSpeechRecognizer 0104002e
+string config_systemSupervision 0104003c
+string config_systemTelevisionNotificationHandler 01040031
+string config_systemTextIntelligence 01040036
+string config_systemUi 0104003a
+string config_systemUiIntelligence 01040032
+string config_systemVendorIntelligence 0104004b
+string config_systemVisualIntelligence 01040037
+string config_systemWearHealthService 01040044
+string config_systemWellbeing 01040030
+string config_systemWifiCoexManager 0104002f
+string copy 01040001
+string copyUrl 01040002
+string cut 01040003
+string defaultMsisdnAlphaTag 01040005
+string defaultVoiceMailAlphaTag 01040004
+string dialog_alert_title 01040014
+string emptyPhoneNumber 01040006
+string fingerprint_icon_content_description 01040018
+string httpErrorBadUrl 01040007
+string httpErrorUnsupportedScheme 01040008
+string lookUp 0104004c
+string no 01040009
+string ok 0104000a
+string paste 0104000b
+string paste_as_plain_text 01040019
+string safety_protection_display_text 01040041
+string search_go 0104000c
+string selectAll 0104000d
+string selectTextMode 01040016
+string status_bar_notification_info_overflow 01040017
+string unknownName 0104000e
+string untitled 0104000f
+string yes 01040013
+style Animation 01030000
+style Animation.Activity 01030001
+style Animation.Dialog 01030002
+style Animation.InputMethod 01030056
+style Animation.Toast 01030004
+style Animation.Translucent 01030003
+style ButtonBar 01030058
+style DeviceDefault.ButtonBar 010301cf
+style DeviceDefault.ButtonBar.AlertDialog 010301d0
+style DeviceDefault.Light.ButtonBar 010301d2
+style DeviceDefault.Light.ButtonBar.AlertDialog 010301d3
+style DeviceDefault.Light.SegmentedButton 010301d4
+style DeviceDefault.SegmentedButton 010301d1
+style Holo.ButtonBar 010300e5
+style Holo.ButtonBar.AlertDialog 010300e7
+style Holo.Light.ButtonBar 010300e6
+style Holo.Light.ButtonBar.AlertDialog 010300e8
+style Holo.Light.SegmentedButton 010300ea
+style Holo.SegmentedButton 010300e9
+style MediaButton 01030037
+style MediaButton.Ffwd 0103003b
+style MediaButton.Next 01030039
+style MediaButton.Pause 0103003d
+style MediaButton.Play 0103003a
+style MediaButton.Previous 01030038
+style MediaButton.Rew 0103003c
+style TextAppearance 0103003e
+style TextAppearance.DeviceDefault 010301ad
+style TextAppearance.DeviceDefault.DialogWindowTitle 010301b8
+style TextAppearance.DeviceDefault.Headline 010302e5
+style TextAppearance.DeviceDefault.Inverse 010301ae
+style TextAppearance.DeviceDefault.Large 010301af
+style TextAppearance.DeviceDefault.Large.Inverse 010301b0
+style TextAppearance.DeviceDefault.Medium 010301b1
+style TextAppearance.DeviceDefault.Medium.Inverse 010301b2
+style TextAppearance.DeviceDefault.SearchResult.Subtitle 010301b6
+style TextAppearance.DeviceDefault.SearchResult.Title 010301b5
+style TextAppearance.DeviceDefault.Small 010301b3
+style TextAppearance.DeviceDefault.Small.Inverse 010301b4
+style TextAppearance.DeviceDefault.Widget 010301b9
+style TextAppearance.DeviceDefault.Widget.ActionBar.Menu 010301ce
+style TextAppearance.DeviceDefault.Widget.ActionBar.Subtitle 010301c7
+style TextAppearance.DeviceDefault.Widget.ActionBar.Subtitle.Inverse 010301cb
+style TextAppearance.DeviceDefault.Widget.ActionBar.Title 010301c6
+style TextAppearance.DeviceDefault.Widget.ActionBar.Title.Inverse 010301ca
+style TextAppearance.DeviceDefault.Widget.ActionMode.Subtitle 010301c9
+style TextAppearance.DeviceDefault.Widget.ActionMode.Subtitle.Inverse 010301cd
+style TextAppearance.DeviceDefault.Widget.ActionMode.Title 010301c8
+style TextAppearance.DeviceDefault.Widget.ActionMode.Title.Inverse 010301cc
+style TextAppearance.DeviceDefault.Widget.Button 010301ba
+style TextAppearance.DeviceDefault.Widget.DropDownHint 010301bf
+style TextAppearance.DeviceDefault.Widget.DropDownItem 010301c0
+style TextAppearance.DeviceDefault.Widget.EditText 010301c2
+style TextAppearance.DeviceDefault.Widget.IconMenu.Item 010301bb
+style TextAppearance.DeviceDefault.Widget.PopupMenu 010301c3
+style TextAppearance.DeviceDefault.Widget.PopupMenu.Large 010301c4
+style TextAppearance.DeviceDefault.Widget.PopupMenu.Small 010301c5
+style TextAppearance.DeviceDefault.Widget.TabWidget 010301bc
+style TextAppearance.DeviceDefault.Widget.TextView 010301bd
+style TextAppearance.DeviceDefault.Widget.TextView.PopupMenu 010301be
+style TextAppearance.DeviceDefault.Widget.TextView.SpinnerItem 010301c1
+style TextAppearance.DeviceDefault.WindowTitle 010301b7
+style TextAppearance.DialogWindowTitle 01030041
+style TextAppearance.Holo 010300fb
+style TextAppearance.Holo.DialogWindowTitle 01030117
+style TextAppearance.Holo.Inverse 010300fc
+style TextAppearance.Holo.Large 010300fd
+style TextAppearance.Holo.Large.Inverse 010300fe
+style TextAppearance.Holo.Medium 010300ff
+style TextAppearance.Holo.Medium.Inverse 01030100
+style TextAppearance.Holo.SearchResult.Subtitle 01030104
+style TextAppearance.Holo.SearchResult.Title 01030103
+style TextAppearance.Holo.Small 01030101
+style TextAppearance.Holo.Small.Inverse 01030102
+style TextAppearance.Holo.Widget 01030105
+style TextAppearance.Holo.Widget.ActionBar.Menu 01030120
+style TextAppearance.Holo.Widget.ActionBar.Subtitle 01030113
+style TextAppearance.Holo.Widget.ActionBar.Subtitle.Inverse 0103011d
+style TextAppearance.Holo.Widget.ActionBar.Title 01030112
+style TextAppearance.Holo.Widget.ActionBar.Title.Inverse 0103011c
+style TextAppearance.Holo.Widget.ActionMode.Subtitle 01030115
+style TextAppearance.Holo.Widget.ActionMode.Subtitle.Inverse 0103011f
+style TextAppearance.Holo.Widget.ActionMode.Title 01030114
+style TextAppearance.Holo.Widget.ActionMode.Title.Inverse 0103011e
+style TextAppearance.Holo.Widget.Button 01030106
+style TextAppearance.Holo.Widget.DropDownHint 0103010b
+style TextAppearance.Holo.Widget.DropDownItem 0103010c
+style TextAppearance.Holo.Widget.EditText 0103010e
+style TextAppearance.Holo.Widget.IconMenu.Item 01030107
+style TextAppearance.Holo.Widget.PopupMenu 0103010f
+style TextAppearance.Holo.Widget.PopupMenu.Large 01030110
+style TextAppearance.Holo.Widget.PopupMenu.Small 01030111
+style TextAppearance.Holo.Widget.TabWidget 01030108
+style TextAppearance.Holo.Widget.TextView 01030109
+style TextAppearance.Holo.Widget.TextView.PopupMenu 0103010a
+style TextAppearance.Holo.Widget.TextView.SpinnerItem 0103010d
+style TextAppearance.Holo.WindowTitle 01030116
+style TextAppearance.Inverse 0103003f
+style TextAppearance.Large 01030042
+style TextAppearance.Large.Inverse 01030043
+style TextAppearance.Material 010301ed
+style TextAppearance.Material.Body1 010301f0
+style TextAppearance.Material.Body2 010301ef
+style TextAppearance.Material.Button 010301ee
+style TextAppearance.Material.Caption 010301f1
+style TextAppearance.Material.DialogWindowTitle 010301f2
+style TextAppearance.Material.Display1 010301f6
+style TextAppearance.Material.Display2 010301f5
+style TextAppearance.Material.Display3 010301f4
+style TextAppearance.Material.Display4 010301f3
+style TextAppearance.Material.Headline 010301f7
+style TextAppearance.Material.Inverse 010301f8
+style TextAppearance.Material.Large 010301f9
+style TextAppearance.Material.Large.Inverse 010301fa
+style TextAppearance.Material.Medium 010301fb
+style TextAppearance.Material.Medium.Inverse 010301fc
+style TextAppearance.Material.Menu 010301fd
+style TextAppearance.Material.Notification 010301fe
+style TextAppearance.Material.Notification.Emphasis 010301ff
+style TextAppearance.Material.Notification.Info 01030200
+style TextAppearance.Material.Notification.Line2 01030201
+style TextAppearance.Material.Notification.Time 01030202
+style TextAppearance.Material.Notification.Title 01030203
+style TextAppearance.Material.SearchResult.Subtitle 01030204
+style TextAppearance.Material.SearchResult.Title 01030205
+style TextAppearance.Material.Small 01030206
+style TextAppearance.Material.Small.Inverse 01030207
+style TextAppearance.Material.Subhead 01030208
+style TextAppearance.Material.Title 01030209
+style TextAppearance.Material.Widget 0103020b
+style TextAppearance.Material.Widget.ActionBar.Menu 0103020c
+style TextAppearance.Material.Widget.ActionBar.Subtitle 0103020d
+style TextAppearance.Material.Widget.ActionBar.Subtitle.Inverse 0103020e
+style TextAppearance.Material.Widget.ActionBar.Title 0103020f
+style TextAppearance.Material.Widget.ActionBar.Title.Inverse 01030210
+style TextAppearance.Material.Widget.ActionMode.Subtitle 01030211
+style TextAppearance.Material.Widget.ActionMode.Subtitle.Inverse 01030212
+style TextAppearance.Material.Widget.ActionMode.Title 01030213
+style TextAppearance.Material.Widget.ActionMode.Title.Inverse 01030214
+style TextAppearance.Material.Widget.Button 01030215
+style TextAppearance.Material.Widget.Button.Borderless.Colored 010302df
+style TextAppearance.Material.Widget.Button.Colored 010302de
+style TextAppearance.Material.Widget.Button.Inverse 010302d4
+style TextAppearance.Material.Widget.DropDownHint 01030216
+style TextAppearance.Material.Widget.DropDownItem 01030217
+style TextAppearance.Material.Widget.EditText 01030218
+style TextAppearance.Material.Widget.IconMenu.Item 01030219
+style TextAppearance.Material.Widget.PopupMenu 0103021a
+style TextAppearance.Material.Widget.PopupMenu.Large 0103021b
+style TextAppearance.Material.Widget.PopupMenu.Small 0103021c
+style TextAppearance.Material.Widget.TabWidget 0103021d
+style TextAppearance.Material.Widget.TextView 0103021e
+style TextAppearance.Material.Widget.TextView.PopupMenu 0103021f
+style TextAppearance.Material.Widget.TextView.SpinnerItem 01030220
+style TextAppearance.Material.Widget.Toolbar.Subtitle 01030221
+style TextAppearance.Material.Widget.Toolbar.Title 01030222
+style TextAppearance.Material.WindowTitle 0103020a
+style TextAppearance.Medium 01030044
+style TextAppearance.Medium.Inverse 01030045
+style TextAppearance.SearchResult.Subtitle 01030064
+style TextAppearance.SearchResult.Title 01030063
+style TextAppearance.Small 01030046
+style TextAppearance.Small.Inverse 01030047
+style TextAppearance.StatusBar.EventContent 01030067
+style TextAppearance.StatusBar.EventContent.Title 01030068
+style TextAppearance.StatusBar.Icon 01030066
+style TextAppearance.StatusBar.Title 01030065
+style TextAppearance.SuggestionHighlight 01030118
+style TextAppearance.Theme 01030040
+style TextAppearance.Theme.Dialog 01030048
+style TextAppearance.Widget 01030049
+style TextAppearance.Widget.Button 0103004a
+style TextAppearance.Widget.DropDownHint 01030050
+style TextAppearance.Widget.DropDownItem 01030051
+style TextAppearance.Widget.EditText 0103004c
+style TextAppearance.Widget.IconMenu.Item 0103004b
+style TextAppearance.Widget.PopupMenu.Large 01030080
+style TextAppearance.Widget.PopupMenu.Small 01030081
+style TextAppearance.Widget.TabWidget 0103004d
+style TextAppearance.Widget.TextView 0103004e
+style TextAppearance.Widget.TextView.PopupMenu 0103004f
+style TextAppearance.Widget.TextView.SpinnerItem 01030052
+style TextAppearance.WindowTitle 01030053
+style Theme 01030005
+style Theme.Black 01030008
+style Theme.Black.NoTitleBar 01030009
+style Theme.Black.NoTitleBar.Fullscreen 0103000a
+style Theme.DeviceDefault 01030128
+style Theme.DeviceDefault.DayNight 010302e3
+style Theme.DeviceDefault.Dialog 0103012e
+style Theme.DeviceDefault.Dialog.Alert 010302d1
+style Theme.DeviceDefault.Dialog.MinWidth 0103012f
+style Theme.DeviceDefault.Dialog.NoActionBar 01030130
+style Theme.DeviceDefault.Dialog.NoActionBar.MinWidth 01030131
+style Theme.DeviceDefault.DialogWhenLarge 01030136
+style Theme.DeviceDefault.DialogWhenLarge.NoActionBar 01030137
+style Theme.DeviceDefault.DocumentsUI 010302e2
+style Theme.DeviceDefault.InputMethod 0103013e
+style Theme.DeviceDefault.Light 0103012b
+style Theme.DeviceDefault.Light.DarkActionBar 0103013f
+style Theme.DeviceDefault.Light.Dialog 01030132
+style Theme.DeviceDefault.Light.Dialog.Alert 010302d2
+style Theme.DeviceDefault.Light.Dialog.MinWidth 01030133
+style Theme.DeviceDefault.Light.Dialog.NoActionBar 01030134
+style Theme.DeviceDefault.Light.Dialog.NoActionBar.MinWidth 01030135
+style Theme.DeviceDefault.Light.DialogWhenLarge 01030138
+style Theme.DeviceDefault.Light.DialogWhenLarge.NoActionBar 01030139
+style Theme.DeviceDefault.Light.NoActionBar 0103012c
+style Theme.DeviceDefault.Light.NoActionBar.Fullscreen 0103012d
+style Theme.DeviceDefault.Light.NoActionBar.Overscan 010301e0
+style Theme.DeviceDefault.Light.NoActionBar.TranslucentDecor 010301e4
+style Theme.DeviceDefault.Light.Panel 0103013b
+style Theme.DeviceDefault.NoActionBar 01030129
+style Theme.DeviceDefault.NoActionBar.Fullscreen 0103012a
+style Theme.DeviceDefault.NoActionBar.Overscan 010301df
+style Theme.DeviceDefault.NoActionBar.TranslucentDecor 010301e3
+style Theme.DeviceDefault.Panel 0103013a
+style Theme.DeviceDefault.Settings 01030223
+style Theme.DeviceDefault.Wallpaper 0103013c
+style Theme.DeviceDefault.Wallpaper.NoTitleBar 0103013d
+style Theme.Dialog 0103000b
+style Theme.Holo 0103006b
+style Theme.Holo.Dialog 0103006f
+style Theme.Holo.Dialog.MinWidth 01030070
+style Theme.Holo.Dialog.NoActionBar 01030071
+style Theme.Holo.Dialog.NoActionBar.MinWidth 01030072
+style Theme.Holo.DialogWhenLarge 01030077
+style Theme.Holo.DialogWhenLarge.NoActionBar 01030078
+style Theme.Holo.InputMethod 0103007f
+style Theme.Holo.Light 0103006e
+style Theme.Holo.Light.DarkActionBar 01030119
+style Theme.Holo.Light.Dialog 01030073
+style Theme.Holo.Light.Dialog.MinWidth 01030074
+style Theme.Holo.Light.Dialog.NoActionBar 01030075
+style Theme.Holo.Light.Dialog.NoActionBar.MinWidth 01030076
+style Theme.Holo.Light.DialogWhenLarge 01030079
+style Theme.Holo.Light.DialogWhenLarge.NoActionBar 0103007a
+style Theme.Holo.Light.NoActionBar 010300f0
+style Theme.Holo.Light.NoActionBar.Fullscreen 010300f1
+style Theme.Holo.Light.NoActionBar.Overscan 010301de
+style Theme.Holo.Light.NoActionBar.TranslucentDecor 010301e2
+style Theme.Holo.Light.Panel 0103007c
+style Theme.Holo.NoActionBar 0103006c
+style Theme.Holo.NoActionBar.Fullscreen 0103006d
+style Theme.Holo.NoActionBar.Overscan 010301dd
+style Theme.Holo.NoActionBar.TranslucentDecor 010301e1
+style Theme.Holo.Panel 0103007b
+style Theme.Holo.Wallpaper 0103007d
+style Theme.Holo.Wallpaper.NoTitleBar 0103007e
+style Theme.InputMethod 01030054
+style Theme.Leanback.FormWizard 010302d0
+style Theme.Light 0103000c
+style Theme.Light.NoTitleBar 0103000d
+style Theme.Light.NoTitleBar.Fullscreen 0103000e
+style Theme.Light.Panel 0103005a
+style Theme.Light.WallpaperSettings 01030062
+style Theme.Material 01030224
+style Theme.Material.Dialog 01030225
+style Theme.Material.Dialog.Alert 01030226
+style Theme.Material.Dialog.MinWidth 01030227
+style Theme.Material.Dialog.NoActionBar 01030228
+style Theme.Material.Dialog.NoActionBar.MinWidth 01030229
+style Theme.Material.Dialog.Presentation 0103022a
+style Theme.Material.DialogWhenLarge 0103022b
+style Theme.Material.DialogWhenLarge.NoActionBar 0103022c
+style Theme.Material.InputMethod 0103022d
+style Theme.Material.Light 01030237
+style Theme.Material.Light.DarkActionBar 01030238
+style Theme.Material.Light.Dialog 01030239
+style Theme.Material.Light.Dialog.Alert 0103023a
+style Theme.Material.Light.Dialog.MinWidth 0103023b
+style Theme.Material.Light.Dialog.NoActionBar 0103023c
+style Theme.Material.Light.Dialog.NoActionBar.MinWidth 0103023d
+style Theme.Material.Light.Dialog.Presentation 0103023e
+style Theme.Material.Light.DialogWhenLarge 0103023f
+style Theme.Material.Light.DialogWhenLarge.DarkActionBar 010302d8
+style Theme.Material.Light.DialogWhenLarge.NoActionBar 01030240
+style Theme.Material.Light.LightStatusBar 010302d5
+style Theme.Material.Light.NoActionBar 01030241
+style Theme.Material.Light.NoActionBar.Fullscreen 01030242
+style Theme.Material.Light.NoActionBar.Overscan 01030243
+style Theme.Material.Light.NoActionBar.TranslucentDecor 01030244
+style Theme.Material.Light.Panel 01030245
+style Theme.Material.Light.Voice 01030246
+style Theme.Material.NoActionBar 0103022e
+style Theme.Material.NoActionBar.Fullscreen 0103022f
+style Theme.Material.NoActionBar.Overscan 01030230
+style Theme.Material.NoActionBar.TranslucentDecor 01030231
+style Theme.Material.Panel 01030232
+style Theme.Material.Settings 01030233
+style Theme.Material.Voice 01030234
+style Theme.Material.Wallpaper 01030235
+style Theme.Material.Wallpaper.NoTitleBar 01030236
+style Theme.NoDisplay 01030055
+style Theme.NoTitleBar 01030006
+style Theme.NoTitleBar.Fullscreen 01030007
+style Theme.NoTitleBar.OverlayActionModes 0103006a
+style Theme.Panel 01030059
+style Theme.Translucent 0103000f
+style Theme.Translucent.NoTitleBar 01030010
+style Theme.Translucent.NoTitleBar.Fullscreen 01030011
+style Theme.Wallpaper 0103005e
+style Theme.Wallpaper.NoTitleBar 0103005f
+style Theme.Wallpaper.NoTitleBar.Fullscreen 01030060
+style Theme.WallpaperSettings 01030061
+style Theme.WithActionBar 01030069
+style ThemeOverlay 01030247
+style ThemeOverlay.DeviceDefault.Accent.DayNight 010302e4
+style ThemeOverlay.Material 01030248
+style ThemeOverlay.Material.ActionBar 01030249
+style ThemeOverlay.Material.Dark 0103024b
+style ThemeOverlay.Material.Dark.ActionBar 0103024c
+style ThemeOverlay.Material.Dialog 010302d6
+style ThemeOverlay.Material.Dialog.Alert 010302d7
+style ThemeOverlay.Material.Light 0103024a
+style Widget 01030012
+style Widget.AbsListView 01030013
+style Widget.ActionBar 01030082
+style Widget.ActionBar.TabBar 010300f4
+style Widget.ActionBar.TabText 010300f3
+style Widget.ActionBar.TabView 010300f2
+style Widget.ActionButton 01030084
+style Widget.ActionButton.CloseMode 01030088
+style Widget.ActionButton.Overflow 01030087
+style Widget.AutoCompleteTextView 01030027
+style Widget.Button 01030014
+style Widget.Button.Inset 01030015
+style Widget.Button.Small 01030016
+style Widget.Button.Toggle 01030017
+style Widget.CalendarView 010300eb
+style Widget.CompoundButton 01030018
+style Widget.CompoundButton.CheckBox 01030019
+style Widget.CompoundButton.RadioButton 0103001a
+style Widget.CompoundButton.Star 0103001b
+style Widget.DatePicker 010300ee
+style Widget.DeviceDefault 01030140
+style Widget.DeviceDefault.ActionBar 0103016b
+style Widget.DeviceDefault.ActionBar.Solid 01030173
+style Widget.DeviceDefault.ActionBar.TabBar 01030172
+style Widget.DeviceDefault.ActionBar.TabText 01030171
+style Widget.DeviceDefault.ActionBar.TabView 01030170
+style Widget.DeviceDefault.ActionButton 01030166
+style Widget.DeviceDefault.ActionButton.CloseMode 0103016a
+style Widget.DeviceDefault.ActionButton.Overflow 01030167
+style Widget.DeviceDefault.ActionButton.TextButton 01030168
+style Widget.DeviceDefault.ActionMode 01030169
+style Widget.DeviceDefault.AutoCompleteTextView 01030147
+style Widget.DeviceDefault.Button 01030141
+style Widget.DeviceDefault.Button.Borderless 0103016c
+style Widget.DeviceDefault.Button.Borderless.Colored 010302e1
+style Widget.DeviceDefault.Button.Borderless.Small 01030145
+style Widget.DeviceDefault.Button.Colored 010302e0
+style Widget.DeviceDefault.Button.Inset 01030143
+style Widget.DeviceDefault.Button.Small 01030142
+style Widget.DeviceDefault.Button.Toggle 01030144
+style Widget.DeviceDefault.CalendarView 0103016e
+style Widget.DeviceDefault.CheckedTextView 010301db
+style Widget.DeviceDefault.CompoundButton.CheckBox 01030148
+style Widget.DeviceDefault.CompoundButton.RadioButton 01030159
+style Widget.DeviceDefault.CompoundButton.Star 0103015d
+style Widget.DeviceDefault.DatePicker 0103016f
+style Widget.DeviceDefault.DropDownItem 01030161
+style Widget.DeviceDefault.DropDownItem.Spinner 01030162
+style Widget.DeviceDefault.EditText 0103014a
+style Widget.DeviceDefault.ExpandableListView 0103014b
+style Widget.DeviceDefault.FastScroll 010301e9
+style Widget.DeviceDefault.GridView 0103014c
+style Widget.DeviceDefault.HorizontalScrollView 0103015b
+style Widget.DeviceDefault.ImageButton 0103014d
+style Widget.DeviceDefault.Light 01030174
+style Widget.DeviceDefault.Light.ActionBar 010301a3
+style Widget.DeviceDefault.Light.ActionBar.Solid 010301a7
+style Widget.DeviceDefault.Light.ActionBar.Solid.Inverse 010301a8
+style Widget.DeviceDefault.Light.ActionBar.TabBar 010301a6
+style Widget.DeviceDefault.Light.ActionBar.TabBar.Inverse 010301a9
+style Widget.DeviceDefault.Light.ActionBar.TabText 010301a5
+style Widget.DeviceDefault.Light.ActionBar.TabText.Inverse 010301ab
+style Widget.DeviceDefault.Light.ActionBar.TabView 010301a4
+style Widget.DeviceDefault.Light.ActionBar.TabView.Inverse 010301aa
+style Widget.DeviceDefault.Light.ActionButton 0103019f
+style Widget.DeviceDefault.Light.ActionButton.CloseMode 010301a2
+style Widget.DeviceDefault.Light.ActionButton.Overflow 010301a0
+style Widget.DeviceDefault.Light.ActionMode 010301a1
+style Widget.DeviceDefault.Light.ActionMode.Inverse 010301ac
+style Widget.DeviceDefault.Light.AutoCompleteTextView 0103017b
+style Widget.DeviceDefault.Light.Button 01030175
+style Widget.DeviceDefault.Light.Button.Borderless.Small 01030179
+style Widget.DeviceDefault.Light.Button.Inset 01030177
+style Widget.DeviceDefault.Light.Button.Small 01030176
+style Widget.DeviceDefault.Light.Button.Toggle 01030178
+style Widget.DeviceDefault.Light.CalendarView 0103019e
+style Widget.DeviceDefault.Light.CheckedTextView 010301dc
+style Widget.DeviceDefault.Light.CompoundButton.CheckBox 0103017c
+style Widget.DeviceDefault.Light.CompoundButton.RadioButton 01030190
+style Widget.DeviceDefault.Light.CompoundButton.Star 01030194
+style Widget.DeviceDefault.Light.DropDownItem 01030198
+style Widget.DeviceDefault.Light.DropDownItem.Spinner 01030199
+style Widget.DeviceDefault.Light.EditText 0103017e
+style Widget.DeviceDefault.Light.ExpandableListView 0103017f
+style Widget.DeviceDefault.Light.FastScroll 010301eb
+style Widget.DeviceDefault.Light.GridView 01030180
+style Widget.DeviceDefault.Light.HorizontalScrollView 01030192
+style Widget.DeviceDefault.Light.ImageButton 01030181
+style Widget.DeviceDefault.Light.ListPopupWindow 0103019b
+style Widget.DeviceDefault.Light.ListView 01030182
+style Widget.DeviceDefault.Light.ListView.DropDown 0103017d
+style Widget.DeviceDefault.Light.MediaRouteButton 010301d8
+style Widget.DeviceDefault.Light.PopupMenu 0103019c
+style Widget.DeviceDefault.Light.PopupWindow 01030183
+style Widget.DeviceDefault.Light.ProgressBar 01030184
+style Widget.DeviceDefault.Light.ProgressBar.Horizontal 01030185
+style Widget.DeviceDefault.Light.ProgressBar.Inverse 01030189
+style Widget.DeviceDefault.Light.ProgressBar.Large 01030188
+style Widget.DeviceDefault.Light.ProgressBar.Large.Inverse 0103018b
+style Widget.DeviceDefault.Light.ProgressBar.Small 01030186
+style Widget.DeviceDefault.Light.ProgressBar.Small.Inverse 0103018a
+style Widget.DeviceDefault.Light.ProgressBar.Small.Title 01030187
+style Widget.DeviceDefault.Light.RatingBar 0103018d
+style Widget.DeviceDefault.Light.RatingBar.Indicator 0103018e
+style Widget.DeviceDefault.Light.RatingBar.Small 0103018f
+style Widget.DeviceDefault.Light.ScrollView 01030191
+style Widget.DeviceDefault.Light.SeekBar 0103018c
+style Widget.DeviceDefault.Light.Spinner 01030193
+style Widget.DeviceDefault.Light.StackView 010301ec
+style Widget.DeviceDefault.Light.Tab 0103019d
+style Widget.DeviceDefault.Light.TabWidget 01030195
+style Widget.DeviceDefault.Light.TextView 0103017a
+style Widget.DeviceDefault.Light.TextView.SpinnerItem 0103019a
+style Widget.DeviceDefault.Light.WebTextView 01030196
+style Widget.DeviceDefault.Light.WebView 01030197
+style Widget.DeviceDefault.ListPopupWindow 01030164
+style Widget.DeviceDefault.ListView 0103014e
+style Widget.DeviceDefault.ListView.DropDown 01030149
+style Widget.DeviceDefault.MediaRouteButton 010301d7
+style Widget.DeviceDefault.PopupMenu 01030165
+style Widget.DeviceDefault.PopupWindow 0103014f
+style Widget.DeviceDefault.ProgressBar 01030150
+style Widget.DeviceDefault.ProgressBar.Horizontal 01030151
+style Widget.DeviceDefault.ProgressBar.Large 01030154
+style Widget.DeviceDefault.ProgressBar.Small 01030152
+style Widget.DeviceDefault.ProgressBar.Small.Title 01030153
+style Widget.DeviceDefault.RatingBar 01030156
+style Widget.DeviceDefault.RatingBar.Indicator 01030157
+style Widget.DeviceDefault.RatingBar.Small 01030158
+style Widget.DeviceDefault.ScrollView 0103015a
+style Widget.DeviceDefault.SeekBar 01030155
+style Widget.DeviceDefault.Spinner 0103015c
+style Widget.DeviceDefault.StackView 010301ea
+style Widget.DeviceDefault.Tab 0103016d
+style Widget.DeviceDefault.TabWidget 0103015e
+style Widget.DeviceDefault.TextView 01030146
+style Widget.DeviceDefault.TextView.SpinnerItem 01030163
+style Widget.DeviceDefault.WebTextView 0103015f
+style Widget.DeviceDefault.WebView 01030160
+style Widget.DropDownItem 0103002b
+style Widget.DropDownItem.Spinner 0103002c
+style Widget.EditText 01030023
+style Widget.ExpandableListView 01030024
+style Widget.FastScroll 010301e5
+style Widget.FragmentBreadCrumbs 01030089
+style Widget.Gallery 01030035
+style Widget.GridView 01030032
+style Widget.Holo 0103008a
+style Widget.Holo.ActionBar 010300b4
+style Widget.Holo.ActionBar.Solid 01030121
+style Widget.Holo.ActionBar.TabBar 010300f7
+style Widget.Holo.ActionBar.TabText 010300f6
+style Widget.Holo.ActionBar.TabView 010300f5
+style Widget.Holo.ActionButton 010300af
+style Widget.Holo.ActionButton.CloseMode 010300b3
+style Widget.Holo.ActionButton.Overflow 010300b0
+style Widget.Holo.ActionButton.TextButton 010300b1
+style Widget.Holo.ActionMode 010300b2
+style Widget.Holo.AutoCompleteTextView 01030090
+style Widget.Holo.Button 0103008b
+style Widget.Holo.Button.Borderless 010300e2
+style Widget.Holo.Button.Borderless.Small 0103011a
+style Widget.Holo.Button.Inset 0103008d
+style Widget.Holo.Button.Small 0103008c
+style Widget.Holo.Button.Toggle 0103008e
+style Widget.Holo.CalendarView 010300ec
+style Widget.Holo.CheckedTextView 010301d9
+style Widget.Holo.CompoundButton.CheckBox 01030091
+style Widget.Holo.CompoundButton.RadioButton 010300a2
+style Widget.Holo.CompoundButton.Star 010300a6
+style Widget.Holo.DatePicker 010300ef
+style Widget.Holo.DropDownItem 010300aa
+style Widget.Holo.DropDownItem.Spinner 010300ab
+style Widget.Holo.EditText 01030093
+style Widget.Holo.ExpandableListView 01030094
+style Widget.Holo.GridView 01030095
+style Widget.Holo.HorizontalScrollView 010300a4
+style Widget.Holo.ImageButton 01030096
+style Widget.Holo.Light 010300b5
+style Widget.Holo.Light.ActionBar 010300e1
+style Widget.Holo.Light.ActionBar.Solid 01030122
+style Widget.Holo.Light.ActionBar.Solid.Inverse 01030123
+style Widget.Holo.Light.ActionBar.TabBar 010300fa
+style Widget.Holo.Light.ActionBar.TabBar.Inverse 01030124
+style Widget.Holo.Light.ActionBar.TabText 010300f9
+style Widget.Holo.Light.ActionBar.TabText.Inverse 01030126
+style Widget.Holo.Light.ActionBar.TabView 010300f8
+style Widget.Holo.Light.ActionBar.TabView.Inverse 01030125
+style Widget.Holo.Light.ActionButton 010300dd
+style Widget.Holo.Light.ActionButton.CloseMode 010300e0
+style Widget.Holo.Light.ActionButton.Overflow 010300de
+style Widget.Holo.Light.ActionMode 010300df
+style Widget.Holo.Light.ActionMode.Inverse 01030127
+style Widget.Holo.Light.AutoCompleteTextView 010300bb
+style Widget.Holo.Light.Button 010300b6
+style Widget.Holo.Light.Button.Borderless.Small 0103011b
+style Widget.Holo.Light.Button.Inset 010300b8
+style Widget.Holo.Light.Button.Small 010300b7
+style Widget.Holo.Light.Button.Toggle 010300b9
+style Widget.Holo.Light.CalendarView 010300ed
+style Widget.Holo.Light.CheckedTextView 010301da
+style Widget.Holo.Light.CompoundButton.CheckBox 010300bc
+style Widget.Holo.Light.CompoundButton.RadioButton 010300d0
+style Widget.Holo.Light.CompoundButton.Star 010300d4
+style Widget.Holo.Light.DropDownItem 010300d8
+style Widget.Holo.Light.DropDownItem.Spinner 010300d9
+style Widget.Holo.Light.EditText 010300be
+style Widget.Holo.Light.ExpandableListView 010300bf
+style Widget.Holo.Light.GridView 010300c0
+style Widget.Holo.Light.HorizontalScrollView 010300d2
+style Widget.Holo.Light.ImageButton 010300c1
+style Widget.Holo.Light.ListPopupWindow 010300db
+style Widget.Holo.Light.ListView 010300c2
+style Widget.Holo.Light.ListView.DropDown 010300bd
+style Widget.Holo.Light.MediaRouteButton 010301d6
+style Widget.Holo.Light.PopupMenu 010300dc
+style Widget.Holo.Light.PopupWindow 010300c3
+style Widget.Holo.Light.ProgressBar 010300c4
+style Widget.Holo.Light.ProgressBar.Horizontal 010300c5
+style Widget.Holo.Light.ProgressBar.Inverse 010300c9
+style Widget.Holo.Light.ProgressBar.Large 010300c8
+style Widget.Holo.Light.ProgressBar.Large.Inverse 010300cb
+style Widget.Holo.Light.ProgressBar.Small 010300c6
+style Widget.Holo.Light.ProgressBar.Small.Inverse 010300ca
+style Widget.Holo.Light.ProgressBar.Small.Title 010300c7
+style Widget.Holo.Light.RatingBar 010300cd
+style Widget.Holo.Light.RatingBar.Indicator 010300ce
+style Widget.Holo.Light.RatingBar.Small 010300cf
+style Widget.Holo.Light.ScrollView 010300d1
+style Widget.Holo.Light.SeekBar 010300cc
+style Widget.Holo.Light.Spinner 010300d3
+style Widget.Holo.Light.Tab 010300e4
+style Widget.Holo.Light.TabWidget 010300d5
+style Widget.Holo.Light.TextView 010300ba
+style Widget.Holo.Light.TextView.SpinnerItem 010300da
+style Widget.Holo.Light.WebTextView 010300d6
+style Widget.Holo.Light.WebView 010300d7
+style Widget.Holo.ListPopupWindow 010300ad
+style Widget.Holo.ListView 01030097
+style Widget.Holo.ListView.DropDown 01030092
+style Widget.Holo.MediaRouteButton 010301d5
+style Widget.Holo.PopupMenu 010300ae
+style Widget.Holo.PopupWindow 01030098
+style Widget.Holo.ProgressBar 01030099
+style Widget.Holo.ProgressBar.Horizontal 0103009a
+style Widget.Holo.ProgressBar.Large 0103009d
+style Widget.Holo.ProgressBar.Small 0103009b
+style Widget.Holo.ProgressBar.Small.Title 0103009c
+style Widget.Holo.RatingBar 0103009f
+style Widget.Holo.RatingBar.Indicator 010300a0
+style Widget.Holo.RatingBar.Small 010300a1
+style Widget.Holo.ScrollView 010300a3
+style Widget.Holo.SeekBar 0103009e
+style Widget.Holo.Spinner 010300a5
+style Widget.Holo.Tab 010300e3
+style Widget.Holo.TabWidget 010300a7
+style Widget.Holo.TextView 0103008f
+style Widget.Holo.TextView.SpinnerItem 010300ac
+style Widget.Holo.WebTextView 010300a8
+style Widget.Holo.WebView 010300a9
+style Widget.ImageButton 01030026
+style Widget.ImageWell 01030025
+style Widget.KeyboardView 01030057
+style Widget.ListPopupWindow 01030085
+style Widget.ListView 0103002e
+style Widget.ListView.DropDown 01030030
+style Widget.ListView.Menu 01030031
+style Widget.ListView.White 0103002f
+style Widget.Material 0103024d
+style Widget.Material.ActionBar 0103024e
+style Widget.Material.ActionBar.Solid 0103024f
+style Widget.Material.ActionBar.TabBar 01030250
+style Widget.Material.ActionBar.TabText 01030251
+style Widget.Material.ActionBar.TabView 01030252
+style Widget.Material.ActionButton 01030253
+style Widget.Material.ActionButton.CloseMode 01030254
+style Widget.Material.ActionButton.Overflow 01030255
+style Widget.Material.ActionMode 01030256
+style Widget.Material.AutoCompleteTextView 01030257
+style Widget.Material.Button 01030258
+style Widget.Material.Button.Borderless 01030259
+style Widget.Material.Button.Borderless.Colored 0103025a
+style Widget.Material.Button.Borderless.Small 0103025b
+style Widget.Material.Button.Colored 010302d3
+style Widget.Material.Button.Inset 0103025c
+style Widget.Material.Button.Small 0103025d
+style Widget.Material.Button.Toggle 0103025e
+style Widget.Material.ButtonBar 0103025f
+style Widget.Material.ButtonBar.AlertDialog 01030260
+style Widget.Material.CalendarView 01030261
+style Widget.Material.CheckedTextView 01030262
+style Widget.Material.CompoundButton.CheckBox 01030263
+style Widget.Material.CompoundButton.RadioButton 01030264
+style Widget.Material.CompoundButton.Star 01030265
+style Widget.Material.CompoundButton.Switch 010302da
+style Widget.Material.DatePicker 01030266
+style Widget.Material.DropDownItem 01030267
+style Widget.Material.DropDownItem.Spinner 01030268
+style Widget.Material.EditText 01030269
+style Widget.Material.ExpandableListView 0103026a
+style Widget.Material.FastScroll 0103026b
+style Widget.Material.GridView 0103026c
+style Widget.Material.HorizontalScrollView 0103026d
+style Widget.Material.ImageButton 0103026e
+style Widget.Material.Light 0103028e
+style Widget.Material.Light.ActionBar 0103028f
+style Widget.Material.Light.ActionBar.Solid 01030290
+style Widget.Material.Light.ActionBar.TabBar 01030291
+style Widget.Material.Light.ActionBar.TabText 01030292
+style Widget.Material.Light.ActionBar.TabView 01030293
+style Widget.Material.Light.ActionButton 01030294
+style Widget.Material.Light.ActionButton.CloseMode 01030295
+style Widget.Material.Light.ActionButton.Overflow 01030296
+style Widget.Material.Light.ActionMode 01030297
+style Widget.Material.Light.AutoCompleteTextView 01030298
+style Widget.Material.Light.Button 01030299
+style Widget.Material.Light.Button.Borderless 0103029a
+style Widget.Material.Light.Button.Borderless.Colored 0103029b
+style Widget.Material.Light.Button.Borderless.Small 0103029c
+style Widget.Material.Light.Button.Inset 0103029d
+style Widget.Material.Light.Button.Small 0103029e
+style Widget.Material.Light.Button.Toggle 0103029f
+style Widget.Material.Light.ButtonBar 010302a0
+style Widget.Material.Light.ButtonBar.AlertDialog 010302a1
+style Widget.Material.Light.CalendarView 010302a2
+style Widget.Material.Light.CheckedTextView 010302a3
+style Widget.Material.Light.CompoundButton.CheckBox 010302a4
+style Widget.Material.Light.CompoundButton.RadioButton 010302a5
+style Widget.Material.Light.CompoundButton.Star 010302a6
+style Widget.Material.Light.CompoundButton.Switch 010302db
+style Widget.Material.Light.DatePicker 010302a7
+style Widget.Material.Light.DropDownItem 010302a8
+style Widget.Material.Light.DropDownItem.Spinner 010302a9
+style Widget.Material.Light.EditText 010302aa
+style Widget.Material.Light.ExpandableListView 010302ab
+style Widget.Material.Light.FastScroll 010302ac
+style Widget.Material.Light.GridView 010302ad
+style Widget.Material.Light.HorizontalScrollView 010302ae
+style Widget.Material.Light.ImageButton 010302af
+style Widget.Material.Light.ListPopupWindow 010302b0
+style Widget.Material.Light.ListView 010302b1
+style Widget.Material.Light.ListView.DropDown 010302b2
+style Widget.Material.Light.MediaRouteButton 010302b3
+style Widget.Material.Light.NumberPicker 010302dd
+style Widget.Material.Light.PopupMenu 010302b4
+style Widget.Material.Light.PopupMenu.Overflow 010302b5
+style Widget.Material.Light.PopupWindow 010302b6
+style Widget.Material.Light.ProgressBar 010302b7
+style Widget.Material.Light.ProgressBar.Horizontal 010302b8
+style Widget.Material.Light.ProgressBar.Inverse 010302b9
+style Widget.Material.Light.ProgressBar.Large 010302ba
+style Widget.Material.Light.ProgressBar.Large.Inverse 010302bb
+style Widget.Material.Light.ProgressBar.Small 010302bc
+style Widget.Material.Light.ProgressBar.Small.Inverse 010302bd
+style Widget.Material.Light.ProgressBar.Small.Title 010302be
+style Widget.Material.Light.RatingBar 010302bf
+style Widget.Material.Light.RatingBar.Indicator 010302c0
+style Widget.Material.Light.RatingBar.Small 010302c1
+style Widget.Material.Light.ScrollView 010302c2
+style Widget.Material.Light.SearchView 010302c3
+style Widget.Material.Light.SeekBar 010302c4
+style Widget.Material.Light.SegmentedButton 010302c5
+style Widget.Material.Light.Spinner 010302c7
+style Widget.Material.Light.Spinner.Underlined 010302c8
+style Widget.Material.Light.StackView 010302c6
+style Widget.Material.Light.Tab 010302c9
+style Widget.Material.Light.TabWidget 010302ca
+style Widget.Material.Light.TextView 010302cb
+style Widget.Material.Light.TextView.SpinnerItem 010302cc
+style Widget.Material.Light.TimePicker 010302cd
+style Widget.Material.Light.WebTextView 010302ce
+style Widget.Material.Light.WebView 010302cf
+style Widget.Material.ListPopupWindow 0103026f
+style Widget.Material.ListView 01030270
+style Widget.Material.ListView.DropDown 01030271
+style Widget.Material.MediaRouteButton 01030272
+style Widget.Material.NumberPicker 010302dc
+style Widget.Material.PopupMenu 01030273
+style Widget.Material.PopupMenu.Overflow 01030274
+style Widget.Material.PopupWindow 01030275
+style Widget.Material.ProgressBar 01030276
+style Widget.Material.ProgressBar.Horizontal 01030277
+style Widget.Material.ProgressBar.Large 01030278
+style Widget.Material.ProgressBar.Small 01030279
+style Widget.Material.ProgressBar.Small.Title 0103027a
+style Widget.Material.RatingBar 0103027b
+style Widget.Material.RatingBar.Indicator 0103027c
+style Widget.Material.RatingBar.Small 0103027d
+style Widget.Material.ScrollView 0103027e
+style Widget.Material.SearchView 0103027f
+style Widget.Material.SeekBar 01030280
+style Widget.Material.SeekBar.Discrete 010302d9
+style Widget.Material.SegmentedButton 01030281
+style Widget.Material.Spinner 01030283
+style Widget.Material.Spinner.Underlined 01030284
+style Widget.Material.StackView 01030282
+style Widget.Material.Tab 01030285
+style Widget.Material.TabWidget 01030286
+style Widget.Material.TextView 01030287
+style Widget.Material.TextView.SpinnerItem 01030288
+style Widget.Material.TimePicker 01030289
+style Widget.Material.Toolbar 0103028a
+style Widget.Material.Toolbar.Button.Navigation 0103028b
+style Widget.Material.WebTextView 0103028c
+style Widget.Material.WebView 0103028d
+style Widget.PopupMenu 01030086
+style Widget.PopupWindow 01030036
+style Widget.ProgressBar 0103001c
+style Widget.ProgressBar.Horizontal 0103001f
+style Widget.ProgressBar.Inverse 0103005b
+style Widget.ProgressBar.Large 0103001d
+style Widget.ProgressBar.Large.Inverse 0103005c
+style Widget.ProgressBar.Small 0103001e
+style Widget.ProgressBar.Small.Inverse 0103005d
+style Widget.RatingBar 01030021
+style Widget.ScrollView 0103002d
+style Widget.SeekBar 01030020
+style Widget.Spinner 01030028
+style Widget.Spinner.DropDown 01030083
+style Widget.StackView 010301e6
+style Widget.TabWidget 01030034
+style Widget.TextView 01030022
+style Widget.TextView.PopupMenu 01030029
+style Widget.TextView.SpinnerItem 0103002a
+style Widget.Toolbar 010301e7
+style Widget.Toolbar.Button.Navigation 010301e8
+style Widget.WebView 01030033
+transition explode 010f0003
+transition fade 010f0002
+transition move 010f0001
+transition no_transition 010f0000
+transition slide_bottom 010f0004
+transition slide_left 010f0007
+transition slide_right 010f0006
+transition slide_top 010f0005

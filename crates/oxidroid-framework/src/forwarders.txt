@@ -1,0 +1,41 @@
+# The classes that hand Android's calls to Rust, and which: written by `oxidroid-bindgen`.
+implement java/lang/Runnable
+  public run()V
+implement android/window/OnBackAnimationCallback
+  public onBackStarted(Landroid/window/BackEvent;)V
+  public onBackProgressed(Landroid/window/BackEvent;)V
+  public onBackCancelled()V
+  public onBackInvoked()V
+extend android/app/Application by-name
+  protected attachBaseContext(Landroid/content/Context;)V
+  public onCreate()V
+  public onTrimMemory(I)V
+implement android/os/OutcomeReceiver
+  public onResult(Ljava/lang/Object;)V
+  public onError(Ljava/lang/Throwable;)V
+implement android/view/View$OnApplyWindowInsetsListener
+  public onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
+implement android/content/DialogInterface$OnClickListener
+  public onClick(Landroid/content/DialogInterface;I)V
+extend android/app/Service by-name
+  public onCreate()V
+  public onStartCommand(Landroid/content/Intent;II)I
+  public onBind(Landroid/content/Intent;)Landroid/os/IBinder;
+  public onDestroy()V
+implement android/telecom/CallControlCallback
+  public onSetActive(Ljava/util/function/Consumer;)V
+  public onSetInactive(Ljava/util/function/Consumer;)V
+  public onAnswer(ILjava/util/function/Consumer;)V
+  public onDisconnect(Landroid/telecom/DisconnectCause;Ljava/util/function/Consumer;)V
+  public onCallStreamingStarted(Ljava/util/function/Consumer;)V
+implement android/telecom/CallEventCallback
+  public onCallEndpointChanged(Landroid/telecom/CallEndpoint;)V
+  public onAvailableCallEndpointsChanged(Ljava/util/List;)V
+  public onMuteStateChanged(Z)V
+  public onCallStreamingFailed(I)V
+  public onEvent(Ljava/lang/String;Landroid/os/Bundle;)V
+extend android/content/BroadcastReceiver by-name
+  public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+implement android/content/ServiceConnection
+  public onServiceConnected(Landroid/content/ComponentName;Landroid/os/IBinder;)V
+  public onServiceDisconnected(Landroid/content/ComponentName;)V

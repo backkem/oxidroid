@@ -1,0 +1,2 @@
+# The generator's inputs are named by their hashes and read in one form: the same bytes everywhere.
+* text=auto eol=lf

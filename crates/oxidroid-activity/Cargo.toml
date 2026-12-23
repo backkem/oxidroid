@@ -1,0 +1,11 @@
+[package]
+name = "oxidroid-activity"
+description = "An Android activity in Rust alone: its life as safe calls, its window's pixels, its touches and the display's frames, by Android's native interface"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

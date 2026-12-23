@@ -1,0 +1,20 @@
+# liblog.so's symbols for an app: NAME [LEVEL] [var]. Cut from liblog.map.txt by `cargo xtask symbols`.
+__android_log_assert
+__android_log_buf_print
+__android_log_buf_write
+__android_log_call_aborter 30
+__android_log_default_aborter 30
+__android_log_get_minimum_priority 30
+__android_log_is_loggable
+__android_log_is_loggable_len
+__android_log_logd_logger 30
+__android_log_logd_logger_with_timestamp 37
+__android_log_print
+__android_log_set_aborter 30
+__android_log_set_default_tag 30
+__android_log_set_logger 30
+__android_log_set_minimum_priority 30
+__android_log_stderr_logger 30
+__android_log_vprint
+__android_log_write
+__android_log_write_log_message 30

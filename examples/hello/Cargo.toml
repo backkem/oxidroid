@@ -1,0 +1,19 @@
+[package]
+name = "hello"
+description = "The smallest whole app: a word in the middle of the screen, and a square where the finger is, every pixel written by hand"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+doc = false
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[target.'cfg(target_os = "android")'.dependencies]
+oxidroid-activity = { path = "../../crates/oxidroid-activity" }

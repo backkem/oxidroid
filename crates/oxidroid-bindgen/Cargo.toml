@@ -1,0 +1,13 @@
+[package]
+name = "oxidroid-bindgen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+# What is made from the API lists of the Android Open Source Project is under Apache 2.0 alone.
+license = "(MIT OR Apache-2.0) AND Apache-2.0"
+publish.workspace = true
+description = "Typed JNI bindings to Android's framework, written from a model cut from the public API signature files of AOSP's source tree"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"

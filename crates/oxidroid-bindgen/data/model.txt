@@ -1,0 +1,1723 @@
+oxidroid-bindgen model 2
+source 34 fb-34.txt 4247840 d1a4839312bf93d6dbef8ff1615875507129459dd50b06a2c78733c7a0809efb https://android.googlesource.com/platform/frameworks/base/+/299fe6f5d6fc6f1af7c3411dcf4e5efdf7217368/core/api/current.txt
+source 35 fb-35.txt 4382010 a07b0a1df1b7aeeb42fd8859c07b5627ff4f7930948771ee545b004f46e73c6e https://android.googlesource.com/platform/frameworks/base/+/4e43ad12e1b211f15152e9c5b16b0fe88e6b93f3/core/api/current.txt
+source 36 fb-36.txt 4540786 1f84aa28d5e59cd4b24087032bdd6880d87570dda64a8a6474817fb043b39b16 https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/core/api/current.txt
+source 36.1 fb-36.1.txt 4590954 822ca8d406f1d5f35ac5115fa673c13723aab1d5941b117627cbea25e75b3c48 https://android.googlesource.com/platform/frameworks/base/+/45034f0663f960d9ee5fb0a101a4732b71f6e2f4/core/api/current.txt
+source 37 fb-37.txt 4657449 116c793ecd67c793fe3d51c0cbfa158dff2e7f2d8defcd1b9fc60d829547e18a https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/core/api/current.txt
+source 37.2 fb-37.2.txt 4783593 f79a4cbb2859e5a3c259bf79c4b55b9a1bc300d4fefbcbebd69f209154be2885 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/api/current.txt
+source 37 telecom-37.txt 92587 3b7010d92bc01d972f15788516e6b66da3a9930b3f70bffc5d5b73d78e83930e https://android.googlesource.com/platform/packages/modules/Telephony/+/d83f23a96fbe6d68942d8d7245dbd3db91e9c711/telecom/framework/api/current.txt
+source 37.2 telecom-37.2.txt 93638 c26fe169f56c6c412b746f6d8c14f3b7be4024fdacfe4e25961064604d8e490c https://android.googlesource.com/platform/packages/modules/Telephony/+/6cd5c73a2abaa1d246a23e3ed1fcab4c3707b051/telecom/framework/api/current.txt
+source 34 connectivity-34.txt 54209 0f5eac1041b6af18f23c089152ba03ca3283db7a6003caa4ebfd865f4ebbc227 https://android.googlesource.com/platform/packages/modules/Connectivity/+/bd692130a596b4e9bc1ea6778db72c423bb8ab6f/framework/api/current.txt
+source 35 connectivity-35.txt 55123 26bf1910035039b20ac6031ce143f3d1727a74973911305131de75eec30b90d1 https://android.googlesource.com/platform/packages/modules/Connectivity/+/355670c19612b43b73d496fee4b4fc7d4c13bf01/framework/api/current.txt
+source 36 connectivity-36.txt 57073 d5a8d26c8172e43258b709ca7b63ad3ed7bcb2d2c81fb188a1a6011c61d9c1a7 https://android.googlesource.com/platform/packages/modules/Connectivity/+/627eb3c63e7c7cb3cb9f8ea319e4bb1676079c3a/framework/api/current.txt
+source 36.1 connectivity-36.1.txt 57073 d5a8d26c8172e43258b709ca7b63ad3ed7bcb2d2c81fb188a1a6011c61d9c1a7 https://android.googlesource.com/platform/packages/modules/Connectivity/+/f930245ec39a510f37a9a7dfaded96d287491a61/framework/api/current.txt
+source 37 connectivity-37.txt 61013 06554749e890673f9806bae8049a9494cb8d38f20dbb2c603ccf7a520be1934a https://android.googlesource.com/platform/packages/modules/Connectivity/+/347fbd34b368d19f0d87e908ea101eed3601a731/framework/api/current.txt
+source 37.2 connectivity-37.2.txt 62221 78915bbd4e9632587e0772c268e73dca804d9795613c079f5fbdb9fe392493bc https://android.googlesource.com/platform/packages/modules/Connectivity/+/0aadd7d299818ab59e0b8e231dd280e5bf214e2e/framework/api/current.txt
+source by-hand java.txt 2248 a4fb19bc1cfc6fcd5c423168b673f6245d3b4276901627b11dd0e570f9b21686 data/java.txt
+licence cf4dd7cea5b6bcd2622ddd3529b3c74d16ba2b4db444575bc6f5c33f8a960530 https://android.googlesource.com/platform/frameworks/base/+/299fe6f5d6fc6f1af7c3411dcf4e5efdf7217368/NOTICE Apache License, Version 2.0
+licence cf4dd7cea5b6bcd2622ddd3529b3c74d16ba2b4db444575bc6f5c33f8a960530 https://android.googlesource.com/platform/frameworks/base/+/4e43ad12e1b211f15152e9c5b16b0fe88e6b93f3/NOTICE Apache License, Version 2.0
+licence cf4dd7cea5b6bcd2622ddd3529b3c74d16ba2b4db444575bc6f5c33f8a960530 https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/NOTICE Apache License, Version 2.0
+licence cf4dd7cea5b6bcd2622ddd3529b3c74d16ba2b4db444575bc6f5c33f8a960530 https://android.googlesource.com/platform/frameworks/base/+/45034f0663f960d9ee5fb0a101a4732b71f6e2f4/NOTICE Apache License, Version 2.0
+licence cf4dd7cea5b6bcd2622ddd3529b3c74d16ba2b4db444575bc6f5c33f8a960530 https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/NOTICE Apache License, Version 2.0
+licence cf4dd7cea5b6bcd2622ddd3529b3c74d16ba2b4db444575bc6f5c33f8a960530 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/NOTICE Apache License, Version 2.0
+licence 4d4e9139f84e020c567d7c322be7179d4d6a73e29828bdaf3d124497e044def7 https://android.googlesource.com/platform/packages/modules/Telephony/+/d83f23a96fbe6d68942d8d7245dbd3db91e9c711/telecom/framework/Android.bp Apache License, Version 2.0
+licence be47b4c5d831ba847f70ff7196a0f7f3cf176cda4346142b72ed6cc57de4809a https://android.googlesource.com/platform/packages/modules/Telephony/+/6cd5c73a2abaa1d246a23e3ed1fcab4c3707b051/telecom/framework/Android.bp Apache License, Version 2.0
+licence 32d25d9206751fde9504793357790a0a65475ee5ea327ac2e9757b6c76618386 https://android.googlesource.com/platform/packages/modules/Connectivity/+/bd692130a596b4e9bc1ea6778db72c423bb8ab6f/framework/Android.bp Apache License, Version 2.0
+licence 2183486cfa95fa16bcaf7e289f747f1a3adce2534978ef50841e321cd7b2ee9b https://android.googlesource.com/platform/packages/modules/Connectivity/+/355670c19612b43b73d496fee4b4fc7d4c13bf01/framework/Android.bp Apache License, Version 2.0
+licence be388d2f86427a001796b469898a6baa1ef4f221f1cd668b3dcdabbc4fa98b42 https://android.googlesource.com/platform/packages/modules/Connectivity/+/627eb3c63e7c7cb3cb9f8ea319e4bb1676079c3a/framework/Android.bp Apache License, Version 2.0
+licence 943e7931de7046f034c9129850694e47062a491009bc8f28cecc89641baaeac0 https://android.googlesource.com/platform/packages/modules/Connectivity/+/f930245ec39a510f37a9a7dfaded96d287491a61/framework/Android.bp Apache License, Version 2.0
+licence c849c61254d23ebc906de5ff850307ad2a224b6314546567db7851ddc413110f https://android.googlesource.com/platform/packages/modules/Connectivity/+/347fbd34b368d19f0d87e908ea101eed3601a731/framework/Android.bp Apache License, Version 2.0
+licence 4e8a29f1b7c452dd7c621da02b343d5256502796025d579c4fe511fc3408f194 https://android.googlesource.com/platform/packages/modules/Connectivity/+/0aadd7d299818ab59e0b8e231dd280e5bf214e2e/framework/Android.bp Apache License, Version 2.0
+licence a4fb19bc1cfc6fcd5c423168b673f6245d3b4276901627b11dd0e570f9b21686 data/java.txt this project's own, written by hand from no file of Android's
+class android/Manifest$permission class 34-or-before
+  modifiers public static final
+  member CAMERA 34-or-before
+    modifiers public static final
+    returns Ljava/lang/String;
+    value "android.permission.CAMERA"
+  member POST_NOTIFICATIONS 34-or-before
+    modifiers public static final
+    returns Ljava/lang/String;
+    value "android.permission.POST_NOTIFICATIONS"
+  member RECORD_AUDIO 34-or-before
+    modifiers public static final
+    returns Ljava/lang/String;
+    value "android.permission.RECORD_AUDIO"
+class android/R$drawable class 34-or-before
+  modifiers public static final
+  member stat_sys_upload 34-or-before
+    modifiers public static final
+    returns I
+    value 17301640
+class android/app/Activity class 34-or-before
+  modifiers public
+  extends Landroid/view/ContextThemeWrapper;
+  implements Landroid/content/ComponentCallbacks2;
+  implements Landroid/view/KeyEvent$Callback;
+  implements Landroid/view/LayoutInflater$Factory2;
+  implements Landroid/view/View$OnCreateContextMenuListener;
+  implements Landroid/view/Window$Callback;
+  member FULLSCREEN_MODE_REQUEST_ENTER 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member FULLSCREEN_MODE_REQUEST_EXIT 34-or-before
+    modifiers public static final
+    returns I
+    value 0
+  member finish()V 34-or-before
+    modifiers public
+    returns V
+  member getApplication()Landroid/app/Application; 34-or-before
+    modifiers public final
+    returns Landroid/app/Application;
+  member getIntent()Landroid/content/Intent; 34-or-before
+    modifiers public
+    returns Landroid/content/Intent;
+  member getOnBackInvokedDispatcher()Landroid/window/OnBackInvokedDispatcher; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/window/OnBackInvokedDispatcher;
+  member getWindow()Landroid/view/Window; 34-or-before
+    modifiers public
+    returns Landroid/view/Window;
+  member moveTaskToBack(Z)Z 34-or-before
+    modifiers public
+    returns Z
+    param Z
+  member requestFullscreenMode(ILandroid/os/OutcomeReceiver;)V 34-or-before
+    modifiers public
+    returns V
+    param I
+    param Landroid/os/OutcomeReceiver<Ljava/lang/Void;Ljava/lang/Throwable;>;
+      annotation @Nullable
+  member requestPermissions([Ljava/lang/String;I)V 34-or-before
+    modifiers public final
+    returns V
+    param [Ljava/lang/String;
+      annotation @NonNull
+    param I
+  member runOnUiThread(Ljava/lang/Runnable;)V 34-or-before
+    modifiers public final
+    returns V
+    param Ljava/lang/Runnable;
+  levels shouldShowRequestPermissionRationale(Ljava/lang/String;)Z 34-or-before
+class android/app/ActivityManager class 34-or-before
+  modifiers public
+  member getHistoricalProcessExitReasons(Ljava/lang/String;II)Ljava/util/List; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Ljava/util/List<Landroid/app/ApplicationExitInfo;>;
+    param Ljava/lang/String;
+      annotation @Nullable
+    param I
+      annotation @IntRange(from=0)
+    param I
+      annotation @IntRange(from=0)
+class android/app/AlertDialog class 34-or-before
+  modifiers public
+  extends Landroid/app/Dialog;
+  implements Landroid/content/DialogInterface;
+class android/app/AlertDialog$Builder class 34-or-before
+  modifiers public static
+  member <init>(Landroid/content/Context;)V 34-or-before
+    modifiers public
+    param Landroid/content/Context;
+  member create()Landroid/app/AlertDialog; 34-or-before
+    modifiers public
+    returns Landroid/app/AlertDialog;
+  member setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder; 34-or-before
+    modifiers public
+    returns Landroid/app/AlertDialog$Builder;
+    param Ljava/lang/CharSequence;
+  member setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder; 34-or-before
+    modifiers public
+    returns Landroid/app/AlertDialog$Builder;
+    param Ljava/lang/CharSequence;
+    param Landroid/content/DialogInterface$OnClickListener;
+  member setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder; 34-or-before
+    modifiers public
+    returns Landroid/app/AlertDialog$Builder;
+    param Ljava/lang/CharSequence;
+    param Landroid/content/DialogInterface$OnClickListener;
+  member setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder; 34-or-before
+    modifiers public
+    returns Landroid/app/AlertDialog$Builder;
+    param Ljava/lang/CharSequence;
+  member setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder; 34-or-before
+    modifiers public
+    returns Landroid/app/AlertDialog$Builder;
+    param Landroid/view/View;
+class android/app/Application class 34-or-before
+  modifiers public
+  extends Landroid/content/ContextWrapper;
+  implements Landroid/content/ComponentCallbacks2;
+  member getProcessName()Ljava/lang/String; 34-or-before
+    modifiers public static
+    returns Ljava/lang/String;
+  member onCreate()V 34-or-before
+    modifiers public
+    annotation @CallSuper
+    returns V
+  member onTrimMemory(I)V 34-or-before
+    modifiers public
+    annotation @CallSuper
+    returns V
+    param I
+class android/app/ApplicationExitInfo class 34-or-before
+  modifiers public final
+  implements Landroid/os/Parcelable;
+  member REASON_ANR 34-or-before
+    modifiers public static final
+    returns I
+    value 6
+  member REASON_CRASH 34-or-before
+    modifiers public static final
+    returns I
+    value 4
+  member REASON_CRASH_NATIVE 34-or-before
+    modifiers public static final
+    returns I
+    value 5
+  member REASON_EXCESSIVE_RESOURCE_USAGE 34-or-before
+    modifiers public static final
+    returns I
+    value 9
+  member REASON_EXIT_SELF 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member REASON_INITIALIZATION_FAILURE 34-or-before
+    modifiers public static final
+    returns I
+    value 7
+  member REASON_LOW_MEMORY 34-or-before
+    modifiers public static final
+    returns I
+    value 3
+  member REASON_MEMORY_LIMITER 37.2-flagged
+    modifiers public static final
+    annotation @FlaggedApi("android.app.memory_limiter_app_exitinfo")
+    returns I
+    value 17
+  member REASON_SIGNALED 34-or-before
+    modifiers public static final
+    returns I
+    value 2
+  member getDescription()Ljava/lang/String; 34-or-before
+    modifiers public
+    annotation @Nullable
+    returns Ljava/lang/String;
+  member getImportance()I 34-or-before
+    modifiers public
+    returns I
+  member getPid()I 34-or-before
+    modifiers public
+    returns I
+  member getReason()I 34-or-before
+    modifiers public
+    returns I
+  member getStatus()I 34-or-before
+    modifiers public
+    returns I
+  member getTimestamp()J 34-or-before
+    modifiers public
+    returns J
+  member getTraceInputStream()Ljava/io/InputStream; 34-or-before
+    modifiers public
+    annotation @Nullable
+    returns Ljava/io/InputStream;
+    throws Ljava/io/IOException;
+class android/app/BroadcastOptions class 34-or-before
+  modifiers public
+  member makeBasic()Landroid/app/BroadcastOptions; 34-or-before
+    modifiers public static
+    annotation @NonNull
+    returns Landroid/app/BroadcastOptions;
+  member setShareIdentityEnabled(Z)Landroid/app/BroadcastOptions; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/app/BroadcastOptions;
+    param Z
+  member toBundle()Landroid/os/Bundle; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/os/Bundle;
+class android/app/Dialog class 34-or-before
+  modifiers public
+  implements Landroid/content/DialogInterface;
+  implements Landroid/view/KeyEvent$Callback;
+  implements Landroid/view/View$OnCreateContextMenuListener;
+  implements Landroid/view/Window$Callback;
+  member show()V 34-or-before
+    modifiers public
+    returns V
+class android/app/NativeActivity class 34-or-before
+  modifiers public
+  extends Landroid/app/Activity;
+  implements Landroid/view/InputQueue$Callback;
+  implements Landroid/view/SurfaceHolder$Callback2;
+  implements Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;
+class android/app/Notification class 34-or-before
+  modifiers public
+  implements Landroid/os/Parcelable;
+  member CATEGORY_CALL 34-or-before
+    modifiers public static final
+    returns Ljava/lang/String;
+    value "call"
+class android/app/Notification$Builder class 34-or-before
+  modifiers public static
+  member <init>(Landroid/content/Context;Ljava/lang/String;)V 34-or-before
+    modifiers public
+    param Landroid/content/Context;
+    param Ljava/lang/String;
+  member addAction(ILjava/lang/CharSequence;Landroid/app/PendingIntent;)Landroid/app/Notification$Builder; 34-or-before
+    modifiers public
+    annotation @Deprecated
+    returns Landroid/app/Notification$Builder;
+    param I
+    param Ljava/lang/CharSequence;
+    param Landroid/app/PendingIntent;
+  member build()Landroid/app/Notification; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/app/Notification;
+  member setCategory(Ljava/lang/String;)Landroid/app/Notification$Builder; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/app/Notification$Builder;
+    param Ljava/lang/String;
+  member setContentIntent(Landroid/app/PendingIntent;)Landroid/app/Notification$Builder; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/app/Notification$Builder;
+    param Landroid/app/PendingIntent;
+  member setContentText(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/app/Notification$Builder;
+    param Ljava/lang/CharSequence;
+  member setContentTitle(Ljava/lang/CharSequence;)Landroid/app/Notification$Builder; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/app/Notification$Builder;
+    param Ljava/lang/CharSequence;
+  member setFullScreenIntent(Landroid/app/PendingIntent;Z)Landroid/app/Notification$Builder; 34-or-before
+    modifiers public
+    annotation @NonNull
+    annotation @RequiresPermission(android.Manifest.permission.USE_FULL_SCREEN_INTENT)
+    returns Landroid/app/Notification$Builder;
+    param Landroid/app/PendingIntent;
+    param Z
+  member setOngoing(Z)Landroid/app/Notification$Builder; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/app/Notification$Builder;
+    param Z
+  member setSmallIcon(I)Landroid/app/Notification$Builder; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/app/Notification$Builder;
+    param I
+      annotation @DrawableRes
+  member setStyle(Landroid/app/Notification$Style;)Landroid/app/Notification$Builder; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/app/Notification$Builder;
+    param Landroid/app/Notification$Style;
+class android/app/Notification$CallStyle class 34-or-before
+  modifiers public static
+  extends Landroid/app/Notification$Style;
+  member forIncomingCall(Landroid/app/Person;Landroid/app/PendingIntent;Landroid/app/PendingIntent;)Landroid/app/Notification$CallStyle; 34-or-before
+    modifiers public static
+    annotation @NonNull
+    returns Landroid/app/Notification$CallStyle;
+    param Landroid/app/Person;
+      annotation @NonNull
+    param Landroid/app/PendingIntent;
+      annotation @NonNull
+    param Landroid/app/PendingIntent;
+      annotation @NonNull
+  member forOngoingCall(Landroid/app/Person;Landroid/app/PendingIntent;)Landroid/app/Notification$CallStyle; 34-or-before
+    modifiers public static
+    annotation @NonNull
+    returns Landroid/app/Notification$CallStyle;
+    param Landroid/app/Person;
+      annotation @NonNull
+    param Landroid/app/PendingIntent;
+      annotation @NonNull
+class android/app/Notification$Style class 34-or-before
+  modifiers public abstract static
+class android/app/NotificationChannel class 34-or-before
+  modifiers public final
+  implements Landroid/os/Parcelable;
+  member <init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V 34-or-before
+    modifiers public
+    param Ljava/lang/String;
+    param Ljava/lang/CharSequence;
+    param I
+class android/app/NotificationManager class 34-or-before
+  modifiers public
+  member IMPORTANCE_HIGH 34-or-before
+    modifiers public static final
+    returns I
+    value 4
+  member IMPORTANCE_LOW 34-or-before
+    modifiers public static final
+    returns I
+    value 2
+  member areNotificationsEnabled()Z 34-or-before
+    modifiers public
+    returns Z
+  member canUseFullScreenIntent()Z 34-or-before
+    modifiers public
+    returns Z
+  member cancel(I)V 34-or-before
+    modifiers public
+    returns V
+    param I
+  member createNotificationChannel(Landroid/app/NotificationChannel;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/app/NotificationChannel;
+      annotation @NonNull
+  member notify(ILandroid/app/Notification;)V 34-or-before
+    modifiers public
+    returns V
+    param I
+    param Landroid/app/Notification;
+class android/app/PendingIntent class 34-or-before
+  modifiers public final
+  implements Landroid/os/Parcelable;
+  member FLAG_IMMUTABLE 34-or-before
+    modifiers public static final
+    returns I
+    value 67108864
+  member FLAG_UPDATE_CURRENT 34-or-before
+    modifiers public static final
+    returns I
+    value 134217728
+  member getActivity(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent; 34-or-before
+    modifiers public static
+    returns Landroid/app/PendingIntent;
+    param Landroid/content/Context;
+    param I
+    param Landroid/content/Intent;
+    param I
+  member getBroadcast(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent; 34-or-before
+    modifiers public static
+    returns Landroid/app/PendingIntent;
+    param Landroid/content/Context;
+    param I
+    param Landroid/content/Intent;
+      annotation @NonNull
+    param I
+  member getCreatorPackage()Ljava/lang/String; 34-or-before
+    modifiers public
+    annotation @Nullable
+    returns Ljava/lang/String;
+  member getService(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent; 34-or-before
+    modifiers public static
+    returns Landroid/app/PendingIntent;
+    param Landroid/content/Context;
+    param I
+    param Landroid/content/Intent;
+      annotation @NonNull
+    param I
+class android/app/Person class 34-or-before
+  modifiers public final
+  implements Landroid/os/Parcelable;
+class android/app/Person$Builder class 34-or-before
+  modifiers public static
+  member <init>()V 34-or-before
+    modifiers public
+  member build()Landroid/app/Person; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/app/Person;
+  member setName(Ljava/lang/CharSequence;)Landroid/app/Person$Builder; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/app/Person$Builder;
+    param Ljava/lang/CharSequence;
+      annotation @Nullable
+class android/app/Service class 34-or-before
+  modifiers public abstract
+  extends Landroid/content/ContextWrapper;
+  implements Landroid/content/ComponentCallbacks2;
+  member START_NOT_STICKY 34-or-before
+    modifiers public static final
+    returns I
+    value 2
+  member STOP_FOREGROUND_REMOVE 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member onBind(Landroid/content/Intent;)Landroid/os/IBinder; 34-or-before
+    modifiers public abstract
+    annotation @Nullable
+    returns Landroid/os/IBinder;
+    param Landroid/content/Intent;
+  member onCreate()V 34-or-before
+    modifiers public
+    returns V
+  member onDestroy()V 34-or-before
+    modifiers public
+    returns V
+  member onStartCommand(Landroid/content/Intent;II)I 34-or-before
+    modifiers public
+    returns I
+    param Landroid/content/Intent;
+    param I
+    param I
+  member startForeground(ILandroid/app/Notification;I)V 34-or-before
+    modifiers public final
+    returns V
+    param I
+    param Landroid/app/Notification;
+      annotation @NonNull
+    param I
+      annotation @RequiresPermission
+  member stopForeground(I)V 34-or-before
+    modifiers public final
+    returns V
+    param I
+  member stopSelf()V 34-or-before
+    modifiers public final
+    returns V
+class android/content/BroadcastReceiver class 34-or-before
+  modifiers public abstract
+  member getSentFromPackage()Ljava/lang/String; 34-or-before
+    modifiers public
+    annotation @Nullable
+    returns Ljava/lang/String;
+  member onReceive(Landroid/content/Context;Landroid/content/Intent;)V 34-or-before
+    modifiers public abstract
+    returns V
+    param Landroid/content/Context;
+    param Landroid/content/Intent;
+class android/content/ClipData class 34-or-before
+  modifiers public
+  implements Landroid/os/Parcelable;
+  member getItemAt(I)Landroid/content/ClipData$Item; 34-or-before
+    modifiers public
+    returns Landroid/content/ClipData$Item;
+    param I
+  member getItemCount()I 34-or-before
+    modifiers public
+    returns I
+  member newPlainText(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Landroid/content/ClipData; 34-or-before
+    modifiers public static
+    returns Landroid/content/ClipData;
+    param Ljava/lang/CharSequence;
+    param Ljava/lang/CharSequence;
+class android/content/ClipData$Item class 34-or-before
+  modifiers public static
+  member getText()Ljava/lang/CharSequence; 34-or-before
+    modifiers public
+    returns Ljava/lang/CharSequence;
+class android/content/ClipboardManager class 34-or-before
+  modifiers public
+  extends Landroid/text/ClipboardManager;
+  member clearPrimaryClip()V 34-or-before
+    modifiers public
+    returns V
+  member getPrimaryClip()Landroid/content/ClipData; 34-or-before
+    modifiers public
+    annotation @Nullable
+    returns Landroid/content/ClipData;
+  member setPrimaryClip(Landroid/content/ClipData;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/content/ClipData;
+      annotation @NonNull
+class android/content/ComponentCallbacks interface 34-or-before
+  modifiers public
+class android/content/ComponentCallbacks2 interface 34-or-before
+  modifiers public
+  implements Landroid/content/ComponentCallbacks;
+class android/content/ComponentName class 34-or-before
+  modifiers public final
+  implements Ljava/lang/Cloneable;
+  implements Ljava/lang/Comparable<Landroid/content/ComponentName;>;
+  implements Landroid/os/Parcelable;
+  member <init>(Landroid/content/Context;Ljava/lang/String;)V 34-or-before
+    modifiers public
+    param Landroid/content/Context;
+      annotation @NonNull
+    param Ljava/lang/String;
+      annotation @NonNull
+  member getClassName()Ljava/lang/String; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Ljava/lang/String;
+class android/content/Context class 34-or-before
+  modifiers public abstract
+  member ACTIVITY_SERVICE 34-or-before
+    modifiers public static final
+    returns Ljava/lang/String;
+    value "activity"
+  member BIND_AUTO_CREATE 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member CLIPBOARD_SERVICE 34-or-before
+    modifiers public static final
+    returns Ljava/lang/String;
+    value "clipboard"
+  member POWER_SERVICE 34-or-before
+    modifiers public static final
+    returns Ljava/lang/String;
+    value "power"
+  member bindService(Landroid/content/Intent;Landroid/content/ServiceConnection;I)Z 34-or-before
+    modifiers public abstract
+    returns Z
+    param Landroid/content/Intent;
+      annotation @NonNull
+      annotation @RequiresPermission
+    param Landroid/content/ServiceConnection;
+      annotation @NonNull
+    param I
+  member checkSelfPermission(Ljava/lang/String;)I 34-or-before
+    modifiers public abstract
+    returns I
+    param Ljava/lang/String;
+      annotation @NonNull
+  member getApplicationContext()Landroid/content/Context; 34-or-before
+    modifiers public abstract
+    returns Landroid/content/Context;
+  member getFilesDir()Ljava/io/File; 34-or-before
+    modifiers public abstract
+    returns Ljava/io/File;
+  member getMainExecutor()Ljava/util/concurrent/Executor; 34-or-before
+    modifiers public
+    returns Ljava/util/concurrent/Executor;
+  member getMainLooper()Landroid/os/Looper; 34-or-before
+    modifiers public abstract
+    returns Landroid/os/Looper;
+  member getPackageManager()Landroid/content/pm/PackageManager; 34-or-before
+    modifiers public abstract
+    returns Landroid/content/pm/PackageManager;
+  member getPackageName()Ljava/lang/String; 34-or-before
+    modifiers public abstract
+    returns Ljava/lang/String;
+  member getResources()Landroid/content/res/Resources; 34-or-before
+    modifiers public abstract
+    returns Landroid/content/res/Resources;
+  member getSystemService(Ljava/lang/Class;)Ljava/lang/Object; 34-or-before
+    modifiers public final
+    tvar T Ljava/lang/Object;
+    returns TT;
+    param Ljava/lang/Class<TT;>;
+      annotation @NonNull
+  member getSystemService(Ljava/lang/String;)Ljava/lang/Object; 34-or-before
+    modifiers public abstract
+    returns Ljava/lang/Object;
+    param Ljava/lang/String;
+      annotation @NonNull
+  member sendBroadcast(Landroid/content/Intent;Ljava/lang/String;Landroid/os/Bundle;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/content/Intent;
+      annotation @NonNull
+    param Ljava/lang/String;
+      annotation @Nullable
+    param Landroid/os/Bundle;
+      annotation @Nullable
+  member shouldShowRequestPermissionRationale(Ljava/lang/String;)Z 37-flagged
+    modifiers public
+    annotation @FlaggedApi("android.permission.flags.should_show_permission_rationale_in_context_enabled")
+    returns Z
+    param Ljava/lang/String;
+      annotation @NonNull
+  member startActivity(Landroid/content/Intent;)V 34-or-before
+    modifiers public abstract
+    returns V
+    param Landroid/content/Intent;
+      annotation @RequiresPermission
+  member startForegroundService(Landroid/content/Intent;)Landroid/content/ComponentName; 34-or-before
+    modifiers public abstract
+    annotation @Nullable
+    returns Landroid/content/ComponentName;
+    param Landroid/content/Intent;
+  member startService(Landroid/content/Intent;)Landroid/content/ComponentName; 34-or-before
+    modifiers public abstract
+    annotation @Nullable
+    returns Landroid/content/ComponentName;
+    param Landroid/content/Intent;
+  member stopService(Landroid/content/Intent;)Z 34-or-before
+    modifiers public abstract
+    returns Z
+    param Landroid/content/Intent;
+  member unbindService(Landroid/content/ServiceConnection;)V 34-or-before
+    modifiers public abstract
+    returns V
+    param Landroid/content/ServiceConnection;
+      annotation @NonNull
+class android/content/ContextWrapper class 34-or-before
+  modifiers public
+  extends Landroid/content/Context;
+  member attachBaseContext(Landroid/content/Context;)V 34-or-before
+    modifiers protected
+    returns V
+    param Landroid/content/Context;
+class android/content/DialogInterface interface 34-or-before
+  modifiers public
+class android/content/DialogInterface$OnClickListener interface 34-or-before
+  modifiers public static
+  member onClick(Landroid/content/DialogInterface;I)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/content/DialogInterface;
+    param I
+class android/content/Intent class 34-or-before
+  modifiers public
+  implements Ljava/lang/Cloneable;
+  implements Landroid/os/Parcelable;
+  member <init>()V 34-or-before
+    modifiers public
+  member <init>(Landroid/content/Context;Ljava/lang/Class;)V 34-or-before
+    modifiers public
+    param Landroid/content/Context;
+    param Ljava/lang/Class<*>;
+  member <init>(Ljava/lang/String;Landroid/net/Uri;)V 34-or-before
+    modifiers public
+    param Ljava/lang/String;
+    param Landroid/net/Uri;
+  member ACTION_SEND 34-or-before
+    modifiers public static final
+    returns Ljava/lang/String;
+    value "android.intent.action.SEND"
+  member ACTION_VIEW 34-or-before
+    modifiers public static final
+    returns Ljava/lang/String;
+    value "android.intent.action.VIEW"
+  member EXTRA_TEXT 34-or-before
+    modifiers public static final
+    returns Ljava/lang/String;
+    value "android.intent.extra.TEXT"
+  member FLAG_ACTIVITY_CLEAR_TASK 34-or-before
+    modifiers public static final
+    returns I
+    value 32768
+  member FLAG_ACTIVITY_NEW_TASK 34-or-before
+    modifiers public static final
+    returns I
+    value 268435456
+  member addFlags(I)Landroid/content/Intent; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/content/Intent;
+    param I
+  member createChooser(Landroid/content/Intent;Ljava/lang/CharSequence;)Landroid/content/Intent; 34-or-before
+    modifiers public static
+    returns Landroid/content/Intent;
+    param Landroid/content/Intent;
+    param Ljava/lang/CharSequence;
+  member getAction()Ljava/lang/String; 34-or-before
+    modifiers public
+    annotation @Nullable
+    returns Ljava/lang/String;
+  member getByteArrayExtra(Ljava/lang/String;)[B 34-or-before
+    modifiers public
+    annotation @Nullable
+    returns [B
+    param Ljava/lang/String;
+  member getComponent()Landroid/content/ComponentName; 34-or-before
+    modifiers public
+    annotation @Nullable
+    returns Landroid/content/ComponentName;
+  member getParcelableExtra(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object; 34-or-before
+    modifiers public
+    annotation @Nullable
+    tvar T Ljava/lang/Object;
+    returns TT;
+    param Ljava/lang/String;
+      annotation @Nullable
+    param Ljava/lang/Class<TT;>;
+      annotation @NonNull
+  member getStringExtra(Ljava/lang/String;)Ljava/lang/String; 34-or-before
+    modifiers public
+    annotation @Nullable
+    returns Ljava/lang/String;
+    param Ljava/lang/String;
+  member putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/content/Intent;
+    param Ljava/lang/String;
+    param Landroid/os/Parcelable;
+      annotation @Nullable
+  member putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/content/Intent;
+    param Ljava/lang/String;
+    param Ljava/lang/String;
+      annotation @Nullable
+  member putExtra(Ljava/lang/String;[B)Landroid/content/Intent; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/content/Intent;
+    param Ljava/lang/String;
+    param [B
+      annotation @Nullable
+  member setAction(Ljava/lang/String;)Landroid/content/Intent; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/content/Intent;
+    param Ljava/lang/String;
+      annotation @Nullable
+  member setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/content/Intent;
+    param Ljava/lang/String;
+      annotation @NonNull
+    param Ljava/lang/String;
+      annotation @NonNull
+  member setPackage(Ljava/lang/String;)Landroid/content/Intent; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/content/Intent;
+    param Ljava/lang/String;
+      annotation @Nullable
+  member setType(Ljava/lang/String;)Landroid/content/Intent; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/content/Intent;
+    param Ljava/lang/String;
+      annotation @Nullable
+class android/content/ServiceConnection interface 34-or-before
+  modifiers public
+  member onServiceConnected(Landroid/content/ComponentName;Landroid/os/IBinder;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/content/ComponentName;
+    param Landroid/os/IBinder;
+  member onServiceDisconnected(Landroid/content/ComponentName;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/content/ComponentName;
+class android/content/pm/ActivityInfo class 34-or-before
+  modifiers public
+  extends Landroid/content/pm/ComponentInfo;
+  implements Landroid/os/Parcelable;
+class android/content/pm/ComponentInfo class 34-or-before
+  modifiers public
+  extends Landroid/content/pm/PackageItemInfo;
+class android/content/pm/PackageItemInfo class 34-or-before
+  modifiers public
+  member loadLabel(Landroid/content/pm/PackageManager;)Ljava/lang/CharSequence; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Ljava/lang/CharSequence;
+    param Landroid/content/pm/PackageManager;
+      annotation @NonNull
+  member packageName 34-or-before
+    modifiers public
+    returns Ljava/lang/String;
+class android/content/pm/PackageManager class 34-or-before
+  modifiers public abstract
+  member PERMISSION_GRANTED 34-or-before
+    modifiers public static final
+    returns I
+    value 0
+  member queryBroadcastReceivers(Landroid/content/Intent;Landroid/content/pm/PackageManager$ResolveInfoFlags;)Ljava/util/List; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Ljava/util/List<Landroid/content/pm/ResolveInfo;>;
+    param Landroid/content/Intent;
+      annotation @NonNull
+    param Landroid/content/pm/PackageManager$ResolveInfoFlags;
+      annotation @NonNull
+class android/content/pm/PackageManager$ResolveInfoFlags class 34-or-before
+  modifiers public static final
+  member of(J)Landroid/content/pm/PackageManager$ResolveInfoFlags; 34-or-before
+    modifiers public static
+    annotation @NonNull
+    returns Landroid/content/pm/PackageManager$ResolveInfoFlags;
+    param J
+class android/content/pm/ResolveInfo class 34-or-before
+  modifiers public
+  implements Landroid/os/Parcelable;
+  member activityInfo 34-or-before
+    modifiers public
+    returns Landroid/content/pm/ActivityInfo;
+class android/content/pm/ServiceInfo class 34-or-before
+  modifiers public
+  extends Landroid/content/pm/ComponentInfo;
+  implements Landroid/os/Parcelable;
+  member FOREGROUND_SERVICE_TYPE_MICROPHONE 34-or-before
+    modifiers public static final
+    annotation @RequiresPermission(allOf={android.Manifest.permission.FOREGROUND_SERVICE_MICROPHONE}, anyOf={android.Manifest.permission.CAPTURE_AUDIO_OUTPUT, android.Manifest.permission.RECORD_AUDIO}, conditional=true)
+    returns I
+    value 128
+  member FOREGROUND_SERVICE_TYPE_PHONE_CALL 34-or-before
+    modifiers public static final
+    annotation @RequiresPermission(allOf={android.Manifest.permission.FOREGROUND_SERVICE_PHONE_CALL}, anyOf={android.Manifest.permission.MANAGE_OWN_CALLS}, conditional=true)
+    returns I
+    value 4
+  member FOREGROUND_SERVICE_TYPE_SPECIAL_USE 34-or-before
+    modifiers public static final
+    annotation @RequiresPermission(android.Manifest.permission.FOREGROUND_SERVICE_SPECIAL_USE)
+    returns I
+    value 1073741824
+class android/content/res/Configuration class 34-or-before
+  modifiers public final
+  implements Ljava/lang/Comparable<Landroid/content/res/Configuration;>;
+  implements Landroid/os/Parcelable;
+  member UI_MODE_NIGHT_MASK 34-or-before
+    modifiers public static final
+    returns I
+    value 48
+  member UI_MODE_NIGHT_YES 34-or-before
+    modifiers public static final
+    returns I
+    value 32
+  member uiMode 34-or-before
+    modifiers public
+    returns I
+class android/content/res/Resources class 34-or-before
+  modifiers public
+  member getConfiguration()Landroid/content/res/Configuration; 34-or-before
+    modifiers public
+    returns Landroid/content/res/Configuration;
+  member getDisplayMetrics()Landroid/util/DisplayMetrics; 34-or-before
+    modifiers public
+    returns Landroid/util/DisplayMetrics;
+class android/graphics/Insets class 34-or-before
+  modifiers public final
+  implements Landroid/os/Parcelable;
+  member bottom 34-or-before
+    modifiers public final
+    returns I
+  member left 34-or-before
+    modifiers public final
+    returns I
+  member right 34-or-before
+    modifiers public final
+    returns I
+  member top 34-or-before
+    modifiers public final
+    returns I
+class android/graphics/drawable/Drawable$Callback interface 34-or-before
+  modifiers public static
+class android/net/ConnectivityManager class 34-or-before
+  modifiers public
+  member getActiveNetwork()Landroid/net/Network; 34-or-before
+    modifiers public
+    annotation @Nullable
+    annotation @RequiresPermission(android.Manifest.permission.ACCESS_NETWORK_STATE)
+    returns Landroid/net/Network;
+  member getNetworkCapabilities(Landroid/net/Network;)Landroid/net/NetworkCapabilities; 34-or-before
+    modifiers public
+    annotation @Nullable
+    annotation @RequiresPermission(android.Manifest.permission.ACCESS_NETWORK_STATE)
+    returns Landroid/net/NetworkCapabilities;
+    param Landroid/net/Network;
+      annotation @Nullable
+class android/net/Network class 34-or-before
+  modifiers public
+  implements Landroid/os/Parcelable;
+class android/net/NetworkCapabilities class 34-or-before
+  modifiers public final
+  implements Landroid/os/Parcelable;
+  member TRANSPORT_CELLULAR 34-or-before
+    modifiers public static final
+    returns I
+    value 0
+  member TRANSPORT_ETHERNET 34-or-before
+    modifiers public static final
+    returns I
+    value 3
+  member TRANSPORT_VPN 34-or-before
+    modifiers public static final
+    returns I
+    value 4
+  member TRANSPORT_WIFI 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member hasTransport(I)Z 34-or-before
+    modifiers public
+    returns Z
+    param I
+class android/net/Uri class 34-or-before
+  modifiers public abstract
+  implements Ljava/lang/Comparable<Landroid/net/Uri;>;
+  implements Landroid/os/Parcelable;
+  member parse(Ljava/lang/String;)Landroid/net/Uri; 34-or-before
+    modifiers public static
+    returns Landroid/net/Uri;
+    param Ljava/lang/String;
+class android/os/BaseBundle class 34-or-before
+  modifiers public
+  member containsKey(Ljava/lang/String;)Z 34-or-before
+    modifiers public
+    returns Z
+    param Ljava/lang/String;
+  member getInt(Ljava/lang/String;)I 34-or-before
+    modifiers public
+    returns I
+    param Ljava/lang/String;
+  member getInt(Ljava/lang/String;I)I 34-or-before
+    modifiers public
+    returns I
+    param Ljava/lang/String;
+    param I
+  member getString(Ljava/lang/String;)Ljava/lang/String; 34-or-before
+    modifiers public
+    annotation @Nullable
+    returns Ljava/lang/String;
+    param Ljava/lang/String;
+      annotation @Nullable
+  member getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; 34-or-before
+    modifiers public
+    returns Ljava/lang/String;
+    param Ljava/lang/String;
+      annotation @Nullable
+    param Ljava/lang/String;
+  member putAll(Landroid/os/PersistableBundle;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/os/PersistableBundle;
+  member putInt(Ljava/lang/String;I)V 34-or-before
+    modifiers public
+    returns V
+    param Ljava/lang/String;
+      annotation @Nullable
+    param I
+  member putString(Ljava/lang/String;Ljava/lang/String;)V 34-or-before
+    modifiers public
+    returns V
+    param Ljava/lang/String;
+      annotation @Nullable
+    param Ljava/lang/String;
+      annotation @Nullable
+  member size()I 34-or-before
+    modifiers public
+    returns I
+class android/os/Binder class 34-or-before
+  modifiers public
+  implements Landroid/os/IBinder;
+  member <init>()V 34-or-before
+    modifiers public
+class android/os/Bundle class 34-or-before
+  modifiers public final
+  extends Landroid/os/BaseBundle;
+  implements Ljava/lang/Cloneable;
+  implements Landroid/os/Parcelable;
+  member <init>()V 34-or-before
+    modifiers public
+  member <init>(Landroid/os/Bundle;)V 34-or-before
+    modifiers public
+    param Landroid/os/Bundle;
+  member EMPTY 34-or-before
+    modifiers public static final
+    returns Landroid/os/Bundle;
+  member getBundle(Ljava/lang/String;)Landroid/os/Bundle; 34-or-before
+    modifiers public
+    annotation @Nullable
+    returns Landroid/os/Bundle;
+    param Ljava/lang/String;
+      annotation @Nullable
+  member getParcelable(Ljava/lang/String;)Landroid/os/Parcelable; 34-or-before
+    modifiers public
+    annotation @Deprecated
+    annotation @Nullable
+    tvar T Landroid/os/Parcelable;
+    returns TT;
+    param Ljava/lang/String;
+      annotation @Nullable
+  member getParcelable(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object; 34-or-before
+    modifiers public
+    annotation @Nullable
+    tvar T Ljava/lang/Object;
+    returns TT;
+    param Ljava/lang/String;
+      annotation @Nullable
+    param Ljava/lang/Class<TT;>;
+      annotation @NonNull
+  member putAll(Landroid/os/Bundle;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/os/Bundle;
+  member putParcelable(Ljava/lang/String;Landroid/os/Parcelable;)V 34-or-before
+    modifiers public
+    returns V
+    param Ljava/lang/String;
+      annotation @Nullable
+    param Landroid/os/Parcelable;
+      annotation @Nullable
+class android/os/IBinder interface 34-or-before
+  modifiers public
+class android/os/Looper class 34-or-before
+  modifiers public final
+  member getMainLooper()Landroid/os/Looper; 34-or-before
+    modifiers public static
+    returns Landroid/os/Looper;
+  member isCurrentThread()Z 34-or-before
+    modifiers public
+    returns Z
+  member myLooper()Landroid/os/Looper; 34-or-before
+    modifiers public static
+    annotation @Nullable
+    returns Landroid/os/Looper;
+  member prepare()V 34-or-before
+    modifiers public static
+    returns V
+  member quitSafely()V 34-or-before
+    modifiers public
+    returns V
+class android/os/OutcomeReceiver interface 34-or-before
+  modifiers public
+  tvar R Ljava/lang/Object;
+  tvar E Ljava/lang/Throwable;
+  member onError(Ljava/lang/Throwable;)V 34-or-before
+    modifiers public default
+    returns V
+    param TE;
+      annotation @NonNull
+  member onResult(Ljava/lang/Object;)V 34-or-before
+    modifiers public
+    returns V
+    param TR;
+class android/os/Parcelable interface 34-or-before
+  modifiers public
+class android/os/PersistableBundle class 34-or-before
+  modifiers public final
+  extends Landroid/os/BaseBundle;
+  implements Ljava/lang/Cloneable;
+  implements Landroid/os/Parcelable;
+  member <init>()V 34-or-before
+    modifiers public
+class android/os/PowerManager class 34-or-before
+  modifiers public final
+  member isDeviceIdleMode()Z 34-or-before
+    modifiers public
+    returns Z
+  member isIgnoringBatteryOptimizations(Ljava/lang/String;)Z 34-or-before
+    modifiers public
+    returns Z
+    param Ljava/lang/String;
+  member isInteractive()Z 34-or-before
+    modifiers public
+    returns Z
+class android/telecom/CallAttributes class 34-or-before
+  modifiers public final
+  implements Landroid/os/Parcelable;
+  member AUDIO_CALL 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member DIRECTION_INCOMING 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member DIRECTION_OUTGOING 34-or-before
+    modifiers public static final
+    returns I
+    value 2
+  member SUPPORTS_SET_INACTIVE 34-or-before
+    modifiers public static final
+    returns I
+    value 2
+class android/telecom/CallAttributes$Builder class 34-or-before
+  modifiers public static final
+  member <init>(Landroid/telecom/PhoneAccountHandle;ILjava/lang/CharSequence;Landroid/net/Uri;)V 34-or-before
+    modifiers public
+    param Landroid/telecom/PhoneAccountHandle;
+      annotation @NonNull
+    param I
+    param Ljava/lang/CharSequence;
+      annotation @NonNull
+    param Landroid/net/Uri;
+      annotation @NonNull
+  member build()Landroid/telecom/CallAttributes; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/telecom/CallAttributes;
+  member setCallCapabilities(I)Landroid/telecom/CallAttributes$Builder; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/telecom/CallAttributes$Builder;
+    param I
+  member setCallType(I)Landroid/telecom/CallAttributes$Builder; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/telecom/CallAttributes$Builder;
+    param I
+class android/telecom/CallControl class 34-or-before
+  modifiers public final
+  member answer(ILjava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V 34-or-before
+    modifiers public
+    returns V
+    param I
+    param Ljava/util/concurrent/Executor;
+      annotation @NonNull
+    param Landroid/os/OutcomeReceiver<Ljava/lang/Void;Landroid/telecom/CallException;>;
+      annotation @NonNull
+  member disconnect(Landroid/telecom/DisconnectCause;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/telecom/DisconnectCause;
+      annotation @NonNull
+    param Ljava/util/concurrent/Executor;
+      annotation @NonNull
+    param Landroid/os/OutcomeReceiver<Ljava/lang/Void;Landroid/telecom/CallException;>;
+      annotation @NonNull
+  member requestCallEndpointChange(Landroid/telecom/CallEndpoint;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/telecom/CallEndpoint;
+      annotation @NonNull
+    param Ljava/util/concurrent/Executor;
+      annotation @NonNull
+    param Landroid/os/OutcomeReceiver<Ljava/lang/Void;Landroid/telecom/CallException;>;
+      annotation @NonNull
+  member requestMuteState(ZLjava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V 35-flagged
+    modifiers public
+    annotation @FlaggedApi("com.android.server.telecom.flags.set_mute_state")
+    returns V
+    param Z
+    param Ljava/util/concurrent/Executor;
+      annotation @NonNull
+    param Landroid/os/OutcomeReceiver<Ljava/lang/Void;Landroid/telecom/CallException;>;
+      annotation @NonNull
+  member setActive(Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V 34-or-before
+    modifiers public
+    returns V
+    param Ljava/util/concurrent/Executor;
+      annotation @NonNull
+    param Landroid/os/OutcomeReceiver<Ljava/lang/Void;Landroid/telecom/CallException;>;
+      annotation @NonNull
+  member setInactive(Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;)V 34-or-before
+    modifiers public
+    returns V
+    param Ljava/util/concurrent/Executor;
+      annotation @NonNull
+    param Landroid/os/OutcomeReceiver<Ljava/lang/Void;Landroid/telecom/CallException;>;
+      annotation @NonNull
+class android/telecom/CallControlCallback interface 34-or-before
+  modifiers public
+  member onAnswer(ILjava/util/function/Consumer;)V 34-or-before
+    modifiers public
+    returns V
+    param I
+    param Ljava/util/function/Consumer<Ljava/lang/Boolean;>;
+      annotation @NonNull
+  member onCallStreamingStarted(Ljava/util/function/Consumer;)V 34-or-before
+    modifiers public
+    returns V
+    param Ljava/util/function/Consumer<Ljava/lang/Boolean;>;
+      annotation @NonNull
+  member onDisconnect(Landroid/telecom/DisconnectCause;Ljava/util/function/Consumer;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/telecom/DisconnectCause;
+      annotation @NonNull
+    param Ljava/util/function/Consumer<Ljava/lang/Boolean;>;
+      annotation @NonNull
+  member onSetActive(Ljava/util/function/Consumer;)V 34-or-before
+    modifiers public
+    returns V
+    param Ljava/util/function/Consumer<Ljava/lang/Boolean;>;
+      annotation @NonNull
+  member onSetInactive(Ljava/util/function/Consumer;)V 34-or-before
+    modifiers public
+    returns V
+    param Ljava/util/function/Consumer<Ljava/lang/Boolean;>;
+      annotation @NonNull
+class android/telecom/CallEndpoint class 34-or-before
+  modifiers public final
+  implements Landroid/os/Parcelable;
+  member TYPE_BLUETOOTH 34-or-before
+    modifiers public static final
+    returns I
+    value 2
+  member TYPE_EARPIECE 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member TYPE_SPEAKER 34-or-before
+    modifiers public static final
+    returns I
+    value 4
+  member TYPE_STREAMING 34-or-before
+    modifiers public static final
+    returns I
+    value 5
+  member TYPE_UNKNOWN 34-or-before
+    modifiers public static final
+    returns I
+    value -1
+  member TYPE_WIRED_HEADSET 34-or-before
+    modifiers public static final
+    returns I
+    value 3
+  member getEndpointName()Ljava/lang/CharSequence; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Ljava/lang/CharSequence;
+  member getEndpointType()I 34-or-before
+    modifiers public
+    returns I
+class android/telecom/CallEventCallback interface 34-or-before
+  modifiers public
+  member onAvailableCallEndpointsChanged(Ljava/util/List;)V 34-or-before
+    modifiers public
+    returns V
+    param Ljava/util/List<Landroid/telecom/CallEndpoint;>;
+      annotation @NonNull
+  member onCallEndpointChanged(Landroid/telecom/CallEndpoint;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/telecom/CallEndpoint;
+      annotation @NonNull
+  member onCallStreamingFailed(I)V 34-or-before
+    modifiers public
+    returns V
+    param I
+  member onEvent(Ljava/lang/String;Landroid/os/Bundle;)V 34-or-before
+    modifiers public
+    returns V
+    param Ljava/lang/String;
+      annotation @NonNull
+    param Landroid/os/Bundle;
+      annotation @NonNull
+  member onMuteStateChanged(Z)V 34-or-before
+    modifiers public
+    returns V
+    param Z
+class android/telecom/CallException class 34-or-before
+  modifiers public final
+  extends Ljava/lang/RuntimeException;
+  implements Landroid/os/Parcelable;
+  member CODE_CALL_CANNOT_BE_SET_TO_ACTIVE 34-or-before
+    modifiers public static final
+    returns I
+    value 4
+  member CODE_CALL_IS_NOT_BEING_TRACKED 34-or-before
+    modifiers public static final
+    returns I
+    value 3
+  member CODE_CALL_NOT_PERMITTED_AT_PRESENT_TIME 34-or-before
+    modifiers public static final
+    returns I
+    value 5
+  member CODE_CANNOT_HOLD_CURRENT_ACTIVE_CALL 34-or-before
+    modifiers public static final
+    returns I
+    value 2
+  member CODE_ERROR_UNKNOWN 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member CODE_OPERATION_TIMED_OUT 34-or-before
+    modifiers public static final
+    returns I
+    value 6
+  member getCode()I 34-or-before
+    modifiers public
+    returns I
+class android/telecom/DisconnectCause class 34-or-before
+  modifiers public final
+  implements Landroid/os/Parcelable;
+  member <init>(I)V 34-or-before
+    modifiers public
+    param I
+  member <init>(ILjava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/String;)V 34-or-before
+    modifiers public
+    param I
+    param Ljava/lang/CharSequence;
+    param Ljava/lang/CharSequence;
+    param Ljava/lang/String;
+  member BUSY 34-or-before
+    modifiers public static final
+    returns I
+    value 7
+  member CANCELED 34-or-before
+    modifiers public static final
+    returns I
+    value 4
+  member ERROR 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member LOCAL 34-or-before
+    modifiers public static final
+    returns I
+    value 2
+  member MISSED 34-or-before
+    modifiers public static final
+    returns I
+    value 5
+  member OTHER 34-or-before
+    modifiers public static final
+    returns I
+    value 9
+  member REJECTED 34-or-before
+    modifiers public static final
+    returns I
+    value 6
+  member REMOTE 34-or-before
+    modifiers public static final
+    returns I
+    value 3
+  member getCode()I 34-or-before
+    modifiers public
+    returns I
+  member getReason()Ljava/lang/String; 34-or-before
+    modifiers public
+    returns Ljava/lang/String;
+class android/telecom/PhoneAccount class 34-or-before
+  modifiers public final
+  implements Landroid/os/Parcelable;
+  member CAPABILITY_SUPPORTS_TRANSACTIONAL_OPERATIONS 34-or-before
+    modifiers public static final
+    returns I
+    value 262144
+class android/telecom/PhoneAccount$Builder class 34-or-before
+  modifiers public static
+  member <init>(Landroid/telecom/PhoneAccountHandle;Ljava/lang/CharSequence;)V 34-or-before
+    modifiers public
+    param Landroid/telecom/PhoneAccountHandle;
+    param Ljava/lang/CharSequence;
+  member build()Landroid/telecom/PhoneAccount; 34-or-before
+    modifiers public
+    returns Landroid/telecom/PhoneAccount;
+  member setCapabilities(I)Landroid/telecom/PhoneAccount$Builder; 34-or-before
+    modifiers public
+    returns Landroid/telecom/PhoneAccount$Builder;
+    param I
+class android/telecom/PhoneAccountHandle class 34-or-before
+  modifiers public final
+  implements Landroid/os/Parcelable;
+  member <init>(Landroid/content/ComponentName;Ljava/lang/String;)V 34-or-before
+    modifiers public
+    param Landroid/content/ComponentName;
+      annotation @NonNull
+    param Ljava/lang/String;
+      annotation @NonNull
+class android/telecom/TelecomManager class 34-or-before
+  modifiers public
+  member addCall(Landroid/telecom/CallAttributes;Ljava/util/concurrent/Executor;Landroid/os/OutcomeReceiver;Landroid/telecom/CallControlCallback;Landroid/telecom/CallEventCallback;)V 34-or-before
+    modifiers public
+    annotation @RequiresPermission(android.Manifest.permission.MANAGE_OWN_CALLS)
+    returns V
+    param Landroid/telecom/CallAttributes;
+      annotation @NonNull
+    param Ljava/util/concurrent/Executor;
+      annotation @NonNull
+    param Landroid/os/OutcomeReceiver<Landroid/telecom/CallControl;Landroid/telecom/CallException;>;
+      annotation @NonNull
+    param Landroid/telecom/CallControlCallback;
+      annotation @NonNull
+    param Landroid/telecom/CallEventCallback;
+      annotation @NonNull
+  member registerPhoneAccount(Landroid/telecom/PhoneAccount;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/telecom/PhoneAccount;
+class android/text/ClipboardManager class 34-or-before
+  modifiers public abstract
+class android/util/DisplayMetrics class 34-or-before
+  modifiers public
+class android/util/TypedValue class 34-or-before
+  modifiers public
+  member COMPLEX_UNIT_DIP 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member COMPLEX_UNIT_SP 34-or-before
+    modifiers public static final
+    returns I
+    value 2
+  member applyDimension(IFLandroid/util/DisplayMetrics;)F 34-or-before
+    modifiers public static
+    returns F
+    param I
+    param F
+    param Landroid/util/DisplayMetrics;
+class android/view/ContextThemeWrapper class 34-or-before
+  modifiers public
+  extends Landroid/content/ContextWrapper;
+class android/view/HapticFeedbackConstants class 34-or-before
+  modifiers public
+  member VIRTUAL_KEY 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member VIRTUAL_KEY_RELEASE 34-or-before
+    modifiers public static final
+    returns I
+    value 8
+class android/view/InputQueue$Callback interface 34-or-before
+  modifiers public static
+class android/view/KeyEvent$Callback interface 34-or-before
+  modifiers public static
+class android/view/LayoutInflater$Factory interface 34-or-before
+  modifiers public static
+class android/view/LayoutInflater$Factory2 interface 34-or-before
+  modifiers public static
+  implements Landroid/view/LayoutInflater$Factory;
+class android/view/SurfaceHolder$Callback interface 34-or-before
+  modifiers public static
+class android/view/SurfaceHolder$Callback2 interface 34-or-before
+  modifiers public static
+  implements Landroid/view/SurfaceHolder$Callback;
+class android/view/View class 34-or-before
+  modifiers public
+  implements Landroid/view/accessibility/AccessibilityEventSource;
+  implements Landroid/graphics/drawable/Drawable$Callback;
+  implements Landroid/view/KeyEvent$Callback;
+  member getRootWindowInsets()Landroid/view/WindowInsets; 34-or-before
+    modifiers public
+    returns Landroid/view/WindowInsets;
+  member onApplyWindowInsets(Landroid/view/WindowInsets;)Landroid/view/WindowInsets; 34-or-before
+    modifiers public
+    returns Landroid/view/WindowInsets;
+    param Landroid/view/WindowInsets;
+  member performHapticFeedback(I)Z 34-or-before
+    modifiers public
+    returns Z
+    param I
+  member requestApplyInsets()V 34-or-before
+    modifiers public
+    returns V
+  member setOnApplyWindowInsetsListener(Landroid/view/View$OnApplyWindowInsetsListener;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/view/View$OnApplyWindowInsetsListener;
+class android/view/View$OnApplyWindowInsetsListener interface 34-or-before
+  modifiers public static
+  member onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/view/WindowInsets;
+    param Landroid/view/View;
+      annotation @NonNull
+    param Landroid/view/WindowInsets;
+      annotation @NonNull
+class android/view/View$OnCreateContextMenuListener interface 34-or-before
+  modifiers public static
+class android/view/ViewTreeObserver$OnGlobalLayoutListener interface 34-or-before
+  modifiers public static
+class android/view/ViewTreeObserver$OnPreDrawListener interface 34-or-before
+  modifiers public static
+class android/view/Window class 34-or-before
+  modifiers public abstract
+  member getDecorView()Landroid/view/View; 34-or-before
+    modifiers public abstract
+    annotation @NonNull
+    returns Landroid/view/View;
+  member getInsetsController()Landroid/view/WindowInsetsController; 34-or-before
+    modifiers public
+    annotation @Nullable
+    returns Landroid/view/WindowInsetsController;
+class android/view/Window$Callback interface 34-or-before
+  modifiers public static
+class android/view/WindowInsets class 34-or-before
+  modifiers public final
+  member getInsets(I)Landroid/graphics/Insets; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/graphics/Insets;
+    param I
+class android/view/WindowInsets$Type class 34-or-before
+  modifiers public static final
+  member displayCutout()I 34-or-before
+    modifiers public static
+    returns I
+  member navigationBars()I 34-or-before
+    modifiers public static
+    returns I
+  member statusBars()I 34-or-before
+    modifiers public static
+    returns I
+  member systemBars()I 34-or-before
+    modifiers public static
+    returns I
+class android/view/WindowInsetsController interface 34-or-before
+  modifiers public
+  member APPEARANCE_LIGHT_NAVIGATION_BARS 34-or-before
+    modifiers public static final
+    returns I
+    value 16
+  member APPEARANCE_LIGHT_STATUS_BARS 34-or-before
+    modifiers public static final
+    returns I
+    value 8
+  member setSystemBarsAppearance(II)V 34-or-before
+    modifiers public
+    returns V
+    param I
+    param I
+class android/view/accessibility/AccessibilityEventSource interface 34-or-before
+  modifiers public
+class android/widget/EditText class 34-or-before
+  modifiers public
+  extends Landroid/widget/TextView;
+  member <init>(Landroid/content/Context;)V 34-or-before
+    modifiers public
+    param Landroid/content/Context;
+  member selectAll()V 34-or-before
+    modifiers public
+    returns V
+class android/widget/TextView class 34-or-before
+  modifiers public
+  extends Landroid/view/View;
+  implements Landroid/view/ViewTreeObserver$OnPreDrawListener;
+  member getText()Ljava/lang/CharSequence; 34-or-before
+    modifiers public
+    returns Ljava/lang/CharSequence;
+  member setHint(Ljava/lang/CharSequence;)V 34-or-before
+    modifiers public final
+    returns V
+    param Ljava/lang/CharSequence;
+  member setSingleLine()V 34-or-before
+    modifiers public
+    returns V
+  member setText(Ljava/lang/CharSequence;)V 34-or-before
+    modifiers public final
+    returns V
+    param Ljava/lang/CharSequence;
+class android/window/BackEvent class 34-or-before
+  modifiers public final
+  member EDGE_LEFT 34-or-before
+    modifiers public static final
+    returns I
+    value 0
+  member EDGE_RIGHT 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member getProgress()F 34-or-before
+    modifiers public
+    annotation @FloatRange(from=0, to=1)
+    returns F
+  member getSwipeEdge()I 34-or-before
+    modifiers public
+    returns I
+class android/window/OnBackAnimationCallback interface 34-or-before
+  modifiers public
+  implements Landroid/window/OnBackInvokedCallback;
+  member onBackCancelled()V 34-or-before
+    modifiers public default
+    returns V
+  member onBackProgressed(Landroid/window/BackEvent;)V 34-or-before
+    modifiers public default
+    returns V
+    param Landroid/window/BackEvent;
+      annotation @NonNull
+  member onBackStarted(Landroid/window/BackEvent;)V 34-or-before
+    modifiers public default
+    returns V
+    param Landroid/window/BackEvent;
+      annotation @NonNull
+class android/window/OnBackInvokedCallback interface 34-or-before
+  modifiers public
+  member onBackInvoked()V 34-or-before
+    modifiers public
+    returns V
+class android/window/OnBackInvokedDispatcher interface 34-or-before
+  modifiers public
+  member PRIORITY_DEFAULT 34-or-before
+    modifiers public static final
+    returns I
+    value 0
+  member registerOnBackInvokedCallback(ILandroid/window/OnBackInvokedCallback;)V 34-or-before
+    modifiers public
+    returns V
+    param I
+      annotation @IntRange(from=0)
+    param Landroid/window/OnBackInvokedCallback;
+      annotation @NonNull
+  member unregisterOnBackInvokedCallback(Landroid/window/OnBackInvokedCallback;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/window/OnBackInvokedCallback;
+      annotation @NonNull
+class java/io/Closeable interface 34-or-before
+  modifiers public
+  implements Ljava/lang/AutoCloseable;
+class java/io/File class 34-or-before
+  modifiers public
+  member getPath()Ljava/lang/String; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Ljava/lang/String;
+class java/io/IOException class 34-or-before
+  modifiers public
+  extends Ljava/lang/Exception;
+class java/io/InputStream class 34-or-before
+  modifiers public abstract
+  implements Ljava/io/Closeable;
+  member close()V 34-or-before
+    modifiers public
+    returns V
+    throws Ljava/io/IOException;
+  member read([B)I 34-or-before
+    modifiers public
+    returns I
+    param [B
+    throws Ljava/io/IOException;
+class java/lang/AutoCloseable interface 34-or-before
+  modifiers public
+class java/lang/Boolean class 34-or-before
+  modifiers public final
+  member FALSE 34-or-before
+    modifiers public static final
+    returns Ljava/lang/Boolean;
+  member TRUE 34-or-before
+    modifiers public static final
+    returns Ljava/lang/Boolean;
+class java/lang/CharSequence interface 34-or-before
+  modifiers public
+class java/lang/Class class 34-or-before
+  modifiers public final
+  tvar T Ljava/lang/Object;
+class java/lang/Exception class 34-or-before
+  modifiers public
+  extends Ljava/lang/Throwable;
+class java/lang/Object class 34-or-before
+  modifiers public
+class java/lang/Runnable interface 34-or-before
+  modifiers public
+  member run()V 34-or-before
+    modifiers public
+    returns V
+class java/lang/RuntimeException class 34-or-before
+  modifiers public
+  extends Ljava/lang/Exception;
+class java/lang/String class 34-or-before
+  modifiers public final
+  implements Ljava/lang/CharSequence;
+class java/lang/Throwable class 34-or-before
+  modifiers public
+class java/lang/Void class 34-or-before
+  modifiers public final
+class java/util/Collection interface 34-or-before
+  modifiers public
+  tvar E Ljava/lang/Object;
+  member size()I 34-or-before
+    modifiers public
+    returns I
+class java/util/List interface 34-or-before
+  modifiers public
+  tvar E Ljava/lang/Object;
+  implements Ljava/util/Collection<TE;>;
+  member get(I)Ljava/lang/Object; 34-or-before
+    modifiers public
+    returns TE;
+    param I
+class java/util/concurrent/Executor interface 34-or-before
+  modifiers public
+class java/util/function/Consumer interface 34-or-before
+  modifiers public
+  tvar T Ljava/lang/Object;
+  member accept(Ljava/lang/Object;)V 34-or-before
+    modifiers public
+    returns V
+    param TT;

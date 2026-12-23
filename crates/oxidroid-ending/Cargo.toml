@@ -1,0 +1,16 @@
+[package]
+name = "oxidroid-ending"
+description = "How an Android app last ended, told at its next start: its panics kept, and what Android says of its processes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"
+
+[target.'cfg(target_os = "android")'.dependencies]
+oxidroid-framework = { path = "../oxidroid-framework" }
+oxidroid-jni = { path = "../oxidroid-jni" }

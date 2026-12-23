@@ -1,0 +1,629 @@
+# What `src/` binds of Android's framework, and what the signature text cannot say: the input of
+# `oxidroid-bindgen` beside the model cut from the signature files of AOSP's source tree. The classes,
+# the members bound, which classes Rust
+# extends or implements and what their forwarders override, which interface answers by callback,
+# parameter names, and words. `note` belongs to the entry above it.
+
+min-sdk 34
+
+class java.lang.Boolean
+  note : a `boolean` as an object, what a `Consumer<Boolean>` takes.
+  member TRUE
+  member FALSE
+identity java.lang.Void
+note : the type argument of an answer that carries no value (`OutcomeReceiver<Void, Throwable>`). It has no instances; its result is always null.
+identity java.lang.CharSequence
+note : text, of which a `String` is one: what a notification's title and text are.
+
+class java.lang.Runnable
+  about : something to run, given to whoever runs it on a thread of its own: `Activity.runOnUiThread`
+  member run()
+  implement
+
+class android.window.OnBackInvokedDispatcher
+  note : who hears the system's way back in a window: the one registered last. With none of the app's, Android itself takes the app away, and shows that under the finger.
+  member PRIORITY_DEFAULT
+  member registerOnBackInvokedCallback(int priority, android.window.OnBackInvokedCallback callback)
+  note : again with the same callback, it is the last one.
+  member unregisterOnBackInvokedCallback(android.window.OnBackInvokedCallback callback)
+
+class android.window.OnBackInvokedCallback
+  about : how a window hears the system's way back, made by a gesture or a button, on the main thread
+  member onBackInvoked()
+
+class android.window.OnBackAnimationCallback
+  about : how a window hears the system's way back while a finger makes it, on the main thread: that it began, how far it is, and that it was given up or gone
+  member onBackStarted(android.window.BackEvent backEvent)
+  member onBackProgressed(android.window.BackEvent backEvent)
+  member onBackCancelled()
+  implement
+
+class android.window.BackEvent
+  note : how far the finger is that makes the way back.
+  member EDGE_LEFT
+  member EDGE_RIGHT
+  member getProgress()
+  note : from 0 to 1.
+  member getSwipeEdge()
+
+class android.app.Activity
+  member FULLSCREEN_MODE_REQUEST_ENTER
+  member FULLSCREEN_MODE_REQUEST_EXIT
+  member getIntent()
+  note : the intent that started this activity (a call's answer, when the notification opened it).
+  member finish()
+  note : closes the activity.
+  member moveTaskToBack(boolean nonRoot)
+  note : what the way back does at the end: the app is out of sight and lives on. `nonRoot`: from any of its activities.
+  member runOnUiThread(Runnable action)
+  member getOnBackInvokedDispatcher()
+  member getApplication()
+  member getWindow()
+  member requestFullscreenMode(int request, android.os.OutcomeReceiver<Void, Throwable> approvalCallback)
+  member requestPermissions(String[] permissions, int requestCode)
+  note : Android asks the user in a dialog of its own; its answer goes to the activity's `onRequestPermissionsResult`, which `NativeActivity` leaves as it is: read `checkSelfPermission` after.
+
+class android.app.ActivityManager
+  note : what `Context.getSystemService(ACTIVITY_SERVICE)` gives; here for how the app's processes ended.
+  member getHistoricalProcessExitReasons(String packageName, int pid, int maxNum)
+  note : the latest first; `null` is the app's own package, 0 any process.
+
+class android.app.ApplicationExitInfo
+  note : how a process of the app ended, as Android keeps it.
+  member REASON_EXIT_SELF
+  member REASON_SIGNALED
+  member REASON_LOW_MEMORY
+  member REASON_CRASH
+  member REASON_CRASH_NATIVE
+  member REASON_ANR
+  member REASON_INITIALIZATION_FAILURE
+  member REASON_EXCESSIVE_RESOURCE_USAGE
+  member REASON_MEMORY_LIMITER
+  member getReason()
+  member getStatus()
+  note : what it exited with, or the signal it was ended by; which of them, the reason says.
+  member getImportance()
+  note : how much Android thought of the process then: 100 is in front of the user.
+  member getTimestamp()
+  note : in ms since 1970.
+  member getPid()
+  member getDescription()
+  member getTraceInputStream()
+  note : the stacks as text after an ANR; after a native crash, the tombstone as a protobuf. Null when Android kept none.
+
+identity android.app.NativeActivity
+note : a type identity only, the activity class the apps name in their manifests: what an intent that opens one names.
+
+class android.app.Application
+  module-end : the class Android makes by name, from the manifest's `android:name`, before any activity.
+  member getProcessName()
+  member onCreate()
+  member onTrimMemory(int level)
+  extend
+  made-by-name
+  override attachBaseContext(android.content.Context base)
+  note , called by Android before `onCreate`. Until the one it replaces has run, the application has no base: every `Context` method of it throws.
+  override onCreate()
+  note , called by Android on the main thread.
+  override onTrimMemory(int level)
+  note , called by Android on the main thread.
+
+class android.content.Context
+  note : what an `Application` and an `Activity` are (each across ancestors that have no bindings: `ContextWrapper`, `ContextThemeWrapper`).
+  member ACTIVITY_SERVICE
+  member getPackageName()
+  member getMainLooper()
+  member CLIPBOARD_SERVICE
+  member getSystemService(String name)
+  keeps-name
+  member getSystemService(Class<T> serviceClass)
+  member shouldShowRequestPermissionRationale(String permission)
+  member checkSelfPermission(String permission)
+  member startForegroundService(android.content.Intent service)
+  note : from an activity Android has in front (a start from the background is refused); the service must call `startForeground` soon after.
+  member startService(android.content.Intent service)
+  note : another app's service started by name, which Android refuses when it is not exported.
+  member stopService(android.content.Intent service)
+  note : an app stops its own service so; the service hears `onDestroy`.
+  member getMainExecutor()
+  note : runs what it is given on the main thread: what Telecom's answers and callbacks are handed to here.
+  member BIND_AUTO_CREATE
+  member sendBroadcast(android.content.Intent intent, String receiverPermission, android.os.Bundle options)
+  note : to the receivers the intent names; `options` from `BroadcastOptions`, null for none.
+  member bindService(android.content.Intent service, android.content.ServiceConnection conn, int flags)
+  note : binds the service the intent names, telling `conn`; while bound, its process is kept at the binder's importance.
+  member unbindService(android.content.ServiceConnection conn)
+  member getFilesDir()
+  note : the app's own private files.
+  member getApplicationContext()
+  note : the process's one context, which outlives the one a receiver is handed.
+  member startActivity(android.content.Intent intent)
+  note : opens another activity, another app's too: the share sheet.
+  member getPackageManager()
+  member POWER_SERVICE
+  member getResources()
+
+class android.content.res.Resources
+  note : what the app looks by: the device's configuration, and how large its display's pixels are.
+  member getConfiguration()
+  member getDisplayMetrics()
+
+class android.content.res.Configuration
+  note : what the device is set to: here whether it is in its dark mode.
+  member uiMode
+  member UI_MODE_NIGHT_MASK
+  member UI_MODE_NIGHT_YES
+
+class android.util.DisplayMetrics
+  note : the display's pixels to an inch, and how large the user has the letters: what `TypedValue` reckons by.
+
+class android.util.TypedValue
+  note : a size with its unit, turned into pixels.
+  member COMPLEX_UNIT_DIP
+  member COMPLEX_UNIT_SP
+  member applyDimension(int unit, float value, android.util.DisplayMetrics metrics)
+  note : letters in `COMPLEX_UNIT_SP` grow with the user's setting, large ones by less than small ones since Android 14.
+
+class android.os.Looper
+  note : a thread's loop of messages; the main thread's runs Android's callbacks. Final: Rust cannot extend it.
+  member getMainLooper()
+  member myLooper()
+  note : this thread's, or null.
+  member prepare()
+  note : a looper for this thread. A second on one thread throws.
+  member isCurrentThread()
+  member quitSafely()
+
+class android.os.OutcomeReceiver
+  about , how newer asynchronous calls answer
+  member onResult(R result)
+  member onError(E error)
+  implement
+  answers
+
+class android.os.Bundle
+  note : keys and their values, as Android hands them between components (an intent's extras, an activity's saved state). Most of its members are `BaseBundle`'s, which has no bindings: they are here.
+  member new()
+  member new(android.os.Bundle b)
+  member EMPTY
+  member size()
+  member containsKey(String key)
+  member getString(String key)
+  member getString(String key, String defaultValue)
+  member putString(String key, String value)
+  member getInt(String key)
+  member getInt(String key, int defaultValue)
+  member putInt(String key, int value)
+  member putAll(android.os.PersistableBundle bundle)
+  member putAll(android.os.Bundle bundle)
+  member getBundle(String key)
+  member putParcelable(String key, android.os.Parcelable value)
+  member getParcelable(String key)
+  member getParcelable(String key, Class<T> valueClass)
+identity android.os.Parcelable
+note : what can be written to a `Parcel` and read back; a type identity here, what a `Bundle` holds by `putParcelable`.
+identity android.os.IBinder
+note : what a client is given when it binds to a service; none here.
+
+class android.os.PersistableBundle
+  note : a `Bundle` of plain values that can be kept across a reboot, as a sibling (both extend `BaseBundle`, which has no bindings).
+  member new()
+  member getString(String key)
+  member putString(String key, String value)
+
+class android.view.Window
+  note : the activity's window, whose decor view is the top of its views; abstract (Android's own subclass, `PhoneWindow`, is hidden).
+  member getDecorView()
+  member getInsetsController()
+
+class android.view.WindowInsetsController
+  note : what an app says of the system's bars over its window; here only whether what is behind them is light, so that what is written on them is dark.
+  member APPEARANCE_LIGHT_STATUS_BARS
+  member APPEARANCE_LIGHT_NAVIGATION_BARS
+  member setSystemBarsAppearance(int appearance, int mask)
+
+class android.view.View
+  note : a rectangle of the window that draws and is told of input; here only for the window insets, asked of the decor view.
+  member getRootWindowInsets()
+  member setOnApplyWindowInsetsListener(android.view.View.OnApplyWindowInsetsListener listener)
+  member onApplyWindowInsets(android.view.WindowInsets insets)
+  member requestApplyInsets()
+  member performHapticFeedback(int feedbackConstant)
+  note : a tick under the finger, when the system's setting is on; needs no permission.
+
+class android.view.HapticFeedbackConstants
+  note : the ticks `View.performHapticFeedback` knows; constants only.
+  member VIRTUAL_KEY
+  member VIRTUAL_KEY_RELEASE
+
+class android.view.View.OnApplyWindowInsetsListener
+  about : how a view hands its window insets to Rust: Android calls it on the main thread, before the view lays out, each time the insets change
+  member onApplyWindowInsets(android.view.View v, android.view.WindowInsets insets)
+  implement
+
+class android.view.WindowInsets
+  note : the parts of the window that the system bars, the display cutout and the keyboard cover, as Android tells a view of them.
+  member getInsets(int typeMask)
+
+class android.view.WindowInsets.Type
+  note : the kinds of insets, as bits to be or-ed into a `getInsets` mask; static methods only.
+  member statusBars()
+  member navigationBars()
+  member systemBars()
+  member displayCutout()
+
+class android.app.AlertDialog
+  note : a small window over the activity that asks one thing, in the phone's own look.
+  member show()
+
+class android.app.AlertDialog.Builder
+  note : makes an `AlertDialog` from its parts. A button without a listener only closes it.
+  member new(android.content.Context context)
+  member setTitle(CharSequence title)
+  member setMessage(CharSequence message)
+  member setView(android.view.View view)
+  member setPositiveButton(CharSequence text, android.content.DialogInterface.OnClickListener listener)
+  member setNegativeButton(CharSequence text, android.content.DialogInterface.OnClickListener listener)
+  member create()
+
+identity android.content.DialogInterface
+note : a dialog, as its listeners are given it.
+
+class android.content.DialogInterface.OnClickListener
+  about : how a dialog says which of its buttons was pressed, on the main thread; it closes by itself
+  member onClick(android.content.DialogInterface dialog, int which)
+  implement
+
+class android.widget.TextView
+  note : text in a window; here what an `EditText` is.
+  member setText(CharSequence text)
+  member getText()
+  member setHint(CharSequence hint)
+  member setSingleLine()
+
+class android.widget.EditText
+  note : a field for text, with the phone's keyboard.
+  member new(android.content.Context context)
+  member selectAll()
+
+class android.graphics.Insets
+  note : four distances in pixels, from the window's left, top, right and bottom edges.
+  member left
+  member top
+  member right
+  member bottom
+
+class android.app.Service
+  module-end : the class Android makes by name, from the manifest's `<service android:name>`, when it is first started.
+  member START_NOT_STICKY
+  member STOP_FOREGROUND_REMOVE
+  member startForeground(int id, android.app.Notification notification, int foregroundServiceType)
+  member stopForeground(int notificationBehavior)
+  member stopSelf()
+  extend
+  made-by-name
+  override onCreate()
+  note , called by Android on the main thread, once, when it makes the service.
+  override onStartCommand(android.content.Intent intent, int flags, int startId)
+  note , called by Android on the main thread for each start; what it returns says what Android does when it ends the process with the service started.
+  override onBind(android.content.Intent intent)
+  note , called by Android on the main thread when a client binds; abstract, so Rust gives it.
+  override onDestroy()
+  note , called by Android on the main thread when the service is stopped.
+
+class android.content.Intent
+  note : what is asked of another component (an activity, a service): its class, or an action on a URI.
+  member new(android.content.Context packageContext, Class<?> cls)
+  member new(String action, android.net.Uri uri)
+  member ACTION_VIEW
+  member FLAG_ACTIVITY_NEW_TASK
+  member FLAG_ACTIVITY_CLEAR_TASK
+  member addFlags(int flags)
+  member setAction(String action)
+  member getAction()
+  note : what was asked, or null.
+  member setPackage(String packageName)
+  note : delivered to that package only: an explicit broadcast, which reaches a receiver declared in a manifest.
+  member putExtra(String name, String value)
+  member putExtra(String name, byte[] value)
+  member getStringExtra(String name)
+  member getByteArrayExtra(String name)
+  member setClassName(String packageName, String className)
+  note : names the component by its package and class: another app's, or an activity alias of this one's.
+  member getComponent()
+  member new()
+  note : an intent of nothing: what a pending intent that only proves who made it holds.
+  member ACTION_SEND
+  member EXTRA_TEXT
+  member setType(String type)
+  member putExtra(String name, android.os.Parcelable value)
+  member getParcelableExtra(String name, Class<T> clazz)
+  member createChooser(android.content.Intent target, CharSequence title)
+  note : the share sheet for `target`, an activity's intent of its own.
+class android.content.ComponentName
+  note : the package and class of a component: what `startForegroundService` says it started, and whose a phone account is.
+  member new(android.content.Context pkg, String cls)
+  member getClassName()
+
+class android.content.ClipboardManager
+  note : what `Context.getSystemService(CLIPBOARD_SERVICE)` gives. Android gives an app the clipboard only while it is in front.
+  member getPrimaryClip()
+  member setPrimaryClip(android.content.ClipData clip)
+  member clearPrimaryClip()
+
+class android.content.ClipData
+  note : what the clipboard holds: a label and items.
+  member newPlainText(CharSequence label, CharSequence text)
+  member getItemCount()
+  member getItemAt(int index)
+
+class android.content.ClipData.Item
+  note : one item of a clip: text, an intent or a URI.
+  member getText()
+
+class android.net.Uri
+  note : a URI, immutable; abstract, made by `parse`.
+  member parse(String uriString)
+
+class android.net.ConnectivityManager
+  note : says which networks the phone has, and which it uses.
+  member getActiveNetwork()
+  member getNetworkCapabilities(android.net.Network network)
+
+class android.net.Network
+  note : one of the phone's networks.
+
+class android.net.NetworkCapabilities
+  note : what a network is made of and can do.
+  member hasTransport(int transportType)
+  member TRANSPORT_CELLULAR
+  member TRANSPORT_ETHERNET
+  member TRANSPORT_VPN
+  member TRANSPORT_WIFI
+
+class android.app.Notification.Builder
+  note : makes a `Notification` from its parts.
+  member new(android.content.Context context, String channelId)
+  member setContentTitle(CharSequence title)
+  member setContentText(CharSequence text)
+  member setSmallIcon(int icon)
+  member setOngoing(boolean ongoing)
+  member setContentIntent(android.app.PendingIntent intent)
+  member setStyle(android.app.Notification.Style style)
+  member setCategory(String category)
+  member setFullScreenIntent(android.app.PendingIntent intent, boolean highPriority)
+  member addAction(int icon, CharSequence title, android.app.PendingIntent intent)
+  member build()
+
+class android.app.Notification
+  note : what the notification shade shows, made by a `Notification.Builder`.
+  member CATEGORY_CALL
+identity android.app.Notification.Style
+note : how a notification is laid out beyond its title and text; a `CallStyle` is one.
+
+class android.app.Notification.CallStyle
+  note : a call's notification: who, and the buttons Android draws for it (answer and decline, or hang up), each sending its pending intent.
+  member forIncomingCall(android.app.Person person, android.app.PendingIntent declineIntent, android.app.PendingIntent answerIntent)
+  member forOngoingCall(android.app.Person person, android.app.PendingIntent hangUpIntent)
+
+identity android.app.Person
+note : someone a notification is about: here the other end of a call.
+
+class android.app.Person.Builder
+  note : makes a `Person`.
+  member new()
+  member setName(CharSequence name)
+  member build()
+
+class android.app.NotificationChannel
+  note : a kind of notification the user can turn off or quieten in Settings, by its id.
+  member new(String id, CharSequence name, int importance)
+
+class android.app.NotificationManager
+  note : the system's notifications, as `getSystemService` gives them.
+  member IMPORTANCE_LOW
+  member IMPORTANCE_HIGH
+  member createNotificationChannel(android.app.NotificationChannel channel)
+  member areNotificationsEnabled()
+  member notify(int id, android.app.Notification notification)
+  member cancel(int id)
+  member canUseFullScreenIntent()
+
+class android.app.PendingIntent
+  note : an intent another process (the notification shade) may start as this app.
+  member FLAG_IMMUTABLE
+  member FLAG_UPDATE_CURRENT
+  member getActivity(android.content.Context context, int requestCode, android.content.Intent intent, int flags)
+  member getService(android.content.Context context, int requestCode, android.content.Intent intent, int flags)
+  member getBroadcast(android.content.Context context, int requestCode, android.content.Intent intent, int flags)
+  member getCreatorPackage()
+  note : the package that made it, as Android says: how one who is sent it knows who asks.
+
+class android.os.PowerManager
+  note : the device's power state, as `getSystemService(POWER_SERVICE)` gives it.
+  member isInteractive()
+  note : whether the screen is on for the user.
+  member isDeviceIdleMode()
+  note : whether the device is in Doze.
+  member isIgnoringBatteryOptimizations(String packageName)
+
+class android.content.pm.ServiceInfo
+  note : what the manifest says of a service; here its foreground service types.
+  member FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+  member FOREGROUND_SERVICE_TYPE_PHONE_CALL
+  member FOREGROUND_SERVICE_TYPE_MICROPHONE
+
+class android.content.pm.PackageManager
+  note : the installed packages and their permissions; here what `checkSelfPermission` answers.
+  member PERMISSION_GRANTED
+  member queryBroadcastReceivers(android.content.Intent intent, android.content.pm.PackageManager.ResolveInfoFlags flags)
+  note : the receivers that would take a broadcast.
+
+class android.content.pm.PackageManager.ResolveInfoFlags
+  note : what `queryBroadcastReceivers` is asked to fill in.
+  member of(long value)
+
+class android.content.pm.ResolveInfo
+  note : a component that would take an intent.
+  member activityInfo
+identity android.content.pm.ActivityInfo
+note : a component that takes intents, as the manifest says it: a receiver here; a `PackageItemInfo`.
+
+class android.content.pm.PackageItemInfo
+  note : a package's item (an `ActivityInfo` among them, across `ComponentInfo`, which has no bindings): its package and label.
+  member packageName
+  member loadLabel(android.content.pm.PackageManager pm)
+
+class android.R.drawable
+  note : the framework's own pictures, by resource id.
+  member stat_sys_upload
+
+class android.Manifest.permission
+  note : the permissions' names, as a manifest and `checkSelfPermission` write them.
+  member POST_NOTIFICATIONS
+  member RECORD_AUDIO
+  member CAMERA
+
+class java.util.function.Consumer
+  about : a callee's answer that Java hands over: Rust calls it once
+  member accept(T t)
+
+class java.util.List
+  note : an ordered collection, here as Telecom gives one: read by `size` and `get`.
+  member size()
+  member get(int index)
+identity java.util.concurrent.Executor
+note : runs what it is given, on a thread of its own choosing; `Context.getMainExecutor` gives the main thread's.
+
+class android.telecom.TelecomManager
+  note : the system's calls, as `getSystemService` gives it: an app registers its phone account and adds its own calls, which Android then shows and routes as calls.
+  member registerPhoneAccount(android.telecom.PhoneAccount account)
+  member addCall(android.telecom.CallAttributes callAttributes, java.util.concurrent.Executor executor, android.os.OutcomeReceiver<android.telecom.CallControl, android.telecom.CallException> pendingControl, android.telecom.CallControlCallback handshakes, android.telecom.CallEventCallback events)
+  note : the call is Android's once the answer gives its `CallControl`; until then, nothing of it is shown.
+
+class android.telecom.PhoneAccount
+  note : an app's account with Telecom, under which its calls are placed and received.
+  member CAPABILITY_SUPPORTS_TRANSACTIONAL_OPERATIONS
+
+class android.telecom.PhoneAccount.Builder
+  note : makes a `PhoneAccount`.
+  member new(android.telecom.PhoneAccountHandle accountHandle, CharSequence label)
+  member setCapabilities(int capabilities)
+  member build()
+
+class android.telecom.PhoneAccountHandle
+  note : the name of a phone account: the app's component and an id of its choosing.
+  member new(android.content.ComponentName componentName, String id)
+
+class android.telecom.CallAttributes
+  note : what a call is, before Telecom has it: its account, direction, name, address and type.
+  member DIRECTION_INCOMING
+  member DIRECTION_OUTGOING
+  member AUDIO_CALL
+  member SUPPORTS_SET_INACTIVE
+
+class android.telecom.CallAttributes.Builder
+  note : makes `CallAttributes`.
+  member new(android.telecom.PhoneAccountHandle phoneAccountHandle, int callDirection, CharSequence displayName, android.net.Uri address)
+  member setCallType(int callType)
+  member setCallCapabilities(int callCapabilities)
+  member build()
+
+class android.telecom.CallControl
+  note : the app's hold on a call Telecom has: each request answers through its receiver, on the executor given.
+  member answer(int videoState, java.util.concurrent.Executor executor, android.os.OutcomeReceiver<Void, android.telecom.CallException> callback)
+  member setActive(java.util.concurrent.Executor executor, android.os.OutcomeReceiver<Void, android.telecom.CallException> callback)
+  member disconnect(android.telecom.DisconnectCause disconnectCause, java.util.concurrent.Executor executor, android.os.OutcomeReceiver<Void, android.telecom.CallException> callback)
+  member requestCallEndpointChange(android.telecom.CallEndpoint endpoint, java.util.concurrent.Executor executor, android.os.OutcomeReceiver<Void, android.telecom.CallException> callback)
+  member setInactive(java.util.concurrent.Executor executor, android.os.OutcomeReceiver<Void, android.telecom.CallException> callback)
+  member requestMuteState(boolean isMuted, java.util.concurrent.Executor executor, android.os.OutcomeReceiver<Void, android.telecom.CallException> callback)
+
+class android.telecom.CallControlCallback
+  about : how Telecom asks the app to change a call (the user pressed a system surface, or another call needs the line): each request is answered through its `Consumer<Boolean>`, yes or no
+  member onSetActive(java.util.function.Consumer<Boolean> wasCompleted)
+  member onSetInactive(java.util.function.Consumer<Boolean> wasCompleted)
+  member onAnswer(int videoState, java.util.function.Consumer<Boolean> wasCompleted)
+  member onDisconnect(android.telecom.DisconnectCause disconnectCause, java.util.function.Consumer<Boolean> wasCompleted)
+  member onCallStreamingStarted(java.util.function.Consumer<Boolean> wasCompleted)
+  implement
+
+class android.telecom.CallEventCallback
+  about : how Telecom tells the app what changed of a call: its audio's endpoint, those available, mute, streaming, events
+  member onCallEndpointChanged(android.telecom.CallEndpoint newCallEndpoint)
+  member onAvailableCallEndpointsChanged(java.util.List<android.telecom.CallEndpoint> availableEndpoints)
+  member onMuteStateChanged(boolean isMuted)
+  member onCallStreamingFailed(int reason)
+  member onEvent(String event, android.os.Bundle extras)
+  implement
+
+class android.telecom.CallEndpoint
+  note : where a call's audio goes: the earpiece, the speaker, a wired headset, a Bluetooth device.
+  member TYPE_UNKNOWN
+  member TYPE_EARPIECE
+  member TYPE_BLUETOOTH
+  member TYPE_WIRED_HEADSET
+  member TYPE_SPEAKER
+  member TYPE_STREAMING
+  member getEndpointName()
+  member getEndpointType()
+
+class android.telecom.CallException
+  note : why Telecom refused a request of a call.
+  member CODE_ERROR_UNKNOWN
+  member CODE_CANNOT_HOLD_CURRENT_ACTIVE_CALL
+  member CODE_CALL_IS_NOT_BEING_TRACKED
+  member CODE_CALL_CANNOT_BE_SET_TO_ACTIVE
+  member CODE_CALL_NOT_PERMITTED_AT_PRESENT_TIME
+  member CODE_OPERATION_TIMED_OUT
+  member getCode()
+
+class android.telecom.DisconnectCause
+  note : why a call ended, as Telecom and the app say it to each other and to the user.
+  member new(int code)
+  member new(int code, CharSequence label, CharSequence description, String reason)
+  member ERROR
+  member LOCAL
+  member REMOTE
+  member CANCELED
+  member MISSED
+  member REJECTED
+  member BUSY
+  member OTHER
+  member getCode()
+  member getReason()
+
+class android.content.BroadcastReceiver
+  module-end : the class Android makes by name, from the manifest's `<receiver android:name>`, for each broadcast it delivers.
+  member getSentFromPackage()
+  note : the sender's package when it shared its identity (`BroadcastOptions.setShareIdentityEnabled`), else null.
+  extend
+  made-by-name
+  override onReceive(android.content.Context context, android.content.Intent intent)
+  note , called by Android on the main thread for each broadcast; abstract, so Rust gives it. A receiver that runs ten seconds is ended by Android.
+
+class android.app.BroadcastOptions
+  note : how a broadcast is sent, as a bundle for `Context.sendBroadcast`.
+  member makeBasic()
+  member setShareIdentityEnabled(boolean shareIdentityEnabled)
+  note : lets the receiver read the sender's package (`BroadcastReceiver.getSentFromPackage`).
+  member toBundle()
+
+class android.content.ServiceConnection
+  about : how a client hears that a service it bound is connected, and lost
+  member onServiceConnected(android.content.ComponentName name, android.os.IBinder service)
+  member onServiceDisconnected(android.content.ComponentName name)
+  implement
+
+class android.os.Binder
+  note : the simplest `IBinder`: what a service gives a client that needs nothing of it but the binding.
+  member new()
+
+class java.io.File
+  note : a path on the device's file system.
+  member getPath()
+
+class java.io.InputStream
+  note : bytes read one after the other.
+  member read(byte[] b)
+  note : how many bytes were read, -1 at the end.
+  member close()

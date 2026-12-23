@@ -1,0 +1,12 @@
+[package]
+name = "oxidroid-link"
+description = "Android's native libraries to link against, written from a list of their symbols, and what a built library says of itself"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"

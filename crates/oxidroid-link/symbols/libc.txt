@@ -1,0 +1,1449 @@
+# libc.so's symbols for an app: NAME [LEVEL] [var]. Cut from libc.map.txt by `cargo xtask symbols`.
+_Exit
+_Fork 35
+_Unwind_Backtrace 30
+_Unwind_DeleteException 30
+_Unwind_FindEnclosingFunction 30
+_Unwind_Find_FDE 30
+_Unwind_ForcedUnwind 30
+_Unwind_GetCFA 30
+_Unwind_GetDataRelBase 30
+_Unwind_GetGR 30
+_Unwind_GetIP 30
+_Unwind_GetIPInfo 30
+_Unwind_GetLanguageSpecificData 30
+_Unwind_GetRegionStart 30
+_Unwind_GetTextRelBase 30
+_Unwind_RaiseException 30
+_Unwind_Resume 30
+_Unwind_Resume_or_Rethrow 30
+_Unwind_SetGR 30
+_Unwind_SetIP 30
+__FD_CLR_chk
+__FD_ISSET_chk
+__FD_SET_chk
+__assert
+__assert2
+__b64_ntop
+__b64_pton
+__cmsg_nxthdr
+__ctype_get_mb_cur_max
+__cxa_atexit
+__cxa_finalize
+__cxa_thread_atexit_impl
+__deregister_frame 30
+__dn_comp
+__dn_count_labels
+__dn_skipname
+__errno
+__fbufsize
+__fgets_chk
+__flbf
+__fp_nquery
+__fp_query
+__fpclassify
+__fpclassifyd
+__fpclassifyf
+__fpclassifyl
+__fpending
+__fpurge
+__fread_chk 24
+__freadable
+__freadahead 34
+__freading 28
+__free_hook 28
+__fseterr 28
+__fsetlocking
+__fwritable
+__fwrite_chk 24
+__fwriting 28
+__get_h_errno
+__getcwd_chk 24
+__gnu_basename
+__gnu_strerror_r
+__hostalias
+__isfinite
+__isfinitef
+__isfinitel
+__isinf
+__isinff
+__isinfl
+__isnan
+__isnanf
+__isnanl
+__isnormal
+__isnormalf
+__isnormall
+__libc_current_sigrtmax
+__libc_current_sigrtmin
+__libc_get_static_tls_bounds 31
+__libc_init
+__libc_iterate_dynamic_tls 31
+__libc_register_dynamic_tls_listeners 31
+__libc_register_thread_exit_callback 31
+__loc_aton
+__loc_ntoa
+__malloc_hook 28
+__memalign_hook 28
+__memchr_chk
+__memcpy_chk
+__memmove_chk
+__mempcpy_chk 30
+__memrchr_chk
+__memset_chk
+__open_2
+__openat_2
+__p_cdname
+__p_cdnname
+__p_class
+__p_class_syms var
+__p_fqname
+__p_fqnname
+__p_option
+__p_query
+__p_rcode
+__p_secstodate
+__p_time
+__p_type
+__p_type_syms var
+__poll_chk
+__ppoll64_chk 28
+__ppoll_chk
+__pread64_chk
+__pread_chk
+__progname var
+__pthread_cleanup_pop
+__pthread_cleanup_push
+__putlong
+__putshort
+__pwrite64_chk 24
+__pwrite_chk 24
+__read_chk
+__readlink_chk
+__readlinkat_chk
+__realloc_hook 28
+__recvfrom_chk
+__register_atfork
+__register_frame 30
+__res_close
+__res_dnok
+__res_hnok
+__res_hostalias
+__res_isourserver
+__res_mailok
+__res_nameinquery
+__res_nclose
+__res_ninit
+__res_nmkquery
+__res_nquery
+__res_nquerydomain
+__res_nsearch
+__res_nsend
+__res_ownok
+__res_queriesmatch
+__res_querydomain
+__res_randomid 29
+__res_send
+__res_send_setqhook
+__res_send_setrhook
+__sF var
+__sched_cpualloc
+__sched_cpucount
+__sched_cpufree
+__sendto_chk 26
+__snprintf_chk
+__sprintf_chk
+__stack_chk_fail
+__stack_chk_guard var
+__stpcpy_chk
+__stpncpy_chk
+__stpncpy_chk2
+__strcat_chk
+__strchr_chk
+__strcpy_chk
+__strlcat_chk
+__strlcpy_chk
+__strlen_chk
+__strncat_chk
+__strncpy_chk
+__strncpy_chk2
+__strrchr_chk
+__sym_ntop
+__sym_ntos
+__sym_ston
+__system_property_area_serial
+__system_property_find
+__system_property_find_nth
+__system_property_foreach
+__system_property_get
+__system_property_read
+__system_property_read_callback 26
+__system_property_serial
+__system_property_set
+__system_property_wait 26
+__system_property_wait_any
+__tls_get_addr 30
+__umask_chk
+__vsnprintf_chk
+__vsprintf_chk
+__write_chk 24
+_ctype_ var
+_exit
+_flushlbf
+_getlong
+_getshort
+_longjmp
+_resolv_delete_cache_for_net
+_resolv_flush_cache_for_net
+_resolv_set_nameservers_for_net
+_setjmp
+_tolower
+_toupper
+abort
+abs
+accept
+accept4
+access
+acct
+adjtimex 24
+alarm
+aligned_alloc 28
+alphasort
+alphasort64
+android_crash_detail_register 35
+android_crash_detail_replace_data 35
+android_crash_detail_replace_name 35
+android_crash_detail_unregister 35
+android_fdsan_close_with_tag 29
+android_fdsan_create_owner_tag 29
+android_fdsan_exchange_owner_tag 29
+android_fdsan_get_error_level 29
+android_fdsan_get_owner_tag 29
+android_fdsan_get_tag_type 29
+android_fdsan_get_tag_value 29
+android_fdsan_set_error_level 29
+android_get_device_api_level 29
+android_reset_stack_guards 31
+android_set_abort_message
+arc4random
+arc4random_buf
+arc4random_uniform
+asctime
+asctime_r
+asprintf
+at_quick_exit
+atof
+atoi
+atol
+atoll
+backtrace 33
+backtrace_symbols 33
+backtrace_symbols_fd 33
+basename
+bind
+bindresvport
+brk
+bsearch
+btowc
+c16rtomb
+c32rtomb
+call_once 30
+calloc
+capget
+capset
+catclose 26
+catgets 26
+catopen 26
+cfgetispeed
+cfgetospeed
+cfmakeraw
+cfsetispeed
+cfsetospeed
+cfsetspeed
+chdir
+chmod
+chown
+chroot
+clearenv
+clearerr
+clearerr_unlocked
+clock
+clock_adjtime 24
+clock_getcpuclockid
+clock_getres
+clock_gettime
+clock_nanosleep
+clock_settime
+clone
+clone3 38
+close
+close_range 34
+closedir
+closelog
+cnd_broadcast 30
+cnd_destroy 30
+cnd_init 30
+cnd_signal 30
+cnd_timedwait 30
+cnd_wait 30
+connect
+copy_file_range 34
+creat
+creat64
+ctermid 26
+ctime
+ctime_r
+daemon
+daylight var
+delete_module
+difftime
+dirfd
+dirname
+div
+dn_expand
+dprintf
+drand48
+dup
+dup2
+dup3
+duplocale
+endgrent 26
+endhostent 28
+endmntent
+endnetent 28
+endprotoent 28
+endpwent 26
+endservent
+endutent
+environ var
+epoll_create
+epoll_create1
+epoll_ctl
+epoll_pwait
+epoll_pwait2 35
+epoll_pwait2_64 35
+epoll_pwait64 28
+epoll_wait
+erand48
+err
+error
+error_at_line
+error_message_count var
+error_one_per_line var
+error_print_progname var
+errx
+ether_aton
+ether_aton_r
+ether_ntoa
+ether_ntoa_r
+eventfd
+eventfd_read
+eventfd_write
+execl
+execle
+execlp
+execv
+execve
+execveat 38
+execvp
+execvpe
+exit
+faccessat
+fallocate
+fallocate64
+fchdir
+fchmod
+fchmodat
+fchown
+fchownat
+fclose
+fcntl
+fdatasync
+fdopen
+fdopendir
+feof
+feof_unlocked
+ferror
+ferror_unlocked
+fexecve 28
+fflush
+fflush_unlocked 28
+ffs
+ffsl 31
+ffsll 31
+fgetc
+fgetc_unlocked 28
+fgetln
+fgetpos
+fgetpos64 24
+fgets
+fgets_unlocked 28
+fgetwc
+fgetws
+fgetxattr
+fileno
+fileno_unlocked 24
+flistxattr
+flock
+flockfile
+fmemopen
+fnmatch
+fopen
+fopen64 24
+fork
+forkpty
+fpathconf
+fprintf
+fpurge
+fputc
+fputc_unlocked 28
+fputs
+fputs_unlocked 28
+fputwc
+fputws
+fread
+fread_unlocked 28
+free
+free_aligned_sized 37
+free_sized 37
+freeaddrinfo
+freeifaddrs 24
+freelocale
+fremovexattr
+freopen
+freopen64 24
+fscanf
+fseek
+fseeko
+fseeko64 24
+fsetpos
+fsetpos64 24
+fsetxattr
+fstat
+fstat64
+fstatat
+fstatat64
+fstatfs
+fstatfs64
+fstatvfs
+fstatvfs64
+fsync
+ftell
+ftello
+ftello64 24
+ftok
+ftruncate
+ftruncate64
+ftrylockfile
+fts_children
+fts_close
+fts_open
+fts_read
+fts_set
+ftw
+ftw64
+funlockfile
+funopen
+funopen64 24
+futimens
+futimes 26
+futimesat 26
+fwide
+fwprintf
+fwrite
+fwrite_unlocked 28
+fwscanf
+gai_strerror
+get_avphys_pages
+get_nprocs
+get_nprocs_conf
+get_phys_pages
+getaddrinfo
+getauxval
+getc
+getc_unlocked
+getchar
+getchar_unlocked
+getcwd
+getdelim
+getdomainname 26
+getegid
+getentropy 28
+getenv
+geteuid
+getgid
+getgrent 26
+getgrgid
+getgrgid_r 24
+getgrnam
+getgrnam_r 24
+getgrouplist
+getgroups
+gethostbyaddr
+gethostbyaddr_r
+gethostbyname
+gethostbyname2
+gethostbyname2_r
+gethostbyname_r
+gethostent
+gethostname
+getifaddrs 24
+getitimer
+getline
+getloadavg 29
+getlogin
+getlogin_r 28
+getmntent
+getmntent_r
+getnameinfo
+getnetbyaddr
+getnetbyname
+getnetent 28
+getopt
+getopt_long
+getopt_long_only
+getpagesize
+getpeername
+getpgid
+getpgrp
+getpid
+getppid
+getpriority
+getprogname
+getprotobyname
+getprotobynumber
+getprotoent 28
+getpt
+getpwent 26
+getpwnam
+getpwnam_r
+getpwuid
+getpwuid_r
+getrandom 28
+getresgid
+getresuid
+getrlimit
+getrlimit64
+getrusage
+gets
+getservbyname
+getservbyport
+getservent
+getsid
+getsockname
+getsockopt
+getsubopt 26
+gettid
+gettimeofday
+getuid
+getutent
+getwc
+getwchar
+getxattr
+glob 28
+globfree 28
+gmtime
+gmtime_r
+grantpt
+hasmntopt 26
+hcreate 28
+hcreate_r 28
+hdestroy 28
+hdestroy_r 28
+herror
+hsearch 28
+hsearch_r 28
+hstrerror
+htonl
+htons
+iconv 28
+iconv_close 28
+iconv_open 28
+if_freenameindex 24
+if_indextoname
+if_nameindex 24
+if_nametoindex
+imaxabs
+imaxdiv
+in6addr_any 24 var
+in6addr_loopback 24 var
+inet_addr
+inet_aton
+inet_lnaof
+inet_makeaddr
+inet_netof
+inet_network
+inet_nsap_addr
+inet_nsap_ntoa
+inet_ntoa
+inet_ntop
+inet_pton
+init_module
+initgroups
+initstate
+inotify_add_watch
+inotify_init
+inotify_init1
+inotify_rm_watch
+insque
+ioctl
+isalnum
+isalnum_l
+isalpha
+isalpha_l
+isascii
+isatty
+isblank
+isblank_l
+iscntrl
+iscntrl_l
+isdigit
+isdigit_l
+isfinite
+isfinitef
+isfinitel
+isgraph
+isgraph_l
+isinf
+isinff
+isinfl
+islower
+islower_l
+isnan
+isnanf
+isnanl
+isnormal
+isnormalf
+isnormall
+isprint
+isprint_l
+ispunct
+ispunct_l
+isspace
+isspace_l
+isupper
+isupper_l
+iswalnum
+iswalnum_l
+iswalpha
+iswalpha_l
+iswblank
+iswblank_l
+iswcntrl
+iswcntrl_l
+iswctype
+iswctype_l
+iswdigit
+iswdigit_l
+iswgraph
+iswgraph_l
+iswlower
+iswlower_l
+iswprint
+iswprint_l
+iswpunct
+iswpunct_l
+iswspace
+iswspace_l
+iswupper
+iswupper_l
+iswxdigit
+iswxdigit_l
+isxdigit
+isxdigit_l
+jrand48
+kill
+killpg
+klogctl
+labs
+lchmod 36
+lchown
+lcong48
+ldexp
+ldiv
+lfind
+lgetxattr
+link
+linkat
+listen
+listxattr
+llabs
+lldiv
+llistxattr
+localeconv
+localtime
+localtime_r
+localtime_rz 35
+lockf 24
+lockf64 24
+login_tty
+longjmp
+lrand48
+lremovexattr
+lsearch
+lseek
+lseek64
+lsetxattr
+lstat
+lstat64
+lutimes 26
+madvise
+mallinfo
+malloc
+malloc_info
+malloc_usable_size
+mallopt 26
+mblen 26
+mbrlen
+mbrtoc16
+mbrtoc32
+mbrtowc
+mbsinit
+mbsnrtowcs
+mbsrtowcs
+mbsrtowcs_l 35
+mbstowcs
+mbtowc
+memalign
+membarrier 38
+memccpy
+memchr
+memcmp
+memcpy
+memfd_create 30
+memmem
+memmove
+mempcpy
+memrchr
+memset
+memset_explicit 34
+mincore
+mkdir
+mkdirat
+mkdtemp
+mkfifo
+mkfifoat
+mknod
+mknodat
+mkostemp
+mkostemp64
+mkostemps
+mkostemps64
+mkstemp
+mkstemp64
+mkstemps
+mkstemps64
+mktemp
+mktime
+mktime_z 35
+mlock
+mlock2 30
+mlockall
+mmap
+mmap64
+mount
+mprotect
+mrand48
+mremap
+mseal 36
+msgctl 26
+msgget 26
+msgrcv 26
+msgsnd 26
+msync
+mtx_destroy 30
+mtx_init 30
+mtx_lock 30
+mtx_timedlock 30
+mtx_trylock 30
+mtx_unlock 30
+munlock
+munlockall
+munmap
+nanosleep
+newlocale
+nftw
+nftw64
+nice
+nl_langinfo 26
+nl_langinfo_l 26
+nrand48
+ns_format_ttl
+ns_get16
+ns_get32
+ns_initparse
+ns_makecanon
+ns_msg_getflag
+ns_name_compress
+ns_name_ntol
+ns_name_ntop
+ns_name_pack
+ns_name_pton
+ns_name_rollback
+ns_name_skip
+ns_name_uncompress
+ns_name_unpack
+ns_parserr
+ns_put16
+ns_put32
+ns_samename
+ns_skiprr
+ns_sprintrr
+ns_sprintrrf
+nsdispatch
+ntohl
+ntohs
+open
+open64
+open_memstream
+open_wmemstream
+openat
+openat64
+opendir
+openlog
+openpty
+optarg var
+opterr var
+optind var
+optopt var
+optreset var
+pathconf
+pause
+pclose
+perror
+personality
+pidfd_getfd 31
+pidfd_open 31
+pidfd_send_signal 31
+pipe
+pipe2
+poll
+popen
+posix_fadvise
+posix_fadvise64
+posix_fallocate
+posix_fallocate64
+posix_madvise
+posix_memalign
+posix_openpt
+posix_spawn 28
+posix_spawn_file_actions_addchdir_np 34
+posix_spawn_file_actions_addclose 28
+posix_spawn_file_actions_adddup2 28
+posix_spawn_file_actions_addfchdir_np 34
+posix_spawn_file_actions_addopen 28
+posix_spawn_file_actions_destroy 28
+posix_spawn_file_actions_init 28
+posix_spawnattr_destroy 28
+posix_spawnattr_getflags 28
+posix_spawnattr_getpgroup 28
+posix_spawnattr_getschedparam 28
+posix_spawnattr_getschedpolicy 28
+posix_spawnattr_getsigdefault 28
+posix_spawnattr_getsigdefault64 28
+posix_spawnattr_getsigmask 28
+posix_spawnattr_getsigmask64 28
+posix_spawnattr_init 28
+posix_spawnattr_setflags 28
+posix_spawnattr_setpgroup 28
+posix_spawnattr_setschedparam 28
+posix_spawnattr_setschedpolicy 28
+posix_spawnattr_setsigdefault 28
+posix_spawnattr_setsigdefault64 28
+posix_spawnattr_setsigmask 28
+posix_spawnattr_setsigmask64 28
+posix_spawnp 28
+ppoll
+ppoll64 28
+prctl
+pread
+pread64
+preadv 24
+preadv2 33
+preadv64 24
+preadv64v2 33
+printf
+prlimit
+prlimit64
+process_madvise 31
+process_vm_readv
+process_vm_writev
+pselect
+pselect64 28
+psiginfo
+psignal
+pthread_atfork
+pthread_attr_destroy
+pthread_attr_getdetachstate
+pthread_attr_getguardsize
+pthread_attr_getinheritsched 28
+pthread_attr_getschedparam
+pthread_attr_getschedpolicy
+pthread_attr_getscope
+pthread_attr_getstack
+pthread_attr_getstacksize
+pthread_attr_init
+pthread_attr_setdetachstate
+pthread_attr_setguardsize
+pthread_attr_setinheritsched 28
+pthread_attr_setschedparam
+pthread_attr_setschedpolicy
+pthread_attr_setscope
+pthread_attr_setstack
+pthread_attr_setstacksize
+pthread_barrier_destroy 24
+pthread_barrier_init 24
+pthread_barrier_wait 24
+pthread_barrierattr_destroy 24
+pthread_barrierattr_getpshared 24
+pthread_barrierattr_init 24
+pthread_barrierattr_setpshared 24
+pthread_cond_broadcast
+pthread_cond_clockwait 30
+pthread_cond_destroy
+pthread_cond_init
+pthread_cond_signal
+pthread_cond_timedwait
+pthread_cond_timedwait_monotonic_np 28
+pthread_cond_wait
+pthread_condattr_destroy
+pthread_condattr_getclock
+pthread_condattr_getpshared
+pthread_condattr_init
+pthread_condattr_setclock
+pthread_condattr_setpshared
+pthread_create
+pthread_detach
+pthread_equal
+pthread_exit
+pthread_getaffinity_np 36
+pthread_getattr_np
+pthread_getcpuclockid
+pthread_getname_np 26
+pthread_getschedparam
+pthread_getspecific
+pthread_gettid_np
+pthread_join
+pthread_key_create
+pthread_key_delete
+pthread_kill
+pthread_mutex_clocklock 30
+pthread_mutex_destroy
+pthread_mutex_init
+pthread_mutex_lock
+pthread_mutex_timedlock
+pthread_mutex_timedlock_monotonic_np 28
+pthread_mutex_trylock
+pthread_mutex_unlock
+pthread_mutexattr_destroy
+pthread_mutexattr_getprotocol 28
+pthread_mutexattr_getpshared
+pthread_mutexattr_gettype
+pthread_mutexattr_init
+pthread_mutexattr_setprotocol 28
+pthread_mutexattr_setpshared
+pthread_mutexattr_settype
+pthread_once
+pthread_rwlock_clockrdlock 30
+pthread_rwlock_clockwrlock 30
+pthread_rwlock_destroy
+pthread_rwlock_init
+pthread_rwlock_rdlock
+pthread_rwlock_timedrdlock
+pthread_rwlock_timedrdlock_monotonic_np 28
+pthread_rwlock_timedwrlock
+pthread_rwlock_timedwrlock_monotonic_np 28
+pthread_rwlock_tryrdlock
+pthread_rwlock_trywrlock
+pthread_rwlock_unlock
+pthread_rwlock_wrlock
+pthread_rwlockattr_destroy
+pthread_rwlockattr_getkind_np
+pthread_rwlockattr_getpshared
+pthread_rwlockattr_init
+pthread_rwlockattr_setkind_np
+pthread_rwlockattr_setpshared
+pthread_self
+pthread_setaffinity_np 36
+pthread_setname_np
+pthread_setschedparam
+pthread_setschedprio 28
+pthread_setspecific
+pthread_sigmask
+pthread_sigmask64 28
+pthread_sigqueue 29
+pthread_spin_destroy 24
+pthread_spin_init 24
+pthread_spin_lock 24
+pthread_spin_trylock 24
+pthread_spin_unlock 24
+ptrace
+ptsname
+ptsname_r
+putc
+putc_unlocked
+putchar
+putchar_unlocked
+putenv
+puts
+pututline
+putwc
+putwchar
+pwrite
+pwrite64
+pwritev 24
+pwritev2 33
+pwritev64 24
+pwritev64v2 33
+qsort
+qsort_r 36
+quick_exit
+quotactl 26
+raise
+rand
+rand_r
+random
+read
+readahead
+readdir
+readdir64
+readdir64_r
+readdir_r
+readlink
+readlinkat
+readv
+realloc
+reallocarray 29
+realpath
+reboot
+recv
+recvfrom
+recvmmsg
+recvmsg
+regcomp
+regerror
+regexec
+regfree
+remove
+removexattr
+remque
+rename
+renameat
+renameat2 30
+res_init
+res_mkquery
+res_query
+res_search
+rewind
+rewinddir
+rmdir
+sbrk
+scandir
+scandir64
+scandirat 24
+scandirat64 24
+scanf
+sched_get_priority_max
+sched_get_priority_min
+sched_getaffinity
+sched_getattr 37
+sched_getcpu
+sched_getparam
+sched_getscheduler
+sched_rr_get_interval
+sched_setaffinity
+sched_setattr 37
+sched_setparam
+sched_setscheduler
+sched_yield
+seed48
+seekdir
+select
+sem_clockwait 30
+sem_close
+sem_destroy
+sem_getvalue
+sem_init
+sem_open
+sem_post
+sem_timedwait
+sem_timedwait_monotonic_np 28
+sem_trywait
+sem_unlink
+sem_wait
+semctl 26
+semget 26
+semop 26
+semtimedop 26
+send
+sendfile
+sendfile64
+sendmmsg
+sendmsg
+sendto
+setbuf
+setbuffer
+setdomainname 26
+setegid
+setenv
+seteuid
+setfsgid
+setfsuid
+setgid
+setgrent 26
+setgroups
+sethostent 28
+sethostname
+setitimer
+setjmp
+setlinebuf
+setlocale
+setlogmask
+setmntent
+setnetent 28
+setns
+setpgid
+setpgrp
+setpriority
+setprogname
+setprotoent 28
+setpwent 26
+setregid
+setresgid
+setresuid
+setreuid
+setrlimit
+setrlimit64
+setservent
+setsid
+setsockopt
+setstate
+settimeofday
+setuid
+setutent
+setvbuf
+setxattr
+shmat 26
+shmctl 26
+shmdt 26
+shmget 26
+shutdown
+sig2str 36
+sigaction
+sigaction64 28
+sigaddset
+sigaddset64 28
+sigaltstack
+sigblock
+sigdelset
+sigdelset64 28
+sigemptyset
+sigemptyset64 28
+sigfillset
+sigfillset64 28
+sighold 26
+sigignore 26
+siginterrupt
+sigismember
+sigismember64 28
+siglongjmp
+signal
+signalfd
+signalfd64 28
+sigpause 26
+sigpending
+sigpending64 28
+sigprocmask
+sigprocmask64 28
+sigqueue
+sigrelse 26
+sigset 26
+sigsetjmp
+sigsetmask
+sigsuspend
+sigsuspend64 28
+sigtimedwait
+sigtimedwait64 28
+sigwait
+sigwait64 28
+sigwaitinfo
+sigwaitinfo64 28
+sleep
+snprintf
+socket
+socketpair
+splice
+sprintf
+srand
+srand48
+srandom
+sscanf
+stat
+stat64
+statfs
+statfs64
+statvfs
+statvfs64
+statx 30
+stderr var
+stdin var
+stdout var
+stpcpy
+stpncpy
+str2sig 36
+strcasecmp
+strcasecmp_l
+strcasestr
+strcat
+strchr
+strchrnul 24
+strcmp
+strcoll
+strcoll_l
+strcpy
+strcspn
+strdup
+strerror
+strerror_l
+strerror_r
+strerrorname_np 35
+strftime
+strftime_l
+strlcat
+strlcpy
+strlen
+strncasecmp
+strncasecmp_l
+strncat
+strncmp
+strncpy
+strndup
+strnlen
+strpbrk
+strptime
+strptime_l 28
+strrchr
+strsep
+strsignal
+strspn
+strstr
+strtod
+strtod_l 26
+strtof
+strtof_l 26
+strtoimax
+strtok
+strtok_r
+strtol
+strtol_l 26
+strtold
+strtold_l
+strtoll
+strtoll_l
+strtoul
+strtoul_l 26
+strtoull
+strtoull_l
+strtoumax
+strxfrm
+strxfrm_l
+swab 28
+swapoff
+swapon
+swprintf
+swscanf
+symlink
+symlinkat
+sync
+sync_file_range 26
+syncfs 28
+sys_siglist var
+sys_signame var
+syscall
+sysconf
+sysinfo
+syslog
+system
+tcdrain
+tcflow
+tcflush
+tcgetattr
+tcgetpgrp
+tcgetsid
+tcgetwinsize 35
+tcsendbreak
+tcsetattr
+tcsetpgrp
+tcsetwinsize 35
+tdelete
+tdestroy
+tee
+telldir
+tempnam
+tfind
+tgkill
+thrd_create 30
+thrd_current 30
+thrd_detach 30
+thrd_equal 30
+thrd_exit 30
+thrd_join 30
+thrd_sleep 30
+thrd_yield 30
+time
+timegm
+timelocal
+timer_create
+timer_delete
+timer_getoverrun
+timer_gettime
+timer_settime
+timerfd_create
+timerfd_gettime
+timerfd_settime
+times
+timespec_get 29
+timespec_getres 35
+timezone var
+tmpfile
+tmpfile64 24
+tmpnam
+toascii
+tolower
+tolower_l
+toupper
+toupper_l
+towctrans 26
+towctrans_l 26
+towlower
+towlower_l
+towupper
+towupper_l
+truncate
+truncate64
+tsearch
+tss_create 30
+tss_delete 30
+tss_get 30
+tss_set 30
+ttyname
+ttyname_r
+twalk
+tzalloc 35
+tzfree 35
+tzname var
+tzset
+umask
+umount
+umount2
+uname
+ungetc
+ungetwc
+unlink
+unlinkat
+unlockpt
+unsetenv
+unshare
+uselocale
+usleep
+utime
+utimensat
+utimes
+utmpname
+vasprintf
+vdprintf
+verr
+verrx
+vfork
+vfprintf
+vfscanf
+vfwprintf
+vfwscanf
+vmsplice
+vprintf
+vscanf
+vsnprintf
+vsprintf
+vsscanf
+vswprintf
+vswscanf
+vsyslog
+vwarn
+vwarnx
+vwprintf
+vwscanf
+wait
+wait4
+waitid
+waitpid
+warn
+warnx
+wcpcpy
+wcpncpy
+wcrtomb
+wcscasecmp
+wcscasecmp_l
+wcscat
+wcschr
+wcscmp
+wcscoll
+wcscoll_l
+wcscpy
+wcscspn
+wcsdup
+wcsftime
+wcsftime_l 28
+wcslcat
+wcslcpy
+wcslen
+wcsncasecmp
+wcsncasecmp_l
+wcsncat
+wcsncmp
+wcsncpy
+wcsnlen
+wcsnrtombs
+wcspbrk
+wcsrchr
+wcsrtombs
+wcsrtombs_l 35
+wcsspn
+wcsstr
+wcstod
+wcstod_l 28
+wcstof
+wcstof_l 28
+wcstoimax
+wcstok
+wcstol
+wcstol_l 28
+wcstold
+wcstold_l
+wcstoll
+wcstoll_l
+wcstombs
+wcstoul
+wcstoul_l 28
+wcstoull
+wcstoull_l
+wcstoumax
+wcswidth
+wcsxfrm
+wcsxfrm_l
+wctob
+wctomb
+wctrans 26
+wctrans_l 26
+wctype
+wctype_l
+wcwidth
+wmemchr
+wmemcmp
+wmemcpy
+wmemmove
+wmempcpy
+wmemset
+wprintf
+write
+writev
+wscanf
