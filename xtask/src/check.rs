@@ -23,12 +23,7 @@ const TABLE: &str = "## Every other file in the repository";
 
 /// Looks at every file below `root`; `words`, if given, names the file of private ones.
 pub fn run(root: &Path, words: Option<&Path>) -> Result<String, String> {
-    let words = words.map(crate::read).transpose()?.unwrap_or_default();
-    let words: Vec<String> = words
-        .lines()
-        .map(|word| word.trim().to_lowercase())
-        .filter(|word| !word.is_empty() && !word.starts_with('#'))
-        .collect();
+    let words = private(words)?;
     let mut files = Vec::new();
     list(root, &mut files)?;
     files.sort();
@@ -55,6 +50,23 @@ pub fn run(root: &Path, words: Option<&Path>) -> Result<String, String> {
         )),
         _ => Err(found.join("\n")),
     }
+}
+
+/// Looks at a commit's message as at a file.
+pub fn message(text: &str, words: Option<&Path>) -> Result<(), String> {
+    match wrong("the message", text.as_bytes(), &private(words)?).as_slice() {
+        [] => Ok(()),
+        found => Err(found.join("\n")),
+    }
+}
+
+/// The words of the file of private ones.
+fn private(words: Option<&Path>) -> Result<Vec<String>, String> {
+    let words = words.map(crate::read).transpose()?.unwrap_or_default();
+    let words = words.lines().map(|word| word.trim().to_lowercase());
+    Ok(words
+        .filter(|word| !word.is_empty() && !word.starts_with('#'))
+        .collect())
 }
 
 /// What a manifest does not say of its licence, or which text of it is not `there` beside it. The workspace's has both

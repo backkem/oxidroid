@@ -58,12 +58,37 @@ repository, and what an app uses of them is in the app.
 The fourteen files, each with its revision and SHA-256, and the file of the same revision that states its licence, are
 `crates/oxidroid-bindgen/data/inputs.txt`; the generator refuses any other.
 
+The files themselves name no licence, so the licence comes from the source files that declare the classes. We looked at
+those at 37.2, one by one: `crates/oxidroid-bindgen/data/declared.txt` lists them.
+
 | Files | Project | Licence, and what states it |
 |---|---|---|
-| `core/api/current.txt`, six | `platform/frameworks/base` | Apache 2.0: the project's `NOTICE`, which goes along beside both crates |
+| `core/api/current.txt`, six | `platform/frameworks/base` | the build file says a mix (below). Apache 2.0: the files that declare the classes. The project's `NOTICE` goes along beside both crates |
 | `telecom/framework/api/current.txt`, two | `platform/packages/modules/Telephony` | Apache 2.0: `telecom/framework/Android.bp` |
 | `framework/api/current.txt`, six | `platform/packages/modules/Connectivity` | Apache 2.0: `framework/Android.bp`, at its head and as its package's default |
-| `java.txt` | written here by hand from the public documentation of Java SE and JNI: the few items of `java.*` the others name | this project's own. Android's own `java.*` (`libcore`) is under the GPL; nothing of it was read |
+| `java.txt` | written here by hand from the public documentation of Java SE and JNI: the few items of `java.*` the others name | this project's own. Android's own `java.*` (`libcore`) is under the GPL; nothing here is taken from it |
+
+**What the build file says of `frameworks/base`.** `core/api/Android.bp` puts `current.txt` under
+`frameworks_base_license`. The `Android.bp` at the project's root defines that as Apache 2.0, BSD, CC-BY, MIT, Unicode
+and `legacy_unencumbered` together. It also says where the list comes from: it was "added automatically by a
+large-scale-change that took the approach of 'apply every license found to every target'", and "it may not be entirely
+correct". So it lists what occurs somewhere in the project. It does not say which of those licences a given class is under.
+
+**What the source files say.** `current.txt` is made by a tool from the declarations in the Java sources. So for each
+class we took the file that declares it, at the revision of 37.2, and read the licence in its header:
+
+| Classes | Declared in | What is stated there |
+|---|---|---|
+| 96 | 79 Java files: 76 of `frameworks/base` (Telecom's ten among them), three of Connectivity | Apache 2.0, in the header of each of the 79, and no other licence |
+| `Manifest.permission` | `core/res/AndroidManifest.xml` | Apache 2.0, in its header |
+| `R.drawable` | `core/res/res/values/public-final.xml` | nothing in the file itself. `core/res/Android.bp`, the build file of its directory, gives Apache 2.0 alone: its list was made in the same automatic way, and holds nothing else |
+
+The name of every member we bind occurs in the file that declares its class, so we found none that comes from another file.
+
+**Our reading** is that the bindings are made from declarations under Apache 2.0, and so are under Apache 2.0 alone. This
+is our own judgement, not a lawyer's, and it is about the classes in `bind.list`, not about all of `current.txt`. The
+generator keeps it that way: it refuses a class whose declaring file is not in `declared.txt`, and any file there with
+another licence.
 
 ## Interfaces declared by hand
 
@@ -122,6 +147,7 @@ refuses one that is not here, and a line here without its file.
 | `crates/oxidroid-apk/tests/keys/rsa.p12` | the same, with an RSA key |
 | `crates/oxidroid-bindgen/LICENSE-APACHE` | the text of the Apache License 2.0 |
 | `crates/oxidroid-bindgen/NOTICE` | AOSP's, of `platform/frameworks/base` |
+| `crates/oxidroid-bindgen/data/declared.txt` | written by `oxidroid-bindgen declared`: names, hashes and licences of the files that "What Android's framework offers", above, speaks of |
 | `crates/oxidroid-bindgen/data/inputs.txt` | written here: what "What Android's framework offers", above, was read from |
 | `crates/oxidroid-bindgen/data/java.txt` | written here, as said above |
 | `crates/oxidroid-bindgen/data/model.txt` | cut from "What Android's framework offers", above |

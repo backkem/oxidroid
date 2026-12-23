@@ -1,14 +1,15 @@
 //! What a model is cut from: `data/inputs.txt`, one input a line, each a file of Android's source
 //! tree by its URL and SHA-256, with the file of its own project that states its licence. A build
 //! result, a file of another place and a project whose licence is not Apache's are refused here,
-//! in words; nothing else decides what may go into a model.
+//! in words. That a licence file names Apache's licence does not show that it is the only one: the
+//! files that declare the classes do ([`crate::declared`]).
 
 use std::collections::BTreeSet;
 
 use crate::model::Level;
 
 /// The one place the signature text comes from.
-const TREE: &str = "https://android.googlesource.com/platform/";
+pub const TREE: &str = "https://android.googlesource.com/platform/";
 
 /// A signature file: the level its release tag is of, its name, SHA-256 and URL.
 #[derive(Debug, Clone, PartialEq, Eq)]

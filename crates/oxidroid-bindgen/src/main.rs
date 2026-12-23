@@ -7,6 +7,8 @@
 //! oxidroid-bindgen check [--model <model.txt>] --list <bind.list> <dir>
 //! oxidroid-bindgen model [--inputs <inputs.txt>] --files <dir> --list <bind.list> [--check]
 //!                       [<model.txt>]
+//! oxidroid-bindgen declared [--inputs <inputs.txt>] --files <dir> --list <bind.list> [--check]
+//!                       [<declared.txt>]
 //! ```
 //!
 //! `write` writes the bound part of a crate's `src/` (every file but `lib.rs`) into `<dir>`;
@@ -15,13 +17,17 @@
 //! the code out; comments are wrapped here. Both read the model, by default the one checked in
 //! beside the crate (`data/model.txt`). `model` cuts the model for the list from the full inputs in
 //! `<dir>`, those `data/inputs.txt` names by URL and SHA-256, and writes it, or with `--check`
-//! writes nothing and names the first line where it differs from the one there. The inputs are data:
-//! nothing is fetched.
+//! writes nothing and names the first line where it differs from the one there. `declared` cuts the
+//! same model, finds in `<dir>` the file of Android's source tree that declares each of its classes,
+//! and writes which it is and the licence its header states (`data/declared.txt`, `src/declared.rs`);
+//! the other commands refuse a class that file lacks (`--declared <declared.txt>` names another).
+//! The inputs are data: nothing is fetched.
 //!
 //! `data/model.txt`, and what is written from it, is made from files of the Android Open Source Project, and so is under the
 //! Apache License 2.0, with the `NOTICE` beside this crate. The generator is under that or the MIT licence, as you choose.
 
 mod cut;
+mod declared;
 mod emit;
 mod form;
 mod inputs;
@@ -54,6 +60,9 @@ fn main() -> ExitCode {
 /// What the model is cut from, checked in beside it.
 const INPUTS: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/data/inputs.txt");
 
+/// Where each class is declared, checked in beside them.
+const DECLARED: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/data/declared.txt");
+
 /// The parsed command line.
 struct Args {
     command: String,
@@ -61,15 +70,18 @@ struct Args {
     files: Option<PathBuf>,
     list: PathBuf,
     model: PathBuf,
+    declared: PathBuf,
     check: bool,
     path: Option<PathBuf>,
 }
 
 fn args(raw: Vec<String>) -> Result<Args, String> {
     let mut it = raw.into_iter();
-    let command = it.next().ok_or("no command: write, check or model")?;
+    let command = it
+        .next()
+        .ok_or("no command: write, check, model or declared")?;
     let (mut inputs, mut files, mut list, mut model, mut path) = (None, None, None, None, None);
-    let mut check = false;
+    let (mut declared, mut check) = (None, false);
     while let Some(a) = it.next() {
         let mut value = || it.next().ok_or(format!("{a} wants a value"));
         match a.as_str() {
@@ -77,6 +89,7 @@ fn args(raw: Vec<String>) -> Result<Args, String> {
             "--files" => files = Some(PathBuf::from(value()?)),
             "--list" => list = Some(PathBuf::from(value()?)),
             "--model" => model = Some(PathBuf::from(value()?)),
+            "--declared" => declared = Some(PathBuf::from(value()?)),
             "--check" => check = true,
             _ if path.is_none() && !a.starts_with("--") => path = Some(PathBuf::from(a)),
             _ => return Err(format!("`{a}` is not understood")),
@@ -88,6 +101,7 @@ fn args(raw: Vec<String>) -> Result<Args, String> {
         files,
         list: list.ok_or("no --list")?,
         model: model.unwrap_or_else(|| PathBuf::from(MODEL)),
+        declared: declared.unwrap_or_else(|| PathBuf::from(DECLARED)),
         check,
         path,
     })
@@ -97,10 +111,16 @@ fn read(path: &Path) -> Result<String, String> {
     std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))
 }
 
-/// The model and the list.
-fn inputs(model: &Path, list: &Path) -> Result<(model::Model, list::List), String> {
+/// The model and the list, every class of both declared in a file under Apache's licence.
+fn inputs(
+    model: &Path,
+    list: &Path,
+    declared: &Path,
+) -> Result<(model::Model, list::List), String> {
     let m = form::read(&read(model)?).map_err(|e| format!("{}: {e}", model.display()))?;
-    Ok((m, list::List::parse(&read(list)?)?))
+    let l = list::List::parse(&read(list)?)?;
+    declared::Declared::parse(&read(declared)?)?.covers(&m, &l)?;
+    Ok((m, l))
 }
 
 /// Every file the model and the list give, formatted.
@@ -114,10 +134,13 @@ fn generate(m: &model::Model, l: &list::List) -> Result<BTreeMap<String, String>
     Ok(files)
 }
 
-/// The model cut from the full inputs for the list, in its text form.
-fn cut_model(a: &Args) -> Result<String, String> {
-    let dir = a.files.as_ref().ok_or("no --files")?;
-    let inputs = inputs::Inputs::parse(&read(&a.inputs)?)?;
+/// The model cut from the full inputs in `dir` for the list.
+fn cut_model(
+    a: &Args,
+    inputs: &inputs::Inputs,
+    dir: &Path,
+    list: &list::List,
+) -> Result<model::Model, String> {
     let fetched = |f: &inputs::File| -> Result<(String, u64), String> {
         let path = dir.join(&f.name);
         let text = read(&path)?;
@@ -171,8 +194,33 @@ fn cut_model(a: &Args) -> Result<String, String> {
             says: "this project's own, written by hand from no file of Android's".into(),
         });
     }
-    let list = list::List::parse(&read(&a.list)?)?;
-    Ok(form::write(&cut::cut(&texts, &list, sources, licences)?))
+    cut::cut(&texts, list, sources, licences)
+}
+
+/// Writes `text` to `to`, or with `--check` says whether it is what is there.
+fn put(a: &Args, to: &Path, text: &str) -> Result<bool, String> {
+    if !a.check {
+        std::fs::write(to, text).map_err(|e| format!("{}: {e}", to.display()))?;
+        println!("wrote {}: {} lines", to.display(), text.lines().count());
+        return Ok(true);
+    }
+    Ok(match first_difference(&read(to)?, text) {
+        None => {
+            println!(
+                "PASS: {} is the cut, {} lines",
+                to.display(),
+                text.lines().count()
+            );
+            true
+        }
+        Some((n, h, w)) => {
+            println!(
+                "FAIL: {} differs from the cut at line {n}\n    has: {h}\n    cut: {w}",
+                to.display()
+            );
+            false
+        }
+    })
 }
 
 /// Each file of `files` against `dir`: a line per file, and whether all are the same.
@@ -207,7 +255,7 @@ fn run(raw: Vec<String>) -> Result<bool, String> {
     match a.command.as_str() {
         "write" => {
             let dir = a.path.as_ref().ok_or("no directory")?;
-            let (m, l) = inputs(&a.model, &a.list)?;
+            let (m, l) = inputs(&a.model, &a.list, &a.declared)?;
             for (path, text) in &generate(&m, &l)? {
                 let to = dir.join(path);
                 if let Some(parent) = to.parent() {
@@ -221,39 +269,28 @@ fn run(raw: Vec<String>) -> Result<bool, String> {
         }
         "check" => {
             let dir = a.path.as_ref().ok_or("no directory")?;
-            let (m, l) = inputs(&a.model, &a.list)?;
+            let (m, l) = inputs(&a.model, &a.list, &a.declared)?;
             let (same, report) = compare(&generate(&m, &l)?, dir);
             print!("{report}");
             Ok(same)
         }
-        "model" => {
-            let text = cut_model(&a)?;
-            let to = a.path.clone().unwrap_or_else(|| PathBuf::from(MODEL));
-            if a.check {
-                let have = read(&to)?;
-                return Ok(match first_difference(&have, &text) {
-                    None => {
-                        println!(
-                            "PASS: {} is the cut, {} lines",
-                            to.display(),
-                            text.lines().count()
-                        );
-                        true
-                    }
-                    Some((n, h, w)) => {
-                        println!(
-                            "FAIL: {} differs from the cut at line {n}\n    has: {h}\n    cut: {w}",
-                            to.display()
-                        );
-                        false
-                    }
-                });
-            }
-            std::fs::write(&to, &text).map_err(|e| format!("{}: {e}", to.display()))?;
-            println!("wrote {}: {} lines", to.display(), text.lines().count());
-            Ok(true)
+        "model" | "declared" => {
+            let dir = a.files.as_ref().ok_or("no --files")?;
+            let inputs = inputs::Inputs::parse(&read(&a.inputs)?)?;
+            let l = list::List::parse(&read(&a.list)?)?;
+            let m = cut_model(&a, &inputs, dir, &l)?;
+            let (to, text) = if a.command == "model" {
+                declared::Declared::parse(&read(&a.declared)?)?.covers(&m, &l)?;
+                (Path::new(MODEL), form::write(&m))
+            } else {
+                let declared = declared::Declared::of(&m, &inputs, dir)?;
+                (Path::new(DECLARED), declared.write())
+            };
+            put(&a, a.path.as_deref().unwrap_or(to), &text)
         }
-        other => Err(format!("`{other}` is not a command: write, check or model")),
+        other => Err(format!(
+            "`{other}` is not a command: write, check, model or declared"
+        )),
     }
 }
 
@@ -311,6 +348,7 @@ mod tests {
         let (m, l) = inputs(
             Path::new(MODEL),
             &here.join("../oxidroid-framework/bind.list"),
+            Path::new(DECLARED),
         )
         .unwrap();
         let (same, report) = compare(

@@ -12,6 +12,9 @@
 # Connectivity's texts state no licence themselves, and its project has no NOTICE and no LICENSE. What the
 # licence rests on is the build file of the directory that holds api/: Apache 2.0 at its head, and as the
 # default licence of its package ("Android-Apache-2.0"), at each of the six revisions.
+#
+# A licence file that names Apache's licence does not show that no other applies (frameworks/base's build
+# files name several for its text). For that see declared.txt: the files that declare the classes.
 api 34 fb-34.txt d1a4839312bf93d6dbef8ff1615875507129459dd50b06a2c78733c7a0809efb https://android.googlesource.com/platform/frameworks/base/+/299fe6f5d6fc6f1af7c3411dcf4e5efdf7217368/core/api/current.txt
 api 35 fb-35.txt a07b0a1df1b7aeeb42fd8859c07b5627ff4f7930948771ee545b004f46e73c6e https://android.googlesource.com/platform/frameworks/base/+/4e43ad12e1b211f15152e9c5b16b0fe88e6b93f3/core/api/current.txt
 api 36 fb-36.txt 1f84aa28d5e59cd4b24087032bdd6880d87570dda64a8a6474817fb043b39b16 https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/core/api/current.txt
