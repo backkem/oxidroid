@@ -1,11 +1,9 @@
-//! `android.app.ApplicationExitInfo`, and `android.app.NativeActivity` (a type identity only).
+//! `android.app.ApplicationExitInfo`.
 
 use core::ops::Deref;
 
 use oxidroid_jni::{Class, ClassCell, Env, Error, Is, JString, Local, Method, Object};
 
-use crate::android::app::Activity;
-use crate::android::content::Context;
 use crate::android::os::Parcelable;
 use crate::java::io::InputStream;
 
@@ -112,36 +110,5 @@ impl ApplicationExitInfo {
     ) -> Result<Option<Local<'l, InputStream>>, Error<'l>> {
         static M: Method = Method::new("getTraceInputStream");
         env.call::<ApplicationExitInfo, _, _>(self, &M, ())
-    }
-}
-
-/// `public class android.app.NativeActivity`: a type identity only, the activity class the apps
-/// name in their manifests: what an intent that opens one names.
-#[repr(transparent)]
-pub struct NativeActivity(Activity);
-
-// SAFETY: generated from `android/app/NativeActivity.class`: `#[repr(transparent)]` over
-// `Activity`, its superclass; its own cell.
-unsafe impl Class for NativeActivity {
-    const NAME: &'static str = "android/app/NativeActivity";
-    type Super = Activity;
-    fn cell() -> &'static ClassCell {
-        static CELL: ClassCell = ClassCell::new(NativeActivity::NAME);
-        &CELL
-    }
-}
-
-// SAFETY: from the class file: itself and its bound ancestors `Activity` and `Context` (its
-// interfaces have no bindings).
-unsafe impl Is<NativeActivity> for NativeActivity {}
-// SAFETY: as above.
-unsafe impl Is<Activity> for NativeActivity {}
-// SAFETY: as above.
-unsafe impl Is<Context> for NativeActivity {}
-
-impl Deref for NativeActivity {
-    type Target = Activity;
-    fn deref(&self) -> &Activity {
-        &self.0
     }
 }

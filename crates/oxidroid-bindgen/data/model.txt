@@ -65,6 +65,15 @@ class android/app/Activity class 34-or-before
     modifiers public static final
     returns I
     value 0
+  member RESULT_OK 34-or-before
+    modifiers public static final
+    returns I
+    value -1
+  member addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/view/View;
+    param Landroid/view/ViewGroup$LayoutParams;
   member finish()V 34-or-before
     modifiers public
     returns V
@@ -85,6 +94,16 @@ class android/app/Activity class 34-or-before
     modifiers public
     returns Z
     param Z
+  member onActivityResult(IILandroid/content/Intent;)V 34-or-before
+    modifiers protected
+    returns V
+    param I
+    param I
+    param Landroid/content/Intent;
+  member onNewIntent(Landroid/content/Intent;)V 34-or-before
+    modifiers protected
+    returns V
+    param Landroid/content/Intent;
   member requestFullscreenMode(ILandroid/os/OutcomeReceiver;)V 34-or-before
     modifiers public
     returns V
@@ -101,6 +120,12 @@ class android/app/Activity class 34-or-before
     modifiers public final
     returns V
     param Ljava/lang/Runnable;
+  member startActivityForResult(Landroid/content/Intent;I)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/content/Intent;
+      annotation @RequiresPermission
+    param I
   levels shouldShowRequestPermissionRationale(Ljava/lang/String;)Z 34-or-before
 class android/app/ActivityManager class 34-or-before
   modifiers public
@@ -526,6 +551,9 @@ class android/content/ClipboardManager class 34-or-before
     modifiers public
     annotation @Nullable
     returns Landroid/content/ClipData;
+  member hasPrimaryClip()Z 34-or-before
+    modifiers public
+    returns Z
   member setPrimaryClip(Landroid/content/ClipData;)V 34-or-before
     modifiers public
     returns V
@@ -551,6 +579,30 @@ class android/content/ComponentName class 34-or-before
     modifiers public
     annotation @NonNull
     returns Ljava/lang/String;
+class android/content/ContentResolver class 34-or-before
+  modifiers public abstract
+  member openInputStream(Landroid/net/Uri;)Ljava/io/InputStream; 34-or-before
+    modifiers public final
+    annotation @Nullable
+    returns Ljava/io/InputStream;
+    param Landroid/net/Uri;
+      annotation @NonNull
+    throws Ljava/io/FileNotFoundException;
+  member query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor; 34-or-before
+    modifiers public final
+    annotation @Nullable
+    returns Landroid/database/Cursor;
+    param Landroid/net/Uri;
+      annotation @NonNull
+      annotation @RequiresPermission.Read
+    param [Ljava/lang/String;
+      annotation @Nullable
+    param Ljava/lang/String;
+      annotation @Nullable
+    param [Ljava/lang/String;
+      annotation @Nullable
+    param Ljava/lang/String;
+      annotation @Nullable
 class android/content/Context class 34-or-before
   modifiers public abstract
   member ACTIVITY_SERVICE 34-or-before
@@ -586,6 +638,13 @@ class android/content/Context class 34-or-before
   member getApplicationContext()Landroid/content/Context; 34-or-before
     modifiers public abstract
     returns Landroid/content/Context;
+  member getContentResolver()Landroid/content/ContentResolver; 34-or-before
+    modifiers public abstract
+    returns Landroid/content/ContentResolver;
+  member getDisplay()Landroid/view/Display; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/view/Display;
   member getFilesDir()Ljava/io/File; 34-or-before
     modifiers public abstract
     returns Ljava/io/File;
@@ -684,6 +743,10 @@ class android/content/Intent class 34-or-before
     modifiers public
     param Ljava/lang/String;
     param Landroid/net/Uri;
+  member ACTION_OPEN_DOCUMENT 34-or-before
+    modifiers public static final
+    returns Ljava/lang/String;
+    value "android.intent.action.OPEN_DOCUMENT"
   member ACTION_SEND 34-or-before
     modifiers public static final
     returns Ljava/lang/String;
@@ -692,6 +755,14 @@ class android/content/Intent class 34-or-before
     modifiers public static final
     returns Ljava/lang/String;
     value "android.intent.action.VIEW"
+  member CATEGORY_OPENABLE 34-or-before
+    modifiers public static final
+    returns Ljava/lang/String;
+    value "android.intent.category.OPENABLE"
+  member EXTRA_STREAM 34-or-before
+    modifiers public static final
+    returns Ljava/lang/String;
+    value "android.intent.extra.STREAM"
   member EXTRA_TEXT 34-or-before
     modifiers public static final
     returns Ljava/lang/String;
@@ -700,10 +771,19 @@ class android/content/Intent class 34-or-before
     modifiers public static final
     returns I
     value 32768
+  member FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY 34-or-before
+    modifiers public static final
+    returns I
+    value 1048576
   member FLAG_ACTIVITY_NEW_TASK 34-or-before
     modifiers public static final
     returns I
     value 268435456
+  member addCategory(Ljava/lang/String;)Landroid/content/Intent; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/content/Intent;
+    param Ljava/lang/String;
   member addFlags(I)Landroid/content/Intent; 34-or-before
     modifiers public
     annotation @NonNull
@@ -727,6 +807,13 @@ class android/content/Intent class 34-or-before
     modifiers public
     annotation @Nullable
     returns Landroid/content/ComponentName;
+  member getData()Landroid/net/Uri; 34-or-before
+    modifiers public
+    annotation @Nullable
+    returns Landroid/net/Uri;
+  member getFlags()I 34-or-before
+    modifiers public
+    returns I
   member getParcelableExtra(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object; 34-or-before
     modifiers public
     annotation @Nullable
@@ -886,6 +973,35 @@ class android/content/res/Resources class 34-or-before
   member getDisplayMetrics()Landroid/util/DisplayMetrics; 34-or-before
     modifiers public
     returns Landroid/util/DisplayMetrics;
+class android/database/Cursor interface 34-or-before
+  modifiers public
+  implements Ljava/io/Closeable;
+  member close()V 34-or-before
+    modifiers public
+    returns V
+  member getColumnIndex(Ljava/lang/String;)I 34-or-before
+    modifiers public
+    annotation @IntRange(from=0xffffffff)
+    returns I
+    param Ljava/lang/String;
+  member getLong(I)J 34-or-before
+    modifiers public
+    returns J
+    param I
+      annotation @IntRange(from=0)
+  member getString(I)Ljava/lang/String; 34-or-before
+    modifiers public
+    returns Ljava/lang/String;
+    param I
+      annotation @IntRange(from=0)
+  member isNull(I)Z 34-or-before
+    modifiers public
+    returns Z
+    param I
+      annotation @IntRange(from=0)
+  member moveToFirst()Z 34-or-before
+    modifiers public
+    returns Z
 class android/graphics/Insets class 34-or-before
   modifiers public final
   implements Landroid/os/Parcelable;
@@ -998,6 +1114,27 @@ class android/os/BaseBundle class 34-or-before
   member size()I 34-or-before
     modifiers public
     returns I
+class android/os/BatteryManager class 34-or-before
+  modifiers public
+  member BATTERY_PROPERTY_CAPACITY 34-or-before
+    modifiers public static final
+    returns I
+    value 4
+  member BATTERY_PROPERTY_CHARGE_COUNTER 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member BATTERY_PROPERTY_CURRENT_NOW 34-or-before
+    modifiers public static final
+    returns I
+    value 2
+  member getIntProperty(I)I 34-or-before
+    modifiers public
+    returns I
+    param I
+  member isCharging()Z 34-or-before
+    modifiers public
+    returns Z
 class android/os/Binder class 34-or-before
   modifiers public
   implements Landroid/os/IBinder;
@@ -1094,6 +1231,17 @@ class android/os/PersistableBundle class 34-or-before
     modifiers public
 class android/os/PowerManager class 34-or-before
   modifiers public final
+  member THERMAL_STATUS_NONE 34-or-before
+    modifiers public static final
+    returns I
+    value 0
+  member THERMAL_STATUS_SHUTDOWN 34-or-before
+    modifiers public static final
+    returns I
+    value 6
+  member getCurrentThermalStatus()I 34-or-before
+    modifiers public
+    returns I
   member isDeviceIdleMode()Z 34-or-before
     modifiers public
     returns Z
@@ -1102,6 +1250,9 @@ class android/os/PowerManager class 34-or-before
     returns Z
     param Ljava/lang/String;
   member isInteractive()Z 34-or-before
+    modifiers public
+    returns Z
+  member isPowerSaveMode()Z 34-or-before
     modifiers public
     returns Z
 class android/telecom/CallAttributes class 34-or-before
@@ -1422,6 +1573,141 @@ class android/telecom/TelecomManager class 34-or-before
     param Landroid/telecom/PhoneAccount;
 class android/text/ClipboardManager class 34-or-before
   modifiers public abstract
+class android/text/Editable interface 34-or-before
+  modifiers public
+  implements Ljava/lang/Appendable;
+  implements Ljava/lang/CharSequence;
+  implements Landroid/text/GetChars;
+  implements Landroid/text/Spannable;
+  member replace(IILjava/lang/CharSequence;)Landroid/text/Editable; 34-or-before
+    modifiers public
+    returns Landroid/text/Editable;
+    param I
+    param I
+    param Ljava/lang/CharSequence;
+class android/text/GetChars interface 34-or-before
+  modifiers public
+  implements Ljava/lang/CharSequence;
+class android/text/InputType interface 34-or-before
+  modifiers public
+  member TYPE_CLASS_NUMBER 34-or-before
+    modifiers public static final
+    returns I
+    value 2
+  member TYPE_CLASS_PHONE 34-or-before
+    modifiers public static final
+    returns I
+    value 3
+  member TYPE_CLASS_TEXT 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member TYPE_NUMBER_FLAG_DECIMAL 34-or-before
+    modifiers public static final
+    returns I
+    value 8192
+  member TYPE_NUMBER_FLAG_SIGNED 34-or-before
+    modifiers public static final
+    returns I
+    value 4096
+  member TYPE_NUMBER_VARIATION_PASSWORD 34-or-before
+    modifiers public static final
+    returns I
+    value 16
+  member TYPE_TEXT_FLAG_AUTO_CORRECT 34-or-before
+    modifiers public static final
+    returns I
+    value 32768
+  member TYPE_TEXT_FLAG_CAP_SENTENCES 34-or-before
+    modifiers public static final
+    returns I
+    value 16384
+  member TYPE_TEXT_FLAG_MULTI_LINE 34-or-before
+    modifiers public static final
+    returns I
+    value 131072
+  member TYPE_TEXT_FLAG_NO_SUGGESTIONS 34-or-before
+    modifiers public static final
+    returns I
+    value 524288
+  member TYPE_TEXT_VARIATION_EMAIL_ADDRESS 34-or-before
+    modifiers public static final
+    returns I
+    value 32
+  member TYPE_TEXT_VARIATION_PASSWORD 34-or-before
+    modifiers public static final
+    returns I
+    value 128
+  member TYPE_TEXT_VARIATION_URI 34-or-before
+    modifiers public static final
+    returns I
+    value 16
+class android/text/NoCopySpan interface 34-or-before
+  modifiers public
+class android/text/SpanWatcher interface 34-or-before
+  modifiers public
+  implements Landroid/text/NoCopySpan;
+  member onSpanAdded(Landroid/text/Spannable;Ljava/lang/Object;II)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/text/Spannable;
+    param Ljava/lang/Object;
+    param I
+    param I
+  member onSpanChanged(Landroid/text/Spannable;Ljava/lang/Object;IIII)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/text/Spannable;
+    param Ljava/lang/Object;
+    param I
+    param I
+    param I
+    param I
+  member onSpanRemoved(Landroid/text/Spannable;Ljava/lang/Object;II)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/text/Spannable;
+    param Ljava/lang/Object;
+    param I
+    param I
+class android/text/Spannable interface 34-or-before
+  modifiers public
+  implements Landroid/text/Spanned;
+  member setSpan(Ljava/lang/Object;III)V 34-or-before
+    modifiers public
+    returns V
+    param Ljava/lang/Object;
+    param I
+    param I
+    param I
+class android/text/Spanned interface 34-or-before
+  modifiers public
+  implements Ljava/lang/CharSequence;
+  member SPAN_INCLUSIVE_INCLUSIVE 34-or-before
+    modifiers public static final
+    returns I
+    value 18
+class android/text/TextWatcher interface 34-or-before
+  modifiers public
+  implements Landroid/text/NoCopySpan;
+  member afterTextChanged(Landroid/text/Editable;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/text/Editable;
+  member beforeTextChanged(Ljava/lang/CharSequence;III)V 34-or-before
+    modifiers public
+    returns V
+    param Ljava/lang/CharSequence;
+    param I
+    param I
+    param I
+  member onTextChanged(Ljava/lang/CharSequence;III)V 34-or-before
+    modifiers public
+    returns V
+    param Ljava/lang/CharSequence;
+    param I
+    param I
+    param I
 class android/util/DisplayMetrics class 34-or-before
   modifiers public
 class android/util/TypedValue class 34-or-before
@@ -1440,11 +1726,61 @@ class android/util/TypedValue class 34-or-before
     param I
     param F
     param Landroid/util/DisplayMetrics;
+class android/view/ActionMode class 34-or-before
+  modifiers public abstract
+  member TYPE_FLOATING 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member finish()V 34-or-before
+    modifiers public abstract
+    returns V
+  member invalidate()V 34-or-before
+    modifiers public abstract
+    returns V
+class android/view/ActionMode$Callback interface 34-or-before
+  modifiers public static
+  member onActionItemClicked(Landroid/view/ActionMode;Landroid/view/MenuItem;)Z 34-or-before
+    modifiers public
+    returns Z
+    param Landroid/view/ActionMode;
+    param Landroid/view/MenuItem;
+  member onCreateActionMode(Landroid/view/ActionMode;Landroid/view/Menu;)Z 34-or-before
+    modifiers public
+    returns Z
+    param Landroid/view/ActionMode;
+    param Landroid/view/Menu;
+  member onDestroyActionMode(Landroid/view/ActionMode;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/view/ActionMode;
+  member onPrepareActionMode(Landroid/view/ActionMode;Landroid/view/Menu;)Z 34-or-before
+    modifiers public
+    returns Z
+    param Landroid/view/ActionMode;
+    param Landroid/view/Menu;
+class android/view/AttachedSurfaceControl interface 34-or-before
+  modifiers public
+  member buildReparentTransaction(Landroid/view/SurfaceControl;)Landroid/view/SurfaceControl$Transaction; 34-or-before
+    modifiers public
+    annotation @Nullable
+    returns Landroid/view/SurfaceControl$Transaction;
+    param Landroid/view/SurfaceControl;
+      annotation @NonNull
 class android/view/ContextThemeWrapper class 34-or-before
   modifiers public
   extends Landroid/content/ContextWrapper;
+class android/view/Display class 34-or-before
+  modifiers public final
+  member getRefreshRate()F 34-or-before
+    modifiers public
+    returns F
 class android/view/HapticFeedbackConstants class 34-or-before
   modifiers public
+  member LONG_PRESS 34-or-before
+    modifiers public static final
+    returns I
+    value 0
   member VIRTUAL_KEY 34-or-before
     modifiers public static final
     returns I
@@ -1453,8 +1789,22 @@ class android/view/HapticFeedbackConstants class 34-or-before
     modifiers public static final
     returns I
     value 8
+class android/view/InputEvent class 34-or-before
+  modifiers public abstract
+  implements Landroid/os/Parcelable;
 class android/view/InputQueue$Callback interface 34-or-before
   modifiers public static
+class android/view/KeyEvent class 34-or-before
+  modifiers public
+  extends Landroid/view/InputEvent;
+  implements Landroid/os/Parcelable;
+  member ACTION_DOWN 34-or-before
+    modifiers public static final
+    returns I
+    value 0
+  member getAction()I 34-or-before
+    modifiers public final
+    returns I
 class android/view/KeyEvent$Callback interface 34-or-before
   modifiers public static
 class android/view/LayoutInflater$Factory interface 34-or-before
@@ -1462,6 +1812,117 @@ class android/view/LayoutInflater$Factory interface 34-or-before
 class android/view/LayoutInflater$Factory2 interface 34-or-before
   modifiers public static
   implements Landroid/view/LayoutInflater$Factory;
+class android/view/Menu interface 34-or-before
+  modifiers public
+  member add(IIII)Landroid/view/MenuItem; 34-or-before
+    modifiers public
+    returns Landroid/view/MenuItem;
+    param I
+    param I
+    param I
+    param I
+      annotation @StringRes
+  member clear()V 34-or-before
+    modifiers public
+    returns V
+class android/view/MenuItem interface 34-or-before
+  modifiers public
+  member getItemId()I 34-or-before
+    modifiers public
+    returns I
+class android/view/Surface class 34-or-before
+  modifiers public
+  implements Landroid/os/Parcelable;
+  member <init>(Landroid/view/SurfaceControl;)V 34-or-before
+    modifiers public
+    param Landroid/view/SurfaceControl;
+      annotation @NonNull
+  member release()V 34-or-before
+    modifiers public
+    returns V
+class android/view/SurfaceControl class 34-or-before
+  modifiers public final
+  implements Landroid/os/Parcelable;
+  member release()V 34-or-before
+    modifiers public
+    returns V
+class android/view/SurfaceControl$Builder class 34-or-before
+  modifiers public static
+  member <init>()V 34-or-before
+    modifiers public
+  member build()Landroid/view/SurfaceControl; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/view/SurfaceControl;
+  member setBufferSize(II)Landroid/view/SurfaceControl$Builder; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/view/SurfaceControl$Builder;
+    param I
+      annotation @IntRange(from=0)
+    param I
+      annotation @IntRange(from=0)
+  member setName(Ljava/lang/String;)Landroid/view/SurfaceControl$Builder; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/view/SurfaceControl$Builder;
+    param Ljava/lang/String;
+      annotation @NonNull
+  member setOpaque(Z)Landroid/view/SurfaceControl$Builder; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/view/SurfaceControl$Builder;
+    param Z
+class android/view/SurfaceControl$Transaction class 34-or-before
+  modifiers public static
+  implements Ljava/io/Closeable;
+  implements Landroid/os/Parcelable;
+  member <init>()V 34-or-before
+    modifiers public
+  member apply()V 34-or-before
+    modifiers public
+    returns V
+  member reparent(Landroid/view/SurfaceControl;Landroid/view/SurfaceControl;)Landroid/view/SurfaceControl$Transaction; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/view/SurfaceControl$Transaction;
+    param Landroid/view/SurfaceControl;
+      annotation @NonNull
+    param Landroid/view/SurfaceControl;
+      annotation @Nullable
+  member setBufferSize(Landroid/view/SurfaceControl;II)Landroid/view/SurfaceControl$Transaction; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/view/SurfaceControl$Transaction;
+    param Landroid/view/SurfaceControl;
+      annotation @NonNull
+    param I
+      annotation @IntRange(from=0)
+    param I
+      annotation @IntRange(from=0)
+  member setLayer(Landroid/view/SurfaceControl;I)Landroid/view/SurfaceControl$Transaction; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/view/SurfaceControl$Transaction;
+    param Landroid/view/SurfaceControl;
+      annotation @NonNull
+    param I
+      annotation @IntRange(from=java.lang.Integer.MIN_VALUE, to=java.lang.Integer.MAX_VALUE)
+  member setPosition(Landroid/view/SurfaceControl;FF)Landroid/view/SurfaceControl$Transaction; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/view/SurfaceControl$Transaction;
+    param Landroid/view/SurfaceControl;
+      annotation @NonNull
+    param F
+    param F
+  member setVisibility(Landroid/view/SurfaceControl;Z)Landroid/view/SurfaceControl$Transaction; 34-or-before
+    modifiers public
+    annotation @NonNull
+    returns Landroid/view/SurfaceControl$Transaction;
+    param Landroid/view/SurfaceControl;
+      annotation @NonNull
+    param Z
 class android/view/SurfaceHolder$Callback interface 34-or-before
   modifiers public static
 class android/view/SurfaceHolder$Callback2 interface 34-or-before
@@ -1472,6 +1933,19 @@ class android/view/View class 34-or-before
   implements Landroid/view/accessibility/AccessibilityEventSource;
   implements Landroid/graphics/drawable/Drawable$Callback;
   implements Landroid/view/KeyEvent$Callback;
+  member <init>(Landroid/content/Context;)V 34-or-before
+    modifiers public
+    param Landroid/content/Context;
+  member IMPORTANT_FOR_AUTOFILL_NO 34-or-before
+    modifiers public static final
+    returns I
+    value 2
+  member getLayoutParams()Landroid/view/ViewGroup$LayoutParams; 34-or-before
+    modifiers public
+    returns Landroid/view/ViewGroup$LayoutParams;
+  member getParent()Landroid/view/ViewParent; 34-or-before
+    modifiers public final
+    returns Landroid/view/ViewParent;
   member getRootWindowInsets()Landroid/view/WindowInsets; 34-or-before
     modifiers public
     returns Landroid/view/WindowInsets;
@@ -1483,13 +1957,62 @@ class android/view/View class 34-or-before
     modifiers public
     returns Z
     param I
+  member post(Ljava/lang/Runnable;)Z 34-or-before
+    modifiers public
+    returns Z
+    param Ljava/lang/Runnable;
+  member postDelayed(Ljava/lang/Runnable;J)Z 34-or-before
+    modifiers public
+    returns Z
+    param Ljava/lang/Runnable;
+    param J
   member requestApplyInsets()V 34-or-before
     modifiers public
     returns V
+  member requestFocus()Z 34-or-before
+    modifiers public final
+    returns Z
+  member requestUnbufferedDispatch(I)V 34-or-before
+    modifiers public final
+    returns V
+    param I
+  member setContentDescription(Ljava/lang/CharSequence;)V 34-or-before
+    modifiers public
+    returns V
+    param Ljava/lang/CharSequence;
+  member setImportantForAutofill(I)V 34-or-before
+    modifiers public
+    returns V
+    param I
+  member setKeepScreenOn(Z)V 34-or-before
+    modifiers public
+    returns V
+    param Z
+  member setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/view/ViewGroup$LayoutParams;
   member setOnApplyWindowInsetsListener(Landroid/view/View$OnApplyWindowInsetsListener;)V 34-or-before
     modifiers public
     returns V
     param Landroid/view/View$OnApplyWindowInsetsListener;
+  member setSaveEnabled(Z)V 34-or-before
+    modifiers public
+    returns V
+    param Z
+  member setX(F)V 34-or-before
+    modifiers public
+    returns V
+    param F
+  member setY(F)V 34-or-before
+    modifiers public
+    returns V
+    param F
+  member startActionMode(Landroid/view/ActionMode$Callback;I)Landroid/view/ActionMode; 34-or-before
+    modifiers public
+    returns Landroid/view/ActionMode;
+    param Landroid/view/ActionMode$Callback;
+    param I
 class android/view/View$OnApplyWindowInsetsListener interface 34-or-before
   modifiers public static
   member onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets; 34-or-before
@@ -1502,6 +2025,40 @@ class android/view/View$OnApplyWindowInsetsListener interface 34-or-before
       annotation @NonNull
 class android/view/View$OnCreateContextMenuListener interface 34-or-before
   modifiers public static
+class android/view/ViewConfiguration class 34-or-before
+  modifiers public
+  member getLongPressTimeout()I 34-or-before
+    modifiers public static
+    returns I
+class android/view/ViewGroup class 34-or-before
+  modifiers public abstract
+  extends Landroid/view/View;
+  implements Landroid/view/ViewManager;
+  implements Landroid/view/ViewParent;
+  member removeView(Landroid/view/View;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/view/View;
+class android/view/ViewGroup$LayoutParams class 34-or-before
+  modifiers public static
+  member <init>(II)V 34-or-before
+    modifiers public
+    param I
+    param I
+  member MATCH_PARENT 34-or-before
+    modifiers public static final
+    returns I
+    value -1
+  member height 34-or-before
+    modifiers public
+    returns I
+  member width 34-or-before
+    modifiers public
+    returns I
+class android/view/ViewManager interface 34-or-before
+  modifiers public
+class android/view/ViewParent interface 34-or-before
+  modifiers public
 class android/view/ViewTreeObserver$OnGlobalLayoutListener interface 34-or-before
   modifiers public static
 class android/view/ViewTreeObserver$OnPreDrawListener interface 34-or-before
@@ -1516,6 +2073,10 @@ class android/view/Window class 34-or-before
     modifiers public
     annotation @Nullable
     returns Landroid/view/WindowInsetsController;
+  member getRootSurfaceControl()Landroid/view/AttachedSurfaceControl; 34-or-before
+    modifiers public
+    annotation @Nullable
+    returns Landroid/view/AttachedSurfaceControl;
 class android/view/Window$Callback interface 34-or-before
   modifiers public static
 class android/view/WindowInsets class 34-or-before
@@ -1525,9 +2086,16 @@ class android/view/WindowInsets class 34-or-before
     annotation @NonNull
     returns Landroid/graphics/Insets;
     param I
+  member isVisible(I)Z 34-or-before
+    modifiers public
+    returns Z
+    param I
 class android/view/WindowInsets$Type class 34-or-before
   modifiers public static final
   member displayCutout()I 34-or-before
+    modifiers public static
+    returns I
+  member ime()I 34-or-before
     modifiers public static
     returns I
   member navigationBars()I 34-or-before
@@ -1549,12 +2117,79 @@ class android/view/WindowInsetsController interface 34-or-before
     modifiers public static final
     returns I
     value 8
+  member hide(I)V 34-or-before
+    modifiers public
+    returns V
+    param I
   member setSystemBarsAppearance(II)V 34-or-before
     modifiers public
     returns V
     param I
     param I
+  member show(I)V 34-or-before
+    modifiers public
+    returns V
+    param I
 class android/view/accessibility/AccessibilityEventSource interface 34-or-before
+  modifiers public
+class android/view/inputmethod/BaseInputConnection class 34-or-before
+  modifiers public
+  implements Landroid/view/inputmethod/InputConnection;
+  member getComposingSpanEnd(Landroid/text/Spannable;)I 34-or-before
+    modifiers public static
+    returns I
+    param Landroid/text/Spannable;
+      annotation @NonNull
+  member getComposingSpanStart(Landroid/text/Spannable;)I 34-or-before
+    modifiers public static
+    returns I
+    param Landroid/text/Spannable;
+      annotation @NonNull
+class android/view/inputmethod/EditorInfo class 34-or-before
+  modifiers public
+  implements Landroid/text/InputType;
+  implements Landroid/os/Parcelable;
+  member IME_ACTION_DONE 34-or-before
+    modifiers public static final
+    returns I
+    value 6
+  member IME_ACTION_GO 34-or-before
+    modifiers public static final
+    returns I
+    value 2
+  member IME_ACTION_NEXT 34-or-before
+    modifiers public static final
+    returns I
+    value 5
+  member IME_ACTION_NONE 34-or-before
+    modifiers public static final
+    returns I
+    value 1
+  member IME_ACTION_PREVIOUS 34-or-before
+    modifiers public static final
+    returns I
+    value 7
+  member IME_ACTION_SEARCH 34-or-before
+    modifiers public static final
+    returns I
+    value 3
+  member IME_ACTION_SEND 34-or-before
+    modifiers public static final
+    returns I
+    value 4
+  member IME_FLAG_NO_EXTRACT_UI 34-or-before
+    modifiers public static final
+    returns I
+    value 268435456
+  member IME_FLAG_NO_FULLSCREEN 34-or-before
+    modifiers public static final
+    returns I
+    value 33554432
+  member IME_FLAG_NO_PERSONALIZED_LEARNING 34-or-before
+    modifiers public static final
+    returns I
+    value 16777216
+class android/view/inputmethod/InputConnection interface 34-or-before
   modifiers public
 class android/widget/EditText class 34-or-before
   modifiers public
@@ -1565,17 +2200,48 @@ class android/widget/EditText class 34-or-before
   member selectAll()V 34-or-before
     modifiers public
     returns V
+  member setSelection(II)V 34-or-before
+    modifiers public
+    returns V
+    param I
+    param I
 class android/widget/TextView class 34-or-before
   modifiers public
   extends Landroid/view/View;
   implements Landroid/view/ViewTreeObserver$OnPreDrawListener;
+  member addTextChangedListener(Landroid/text/TextWatcher;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/text/TextWatcher;
+  member getSelectionEnd()I 34-or-before
+    modifiers public
+    returns I
+  member getSelectionStart()I 34-or-before
+    modifiers public
+    returns I
   member getText()Ljava/lang/CharSequence; 34-or-before
     modifiers public
     returns Ljava/lang/CharSequence;
+  member onTextContextMenuItem(I)Z 34-or-before
+    modifiers public
+    returns Z
+    param I
   member setHint(Ljava/lang/CharSequence;)V 34-or-before
     modifiers public final
     returns V
     param Ljava/lang/CharSequence;
+  member setImeOptions(I)V 34-or-before
+    modifiers public
+    returns V
+    param I
+  member setInputType(I)V 34-or-before
+    modifiers public
+    returns V
+    param I
+  member setOnEditorActionListener(Landroid/widget/TextView$OnEditorActionListener;)V 34-or-before
+    modifiers public
+    returns V
+    param Landroid/widget/TextView$OnEditorActionListener;
   member setSingleLine()V 34-or-before
     modifiers public
     returns V
@@ -1583,6 +2249,14 @@ class android/widget/TextView class 34-or-before
     modifiers public final
     returns V
     param Ljava/lang/CharSequence;
+class android/widget/TextView$OnEditorActionListener interface 34-or-before
+  modifiers public static
+  member onEditorAction(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z 34-or-before
+    modifiers public
+    returns Z
+    param Landroid/widget/TextView;
+    param I
+    param Landroid/view/KeyEvent;
 class android/window/BackEvent class 34-or-before
   modifiers public final
   member EDGE_LEFT 34-or-before

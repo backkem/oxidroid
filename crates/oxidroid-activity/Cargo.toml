@@ -7,5 +7,9 @@ rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
 
+[features]
+# When a frame must be ready, and when it is then shown (`Timeline`): for an app whose least level is 33 or above.
+timelines = []
+
 [lints]
 workspace = true

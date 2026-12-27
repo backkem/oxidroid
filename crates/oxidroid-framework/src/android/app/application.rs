@@ -269,7 +269,7 @@ pub unsafe extern "C" fn Java_rust_android_app_Application_00024Rust_attachBaseC
         let this = oxidroid_jni::native::this::<ApplicationRust>(&this);
         let base = oxidroid_jni::native::arg::<Context>(&base);
         oxidroid_jni::native::call(env, |env| match oxidroid_jni::handle::state(env, this)? {
-            Some(s) => s.attach_base_context(env, this, base),
+            Some(its) => its.attach_base_context(env, this, base),
             None => this.super_attach_base_context(env, base),
         })
     }
@@ -289,7 +289,7 @@ pub unsafe extern "C" fn Java_rust_android_app_Application_00024Rust_onCreate(
         let this = oxidroid_jni::native::this::<ApplicationRust>(&this);
         oxidroid_jni::native::call(env, |env| {
             match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_create(env, this)?,
+                Some(its) => its.on_create(env, this)?,
                 None => this.super_on_create(env)?,
             };
             Ok(())
@@ -312,7 +312,7 @@ pub unsafe extern "C" fn Java_rust_android_app_Application_00024Rust_onTrimMemor
         let this = oxidroid_jni::native::this::<ApplicationRust>(&this);
         oxidroid_jni::native::call(env, |env| {
             match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_trim_memory(env, this, level)?,
+                Some(its) => its.on_trim_memory(env, this, level)?,
                 None => this.super_on_trim_memory(env, level)?,
             };
             Ok(())

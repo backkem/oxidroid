@@ -158,7 +158,7 @@ pub unsafe extern "C" fn Java_rust_android_view_View_00024OnApplyWindowInsetsLis
         let v = oxidroid_jni::native::arg::<View>(&v);
         let insets = oxidroid_jni::native::arg::<WindowInsets>(&insets);
         oxidroid_jni::native::object(env, |env| match oxidroid_jni::handle::state(env, this)? {
-            Some(s) => s.on_apply_window_insets(env, this, v, insets).map(Some),
+            Some(its) => its.on_apply_window_insets(env, this, v, insets).map(Some),
             None => Err(Error::Closed(
                 "rust.android.view.View$OnApplyWindowInsetsListener$Rust.onApplyWindowInsets",
             )),

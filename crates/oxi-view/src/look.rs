@@ -19,7 +19,7 @@ use crate::Device;
 /// its own takes [`Plain`]; one that has says its theme, whether that is light, and what scrolls.
 ///
 /// ```
-/// use oxidroid_xilem::{Device, Look, Wheel};
+/// use oxi_view::{Device, Look, Wheel};
 ///
 /// struct Ours;
 ///
@@ -48,7 +48,7 @@ pub trait Look: 'static {
     /// The theme on `device`: by day or by night, with the letters as large as its user has them.
     fn theme(device: &Device) -> Self::Theme;
 
-    /// Whether the ground is light: Android then writes on its bars in dark.
+    /// Whether the ground is light, so that what a system writes over it is to be dark.
     fn light(theme: &Self::Theme) -> bool;
 
     /// What Masonry's widgets have where a view says nothing.
@@ -61,9 +61,9 @@ pub trait Look: 'static {
         action.is::<ButtonPress>()
     }
 
-    /// The one thing the host shows by itself: a card over the app, `top` below the window's edge, that the app ended
-    /// badly last time. `line` says it, in a sentence; `share` sends the whole of it, `close` takes the card away.
-    /// An app that wants none of it says so (`App::TELLS_ENDING`).
+    /// The one thing a host shows by itself: a card over the app, `top` below the window's edge, that the app ended
+    /// badly last time (`Ui::tell_ended`). `line` says it, in a sentence; `share` sends the whole of it, `close` takes the
+    /// card away.
     fn ended<S: 'static>(
         line: &str,
         top: f64,

@@ -47,6 +47,14 @@ impl Intent {
     pub const FLAG_ACTIVITY_NEW_TASK: i32 = 268435456;
     /// `public static final int FLAG_ACTIVITY_CLEAR_TASK = 32768`.
     pub const FLAG_ACTIVITY_CLEAR_TASK: i32 = 32768;
+    /// `public static final int FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY = 1048576`.
+    pub const FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY: i32 = 1048576;
+    /// `public static final String ACTION_OPEN_DOCUMENT = "android.intent.action.OPEN_DOCUMENT"`.
+    pub const ACTION_OPEN_DOCUMENT: &'static str = "android.intent.action.OPEN_DOCUMENT";
+    /// `public static final String CATEGORY_OPENABLE = "android.intent.category.OPENABLE"`.
+    pub const CATEGORY_OPENABLE: &'static str = "android.intent.category.OPENABLE";
+    /// `public static final String EXTRA_STREAM = "android.intent.extra.STREAM"`.
+    pub const EXTRA_STREAM: &'static str = "android.intent.extra.STREAM";
     /// `public static final String ACTION_SEND = "android.intent.action.SEND"`.
     pub const ACTION_SEND: &'static str = "android.intent.action.SEND";
     /// `public static final String EXTRA_TEXT = "android.intent.extra.TEXT"`.
@@ -187,6 +195,28 @@ impl Intent {
     pub fn new<'l>(env: &mut Env<'l>) -> Result<Local<'l, Intent>, Error<'l>> {
         static M: Constructor = Constructor::new();
         env.new_object::<Intent, _>(&M, ())
+    }
+
+    /// `public int getFlags()`.
+    pub fn get_flags<'l>(&self, env: &mut Env<'l>) -> Result<i32, Error<'l>> {
+        static M: Method = Method::new("getFlags");
+        env.call::<Intent, _, _>(self, &M, ())
+    }
+
+    /// `public @Nullable android.net.Uri getData()`: what it is about, or null.
+    pub fn get_data<'l>(&self, env: &mut Env<'l>) -> Result<Option<Local<'l, Uri>>, Error<'l>> {
+        static M: Method = Method::new("getData");
+        env.call::<Intent, _, _>(self, &M, ())
+    }
+
+    /// `public @NonNull android.content.Intent addCategory(String category)`.
+    pub fn add_category<'l>(
+        &self,
+        env: &mut Env<'l>,
+        category: Option<&JString>,
+    ) -> Result<Local<'l, Intent>, Error<'l>> {
+        static M: Method = Method::new("addCategory");
+        env.call::<Intent, _, _>(self, &M, (category,))
     }
 
     /// `public @NonNull android.content.Intent setType(@Nullable String type)`.

@@ -4,7 +4,9 @@ use core::ops::Deref;
 
 use oxidroid_jni::{Class, ClassCell, Env, Error, Is, Local, Method};
 
+use crate::android::text::TextWatcher;
 use crate::android::view::View;
+use crate::android::widget::TextViewOnEditorActionListener;
 use crate::java::lang::CharSequence;
 
 /// `public class android.widget.TextView`: text in a window; here what an `EditText` is.
@@ -69,5 +71,66 @@ impl TextView {
     pub fn set_single_line<'l>(&self, env: &mut Env<'l>) -> Result<(), Error<'l>> {
         static M: Method = Method::new("setSingleLine");
         env.call::<TextView, _, _>(self, &M, ())
+    }
+
+    /// `public void setInputType(int type)`: what is written in it (`android.text.InputType`), by
+    /// which a keyboard chooses its keys and what it does by itself.
+    pub fn set_input_type<'l>(&self, env: &mut Env<'l>, type_: i32) -> Result<(), Error<'l>> {
+        static M: Method = Method::new("setInputType");
+        env.call::<TextView, _, _>(self, &M, (type_,))
+    }
+
+    /// `public void setImeOptions(int imeOptions)`: what the keyboard's Enter is, and how it shows
+    /// itself (`android.view.inputmethod.EditorInfo`).
+    pub fn set_ime_options<'l>(
+        &self,
+        env: &mut Env<'l>,
+        ime_options: i32,
+    ) -> Result<(), Error<'l>> {
+        static M: Method = Method::new("setImeOptions");
+        env.call::<TextView, _, _>(self, &M, (ime_options,))
+    }
+
+    /// `public void setOnEditorActionListener(android.widget.TextView.OnEditorActionListener l)`.
+    pub fn set_on_editor_action_listener<'l>(
+        &self,
+        env: &mut Env<'l>,
+        l: Option<&TextViewOnEditorActionListener>,
+    ) -> Result<(), Error<'l>> {
+        static M: Method = Method::new("setOnEditorActionListener");
+        env.call::<TextView, _, _>(self, &M, (l,))
+    }
+
+    /// `public void addTextChangedListener(android.text.TextWatcher watcher)`.
+    pub fn add_text_changed_listener<'l>(
+        &self,
+        env: &mut Env<'l>,
+        watcher: Option<&TextWatcher>,
+    ) -> Result<(), Error<'l>> {
+        static M: Method = Method::new("addTextChangedListener");
+        env.call::<TextView, _, _>(self, &M, (watcher,))
+    }
+
+    /// `public int getSelectionStart()`.
+    pub fn get_selection_start<'l>(&self, env: &mut Env<'l>) -> Result<i32, Error<'l>> {
+        static M: Method = Method::new("getSelectionStart");
+        env.call::<TextView, _, _>(self, &M, ())
+    }
+
+    /// `public int getSelectionEnd()`.
+    pub fn get_selection_end<'l>(&self, env: &mut Env<'l>) -> Result<i32, Error<'l>> {
+        static M: Method = Method::new("getSelectionEnd");
+        env.call::<TextView, _, _>(self, &M, ())
+    }
+
+    /// `public boolean onTextContextMenuItem(int id)`: does what an item of Android's own menu for
+    /// text does, by the item's id (`android.R.id.cut`, `copy`, `pasteAsPlainText`, `selectAll`).
+    pub fn on_text_context_menu_item<'l>(
+        &self,
+        env: &mut Env<'l>,
+        id: i32,
+    ) -> Result<bool, Error<'l>> {
+        static M: Method = Method::new("onTextContextMenuItem");
+        env.call::<TextView, _, _>(self, &M, (id,))
     }
 }

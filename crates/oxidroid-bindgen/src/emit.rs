@@ -43,7 +43,7 @@ const RUNTIME_NAMES: [&str; 19] = [
 ];
 
 /// Paths a file may use beside `oxidroid_jni`'s own names, imported as used: `(group, path, name)`.
-const OTHER_NAMES: [(u8, &str, &str); 11] = [
+const OTHER_NAMES: [(u8, &str, &str); 12] = [
     (0, "core::marker", "PhantomData"),
     (0, "core::ops", "Deref"),
     (0, "std::sync", "Arc"),
@@ -51,6 +51,7 @@ const OTHER_NAMES: [(u8, &str, &str); 11] = [
     (1, "oxidroid_jni::handle", "Forwarder"),
     (1, "oxidroid_jni::handle", "Forwarding"),
     (1, "oxidroid_jni::raw", "JNIEnv"),
+    (1, "oxidroid_jni::raw", "jboolean"),
     (1, "oxidroid_jni::raw", "jint"),
     (1, "oxidroid_jni::raw", "jlong"),
     (1, "oxidroid_jni::raw", "jobject"),
@@ -335,6 +336,14 @@ impl<'a> Gen<'a> {
             None | Some(Type::Base(Base::Void)) => return Ok("()".into()),
             Some(t) => t,
         };
+        // Rule 25 makes an array for a call. One that is answered has no type in oxidroid_jni to read it by.
+        if ty.element().1 > 0 && !is_byte_array(ty) {
+            return Err(format!(
+                "`{}` answers `{}`, and an array but of bytes can only be given",
+                m.name,
+                ty.java()
+            ));
+        }
         let t = self.rust_type(ty, tvars)?;
         if primitive(ty).is_some() {
             Ok(t)
@@ -1323,6 +1332,7 @@ impl<'a> Gen<'a> {
             ));
             return Ok(s);
         }
+
         let ret = self.ret_type(m, &b.tvars)?;
         s.push_str(&format!(
             "    pub fn {}{generics}({this}env: &mut Env<'l>{params}) -> Result<{ret}, Error<'l>> {{\n        \
@@ -1802,7 +1812,7 @@ impl<'a> Gen<'a> {
             let body = if o.m.annotated("CallSuper") {
                 format!(
                     "oxidroid_jni::native::call(env, |env| {{\n            match oxidroid_jni::handle::state(env, \
-                     this)? {{\n                Some(s) => s.{r}(env, this{args})?,\n                \
+                     this)? {{\n                Some(its) => its.{r}(env, this{args})?,\n                \
                      None => this.super_{r}(env{args})?,\n            }};\n            Ok(())\n        \
                      }})",
                     r = o.rust
@@ -1810,7 +1820,7 @@ impl<'a> Gen<'a> {
             } else {
                 format!(
                     "oxidroid_jni::native::{entry_fn}(env, |env| match oxidroid_jni::handle::state(env, this)? {{\n            \
-                     Some(s) => s.{r}(env, this{args}){some},\n            None => {none},\n        }})",
+                     Some(its) => its.{r}(env, this{args}){some},\n            None => {none},\n        }})",
                     r = o.rust
                 )
             };
@@ -2253,7 +2263,7 @@ impl<'a> Gen<'a> {
                  jobject, {p}: jobject) {{\n{}    unsafe {{\n        let this = \
                  oxidroid_jni::native::this::<{fwd}>(&this);\n        let {p} = \
                  oxidroid_jni::native::arg::<{e}>(&{p});\n        oxidroid_jni::native::callback(env, \"{iface}.{j}\", |env| match \
-                 oxidroid_jni::handle::state(env, this)? {{\n            Some(s) => s.{r}(env, this, {p}),\n            \
+                 oxidroid_jni::handle::state(env, this)? {{\n            Some(its) => its.{r}(env, this, {p}),\n            \
                  None => {none},\n        }})\n    }}\n}}\n",
                 mangle(&fbinary),
                 mangle(&m.m.name),
@@ -2342,7 +2352,8 @@ impl<'a> Gen<'a> {
 
     /// The forwarder of an interface with no type variables (rule 16): its state is Rust's
     /// implementation itself, what Java passes is of the declared classes or primitive (rule 29),
-    /// and a method may return an object (its native is `oxidroid_jni::native::object`). A default method the
+    /// and a method may return an object (its native is `oxidroid_jni::native::object`) or a primitive
+    /// (`oxidroid_jni::native::call`). A default method the
     /// list names is Rust's to give as any other; one it does not name stays the interface's own.
     fn plain_interface_forwarder(
         &self,
@@ -2365,6 +2376,8 @@ impl<'a> Gen<'a> {
             prims: Vec<Option<&'static str>>,
             ret: String,
             object: bool,
+            /// The JNI type of a primitive result.
+            gives: Option<&'static str>,
             non_null: bool,
         }
         let mut ms = Vec::new();
@@ -2390,9 +2403,11 @@ impl<'a> Gen<'a> {
             let ret = self.ret_type(m, &[])?;
             let object = ret.starts_with("Option<Local") || ret.starts_with("Local<");
             let non_null = ret.starts_with("Local<");
-            if !object && ret != "()" {
-                return Err(format!("`{}`: a primitive result, not yet", m.name));
-            }
+            let gives = m
+                .returns
+                .as_ref()
+                .filter(|ty| primitive(ty).is_some())
+                .map(jni_type);
             ms.push(M {
                 m,
                 b: Bind {
@@ -2416,6 +2431,7 @@ impl<'a> Gen<'a> {
                 prims,
                 ret,
                 object,
+                gives,
                 non_null,
             });
         }
@@ -2595,7 +2611,7 @@ impl<'a> Gen<'a> {
                 .iter()
                 .zip(&m.prims)
                 .map(|((n, _), p)| match p {
-                    Some("bool") => format!(", {n}: oxidroid_jni::raw::jboolean"),
+                    Some("bool") => format!(", {n}: jboolean"),
                     Some(t) => format!(", {n}: {t}"),
                     None => format!(", {n}: jobject"),
                 })
@@ -2616,12 +2632,17 @@ impl<'a> Gen<'a> {
             // Rule 33: a `void` callback says its failure and returns; one with a result throws.
             let (ret, body) = if m.object {
                 (
-                    " -> jobject",
+                    " -> jobject".to_string(),
                     "oxidroid_jni::native::object(env, ".to_string(),
+                )
+            } else if let Some(gives) = m.gives {
+                (
+                    format!(" -> {gives}"),
+                    "oxidroid_jni::native::call(env, ".to_string(),
                 )
             } else {
                 (
-                    "",
+                    String::new(),
                     format!(
                         "oxidroid_jni::native::callback(env, \"{}.{}\", ",
                         entry.name, m.m.name
@@ -2632,7 +2653,7 @@ impl<'a> Gen<'a> {
                 "#[unsafe(no_mangle)]\npub unsafe extern \"C\" fn Java_{}_{}(env: *mut JNIEnv, this: \
                  jobject{}){ret} {{\n{}    unsafe {{\n        let this = \
                  oxidroid_jni::native::this::<{fwd}>(&this);\n{}        {body}|env| match \
-                 oxidroid_jni::handle::state(env, this)? {{\n            Some(s) => s.{r}(env, this{}){some},\n            \
+                 oxidroid_jni::handle::state(env, this)? {{\n            Some(its) => its.{r}(env, this{}){some},\n            \
                  None => Err(Error::Closed(\"{fdotted}.{j}\")),\n        }})\n    }}\n}}\n",
                 mangle(&fbinary),
                 mangle(&m.m.name),
@@ -3167,6 +3188,9 @@ class a/b/Base class 1
     returns V
 class a/b/Ear interface 1
   modifiers public
+  member agrees()Z 1
+    modifiers public abstract
+    returns Z
   member heard(I)V 1
     modifiers public abstract
     returns V
@@ -3185,6 +3209,7 @@ class a.b.Ear
   about : what hears.
   member heard(int n)
   member name()
+  member agrees()
   implement
 
 class a.b.Base
@@ -3214,12 +3239,38 @@ class a.b.Base
             native("name").contains("oxidroid_jni::native::object(env, |env|"),
             "{ear}"
         );
+        let agrees = native("agrees");
+        assert!(agrees.contains(") -> jboolean {"), "{agrees}");
+        assert!(
+            agrees.contains("oxidroid_jni::native::call(env, |env|"),
+            "{agrees}"
+        );
         let base = &f["a/b/base.rs"];
         assert!(!base.contains("native::callback"), "{base}");
         assert!(
             base.contains("oxidroid_jni::native::call(env, |env|"),
             "{base}"
         );
+    }
+
+    /// An array of objects that is answered is refused, not bound as if it were one of them.
+    #[test]
+    fn an_array_of_objects_is_not_answered() {
+        let model = "oxidroid-bindgen model 2
+licence 00 a/NOTICE a test's
+class a/b/Box class 1
+  modifiers public
+  member all()[La/b/Box; 1
+    modifiers public
+    returns [La/b/Box;
+class java/lang/Object class 1
+  modifiers public
+";
+        let list = "min-sdk 24\n\nclass a.b.Box\n  note : a box.\n  member all()\n";
+        let m = crate::form::read(model).unwrap();
+        let refused = Gen::new(&m, &List::parse(list).unwrap()).and_then(|g| g.files().map(drop));
+        let why = refused.unwrap_err();
+        assert!(why.contains("`all` answers `a.b.Box[]`"), "{why}");
     }
 
     /// Rule 34: `byte[]` is oxidroid_jni's `ByteArray`, given and returned as an object, and an overload

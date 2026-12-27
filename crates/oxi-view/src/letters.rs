@@ -1,4 +1,4 @@
-//! How large the user has the phone's letters.
+//! How large the user has the device's letters.
 
 /// How large the user has the letters. That is no one number: since Android 14 a phone that has small letters
 /// twice as large has large ones, which can be read already, only a little larger.

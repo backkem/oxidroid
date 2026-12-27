@@ -84,7 +84,7 @@ impl Input {
     pub fn touch(&self) -> Option<Touch> {
         let Input::Touch {
             phase,
-            pointers,
+            pointer,
             x,
             y,
             ..
@@ -95,7 +95,7 @@ impl Input {
         let (x, y) = (f64::from(x), f64::from(y));
         match phase {
             Phase::Down => Some(Touch::Down(x, y)),
-            Phase::Move if pointers >= 1 => Some(Touch::Move(x, y)),
+            Phase::Move if pointer == 0 => Some(Touch::Move(x, y)),
             Phase::Up => Some(Touch::Up(x, y)),
             Phase::Cancel => Some(Touch::Cancel),
             _ => None,

@@ -47,4 +47,17 @@ impl WindowInsetsController {
         static M: Method = Method::new("setSystemBarsAppearance");
         env.call::<WindowInsetsController, _, _>(self, &M, (appearance, mask))
     }
+
+    /// `void show(int types)`: with `WindowInsets.Type.ime()` the keyboard comes, for the view that
+    /// has the focus.
+    pub fn show<'l>(&self, env: &mut Env<'l>, types: i32) -> Result<(), Error<'l>> {
+        static M: Method = Method::new("show");
+        env.call::<WindowInsetsController, _, _>(self, &M, (types,))
+    }
+
+    /// `void hide(int types)`.
+    pub fn hide<'l>(&self, env: &mut Env<'l>, types: i32) -> Result<(), Error<'l>> {
+        static M: Method = Method::new("hide");
+        env.call::<WindowInsetsController, _, _>(self, &M, (types,))
+    }
 }

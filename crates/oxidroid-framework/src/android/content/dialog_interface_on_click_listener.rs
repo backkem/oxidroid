@@ -151,7 +151,7 @@ pub unsafe extern "C" fn Java_rust_android_content_DialogInterface_00024OnClickL
             env,
             "android.content.DialogInterface.OnClickListener.onClick",
             |env| match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_click(env, this, dialog, which),
+                Some(its) => its.on_click(env, this, dialog, which),
                 None => Err(Error::Closed(
                     "rust.android.content.DialogInterface$OnClickListener$Rust.onClick",
                 )),

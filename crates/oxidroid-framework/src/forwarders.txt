@@ -6,6 +6,9 @@ implement android/window/OnBackAnimationCallback
   public onBackProgressed(Landroid/window/BackEvent;)V
   public onBackCancelled()V
   public onBackInvoked()V
+extend android/app/NativeActivity by-name
+  protected onNewIntent(Landroid/content/Intent;)V
+  protected onActivityResult(IILandroid/content/Intent;)V
 extend android/app/Application by-name
   protected attachBaseContext(Landroid/content/Context;)V
   public onCreate()V
@@ -13,10 +16,25 @@ extend android/app/Application by-name
 implement android/os/OutcomeReceiver
   public onResult(Ljava/lang/Object;)V
   public onError(Ljava/lang/Throwable;)V
+implement android/view/ActionMode$Callback
+  public onCreateActionMode(Landroid/view/ActionMode;Landroid/view/Menu;)Z
+  public onPrepareActionMode(Landroid/view/ActionMode;Landroid/view/Menu;)Z
+  public onActionItemClicked(Landroid/view/ActionMode;Landroid/view/MenuItem;)Z
+  public onDestroyActionMode(Landroid/view/ActionMode;)V
 implement android/view/View$OnApplyWindowInsetsListener
   public onApplyWindowInsets(Landroid/view/View;Landroid/view/WindowInsets;)Landroid/view/WindowInsets;
 implement android/content/DialogInterface$OnClickListener
   public onClick(Landroid/content/DialogInterface;I)V
+implement android/widget/TextView$OnEditorActionListener
+  public onEditorAction(Landroid/widget/TextView;ILandroid/view/KeyEvent;)Z
+implement android/text/TextWatcher
+  public beforeTextChanged(Ljava/lang/CharSequence;III)V
+  public onTextChanged(Ljava/lang/CharSequence;III)V
+  public afterTextChanged(Landroid/text/Editable;)V
+implement android/text/SpanWatcher
+  public onSpanAdded(Landroid/text/Spannable;Ljava/lang/Object;II)V
+  public onSpanRemoved(Landroid/text/Spannable;Ljava/lang/Object;II)V
+  public onSpanChanged(Landroid/text/Spannable;Ljava/lang/Object;IIII)V
 extend android/app/Service by-name
   public onCreate()V
   public onStartCommand(Landroid/content/Intent;II)I

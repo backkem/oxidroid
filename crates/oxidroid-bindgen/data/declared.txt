@@ -72,6 +72,9 @@ file 5f87ccfabae6b6ce5acb4b0c3f29b87cb552bcfea51bf5784d2c2a0944b401b1 https://an
 file 70b0584393a6a34b7af9b8459caf6df157747fb466acdbb040334a678e79082c https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/content/ComponentName.java
   states Apache-2.0
   declares android/content/ComponentName
+file 18d04243d90bcb038ace2474c684d743b4dc0427111bf45c9b3b4aeb4d8a5740 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/content/ContentResolver.java
+  states Apache-2.0
+  declares android/content/ContentResolver
 file 5315aa78182e412c93d4131389b57e73b9a125500ec71ad94cd2d6cc206dea53 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/content/Context.java
   states Apache-2.0
   declares android/content/Context
@@ -113,12 +116,18 @@ file 58b545f6a16ebb7b0ab7970987daf635093da76b18d4577ec2d12e34e664f0b9 https://an
 file 05b5d1d736d95e667be599fc6898374998f580b6b43d145b31f14cbacd9758a6 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/content/res/Resources.java
   states Apache-2.0
   declares android/content/res/Resources
+file a5d480132aa62343be17a79f3f4022539ea919a83055c7b469ed90a5d166018f https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/database/Cursor.java
+  states Apache-2.0
+  declares android/database/Cursor
 file e97281921334984d35106f0ef8193fef230472ff2e3fee8f4f3f144f60009103 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/net/Uri.java
   states Apache-2.0
   declares android/net/Uri
 file 29eeb0dbba87ea8b00f3a7877d6b57154236daa3b5fea5a8ff001789451cdf12 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/os/BaseBundle.java
   states Apache-2.0
   declares android/os/BaseBundle
+file ca85b4d1a3351359f6c88a845dcc0f59a4277726eac2b21a7c1d6183486ef625 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/os/BatteryManager.java
+  states Apache-2.0
+  declares android/os/BatteryManager
 file f0cf456f598e441169bfa751e46cd96c208318b5632fba0d772b87465e2a2810 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/os/Binder.java
   states Apache-2.0
   declares android/os/Binder
@@ -146,28 +155,80 @@ file 1a73a2ab44559b69019748dd093b5ba769862eebe8e84813e5426e5e0c585b3c https://an
 file 712c8e0c259ff4890c6ab2f91252d3ce297a0cb8c4dd2c675987f73395ee8e44 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/text/ClipboardManager.java
   states Apache-2.0
   declares android/text/ClipboardManager
+file d8f808c269d9a853b10fa75fda444195f12177c3feb60632d90116dfd0b9873e https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/text/Editable.java
+  states Apache-2.0
+  declares android/text/Editable
+file e05bf5e6d69ed7d67f376575160eedd76173e550bd7174874c2dd4e11a5af72e https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/text/GetChars.java
+  states Apache-2.0
+  declares android/text/GetChars
+file e0be12c5054adffec18eddafb4157c509b008e6f12e7a44377fc57351431d86e https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/text/InputType.java
+  states Apache-2.0
+  declares android/text/InputType
+file a125176a9c400e150615dcbc74543bc18a62fd5ff1a019cda426771671031116 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/text/NoCopySpan.java
+  states Apache-2.0
+  declares android/text/NoCopySpan
+file e1313672060695493fae28c3d2f18ef777a254415dbcb8d5d65391ce6d916799 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/text/SpanWatcher.java
+  states Apache-2.0
+  declares android/text/SpanWatcher
+file 3400365aa23587ba42ddd5a1d34e4efb8f7cfe9b0ad756a2935be031608f9e02 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/text/Spannable.java
+  states Apache-2.0
+  declares android/text/Spannable
+file 7b4f9d5a7e1bb8ef0725f66ec4fbd5adac97090d8631445d79c324806a87da9c https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/text/Spanned.java
+  states Apache-2.0
+  declares android/text/Spanned
+file ce507e2aa3126d13beb8da6c57aebc77589407a3c187e8e4179ba7f75e41bb41 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/text/TextWatcher.java
+  states Apache-2.0
+  declares android/text/TextWatcher
 file 8f9907948d14f53e1ba000f9817761c6fd6f792d8e2e41c08cbacef737b33253 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/util/DisplayMetrics.java
   states Apache-2.0
   declares android/util/DisplayMetrics
 file ab9cf8694a884b3bf0f076415c8c33e9335473168063071f7ccc768c3133553a https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/util/TypedValue.java
   states Apache-2.0
   declares android/util/TypedValue
+file f53ce3f47a40eb45f7dd810812183e8a09163fad624ce205419ad54eafef202e https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/ActionMode.java
+  states Apache-2.0
+  declares android/view/ActionMode
+  declares android/view/ActionMode$Callback
+file 5c71489268c694b399a0f310eead8d1bc91f9c2d5ddf79baa58a93e0824838b9 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/AttachedSurfaceControl.java
+  states Apache-2.0
+  declares android/view/AttachedSurfaceControl
 file d43201dca67787b9082ea7844ab6a849d7e5b8f0138c458334924052f830b99a https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/ContextThemeWrapper.java
   states Apache-2.0
   declares android/view/ContextThemeWrapper
+file 7cf384749f65e4542a41928f5cde0aa2526e356e9f6ac447c754db495d18003f https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/Display.java
+  states Apache-2.0
+  declares android/view/Display
 file 72e0db47150567fe640cb7bc63bb95fcd88aeda542538c1336d20e0ead2d1c02 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/HapticFeedbackConstants.java
   states Apache-2.0
   declares android/view/HapticFeedbackConstants
+file af2322dd4d709bc790ef8cf1964cf3d11475548a0b7e230976b8a7e61f39ff73 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/InputEvent.java
+  states Apache-2.0
+  declares android/view/InputEvent
 file 6e7ebcef5d30e1d31beb9323f2f3439f6bd57b81f9bd73d58bcdc6380d367bf4 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/InputQueue.java
   states Apache-2.0
   declares android/view/InputQueue$Callback
 file 85fecd6d0e142c185c9899faa856154ec1c106b5b67e5f2b8ac33f3bd928d0ef https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/KeyEvent.java
   states Apache-2.0
+  declares android/view/KeyEvent
   declares android/view/KeyEvent$Callback
 file dc46c27025be5fce64fee113d73bb6af351611dd20211b3814441174529cdc0d https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/LayoutInflater.java
   states Apache-2.0
   declares android/view/LayoutInflater$Factory
   declares android/view/LayoutInflater$Factory2
+file 83cbc122592597b27b41f727dfc6506a5fa2ac712781f7a7a1751f80eed7f24e https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/Menu.java
+  states Apache-2.0
+  declares android/view/Menu
+file da22db831d07dd2a9e800923717e913c6f7a95e4ef57023be2fbabca811eebab https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/MenuItem.java
+  states Apache-2.0
+  declares android/view/MenuItem
+file 7466893f316fac94dd700578446c362dafe0f831a70e9afbde684628cc30f81b https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/Surface.java
+  states Apache-2.0
+  declares android/view/Surface
+file b5c55667de803c8c6938ca420f63adfa3c307dfff98975577bb223c39051a7c9 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/SurfaceControl.java
+  states Apache-2.0
+  declares android/view/SurfaceControl
+  declares android/view/SurfaceControl$Builder
+  declares android/view/SurfaceControl$Transaction
 file a6799cd4dd4a9cf758cc49a417b0349c9c03fa8b1b09f196da14c3331e0aaf3b https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/SurfaceHolder.java
   states Apache-2.0
   declares android/view/SurfaceHolder$Callback
@@ -177,6 +238,19 @@ file 2bff3312eec6c22b804bc5f1de3be228cf1e727b3f8f829f923558f8a6d1f91e https://an
   declares android/view/View
   declares android/view/View$OnApplyWindowInsetsListener
   declares android/view/View$OnCreateContextMenuListener
+file 5226affd2788ad548b23e3c48c7cb8a12733124c6ac933eac224d8bd1e9ce0dc https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/ViewConfiguration.java
+  states Apache-2.0
+  declares android/view/ViewConfiguration
+file 0a3b2dd8a0c42c511257ff7b6643936b94b4e91797f99aa4ea4195050c7bf5cf https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/ViewGroup.java
+  states Apache-2.0
+  declares android/view/ViewGroup
+  declares android/view/ViewGroup$LayoutParams
+file 8bb4f0d4c0c235767b77a5a281fe87bdff8f55e9abd3ecd8f578d0663974324c https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/ViewManager.java
+  states Apache-2.0
+  declares android/view/ViewManager
+file 7abc8c1273128521e409ed160239cb273dea813b96e8c2d1e52236a96a3d2482 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/ViewParent.java
+  states Apache-2.0
+  declares android/view/ViewParent
 file e81d09843b77d272b8212a8117c15505df55a70d304b062337f091d278c69f8a https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/ViewTreeObserver.java
   states Apache-2.0
   declares android/view/ViewTreeObserver$OnGlobalLayoutListener
@@ -195,12 +269,22 @@ file 3b698ac2afcc60bc2432c5eb63f320af8f5d2e5152130133274b8378d3498c48 https://an
 file 88966b42e372fd04dc4daecf07f3f6c311e66fe4026fc9d3a8f072760f40b7f1 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/accessibility/AccessibilityEventSource.java
   states Apache-2.0
   declares android/view/accessibility/AccessibilityEventSource
+file d342fb1a3d671d3dcdcc342109aba964e42f96f9553320adcd3e7ceb6ef7204e https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/inputmethod/BaseInputConnection.java
+  states Apache-2.0
+  declares android/view/inputmethod/BaseInputConnection
+file 260e2f88fce3108ef120cde0bdb4720f8c80c7aa487e8887abd9a474b392b947 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/inputmethod/EditorInfo.java
+  states Apache-2.0
+  declares android/view/inputmethod/EditorInfo
+file 77504918d3e08f8ad8bd71c7469a499e667f81cc74b7417c626c88e36219a7b6 https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/view/inputmethod/InputConnection.java
+  states Apache-2.0
+  declares android/view/inputmethod/InputConnection
 file ad9ba7c10ccb507b9e437fcb5b0901f899fc66c2a68455c506dd5f9196dbbe2f https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/widget/EditText.java
   states Apache-2.0
   declares android/widget/EditText
 file eae92aa4927cd87d130c8e4053e6b1b5c1b4c3cee93df88e77e0546bfb698baf https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/widget/TextView.java
   states Apache-2.0
   declares android/widget/TextView
+  declares android/widget/TextView$OnEditorActionListener
 file 34f7bc4121ec0e721423154f5a3365241d28844606f0d815a1826853b7aeec2f https://android.googlesource.com/platform/frameworks/base/+/008444ab4b0b846a884dcbe6de97d8d5cd4e7451/core/java/android/window/BackEvent.java
   states Apache-2.0
   declares android/window/BackEvent

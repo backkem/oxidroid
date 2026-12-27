@@ -35,4 +35,6 @@ impl HapticFeedbackConstants {
     pub const VIRTUAL_KEY: i32 = 1;
     /// `public static final int VIRTUAL_KEY_RELEASE = 8`.
     pub const VIRTUAL_KEY_RELEASE: i32 = 8;
+    /// `public static final int LONG_PRESS = 0`.
+    pub const LONG_PRESS: i32 = 0;
 }

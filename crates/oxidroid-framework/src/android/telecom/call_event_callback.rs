@@ -6,7 +6,7 @@ use core::ops::Deref;
 use std::sync::Arc;
 
 use oxidroid_jni::handle::{Forwarder, Forwarding};
-use oxidroid_jni::raw::{JNIEnv, jobject};
+use oxidroid_jni::raw::{JNIEnv, jboolean, jobject};
 use oxidroid_jni::{Class, ClassCell, Env, Error, Is, JString, Local, Method, Object};
 
 use crate::android::os::Bundle;
@@ -207,7 +207,7 @@ pub unsafe extern "C" fn Java_rust_android_telecom_CallEventCallback_00024Rust_o
             env,
             "android.telecom.CallEventCallback.onCallEndpointChanged",
             |env| match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_call_endpoint_changed(env, this, new_call_endpoint),
+                Some(its) => its.on_call_endpoint_changed(env, this, new_call_endpoint),
                 None => Err(Error::Closed(
                     "rust.android.telecom.CallEventCallback$Rust.onCallEndpointChanged",
                 )),
@@ -235,7 +235,9 @@ pub unsafe extern "C" fn Java_rust_android_telecom_CallEventCallback_00024Rust_o
             env,
             "android.telecom.CallEventCallback.onAvailableCallEndpointsChanged",
             |env| match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_available_call_endpoints_changed(env, this, available_endpoints),
+                Some(its) => {
+                    its.on_available_call_endpoints_changed(env, this, available_endpoints)
+                }
                 None => Err(Error::Closed(
                     "rust.android.telecom.CallEventCallback$Rust.onAvailableCallEndpointsChanged",
                 )),
@@ -252,7 +254,7 @@ pub unsafe extern "C" fn Java_rust_android_telecom_CallEventCallback_00024Rust_o
 pub unsafe extern "C" fn Java_rust_android_telecom_CallEventCallback_00024Rust_onMuteStateChanged(
     env: *mut JNIEnv,
     this: jobject,
-    is_muted: oxidroid_jni::raw::jboolean,
+    is_muted: jboolean,
 ) {
     // SAFETY: as above.
     unsafe {
@@ -262,7 +264,7 @@ pub unsafe extern "C" fn Java_rust_android_telecom_CallEventCallback_00024Rust_o
             env,
             "android.telecom.CallEventCallback.onMuteStateChanged",
             |env| match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_mute_state_changed(env, this, is_muted),
+                Some(its) => its.on_mute_state_changed(env, this, is_muted),
                 None => Err(Error::Closed(
                     "rust.android.telecom.CallEventCallback$Rust.onMuteStateChanged",
                 )),
@@ -288,7 +290,7 @@ pub unsafe extern "C" fn Java_rust_android_telecom_CallEventCallback_00024Rust_o
             env,
             "android.telecom.CallEventCallback.onCallStreamingFailed",
             |env| match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_call_streaming_failed(env, this, reason),
+                Some(its) => its.on_call_streaming_failed(env, this, reason),
                 None => Err(Error::Closed(
                     "rust.android.telecom.CallEventCallback$Rust.onCallStreamingFailed",
                 )),
@@ -315,7 +317,7 @@ pub unsafe extern "C" fn Java_rust_android_telecom_CallEventCallback_00024Rust_o
         let extras = oxidroid_jni::native::arg::<Bundle>(&extras);
         oxidroid_jni::native::callback(env, "android.telecom.CallEventCallback.onEvent", |env| {
             match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_event(env, this, event, extras),
+                Some(its) => its.on_event(env, this, event, extras),
                 None => Err(Error::Closed(
                     "rust.android.telecom.CallEventCallback$Rust.onEvent",
                 )),

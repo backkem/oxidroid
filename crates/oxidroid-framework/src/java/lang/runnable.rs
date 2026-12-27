@@ -120,7 +120,7 @@ pub unsafe extern "C" fn Java_rust_java_lang_Runnable_00024Rust_run(
         let this = oxidroid_jni::native::this::<RunnableRust>(&this);
         oxidroid_jni::native::callback(env, "java.lang.Runnable.run", |env| {
             match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.run(env, this),
+                Some(its) => its.run(env, this),
                 None => Err(Error::Closed("rust.java.lang.Runnable$Rust.run")),
             }
         })

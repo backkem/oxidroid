@@ -82,6 +82,7 @@ class we took the file that declares it, at the revision of 37.2, and read the l
 | 96 | 79 Java files: 76 of `frameworks/base` (Telecom's ten among them), three of Connectivity | Apache 2.0, in the header of each of the 79, and no other licence |
 | `Manifest.permission` | `core/res/AndroidManifest.xml` | Apache 2.0, in its header |
 | `R.drawable` | `core/res/res/values/public-final.xml` | nothing in the file itself. `core/res/Android.bp`, the build file of its directory, gives Apache 2.0 alone: its list was made in the same automatic way, and holds nothing else |
+| 32 more, added after the first publication | 26 more Java files, all of `frameworks/base` | Apache 2.0, in the header of each of the 26, and no other licence |
 
 The name of every member we bind occurs in the file that declares its class, so we found none that comes from another file.
 
@@ -97,22 +98,26 @@ repository; an app holds the names of the functions it calls.
 
 | Read | Project, revision | Licence, by each file's own header | Where |
 |---|---|---|---|
-| `include/android/{native_activity,input,looper,choreographer,configuration,asset_manager}.h`, `libs/arect/include/android/rect.h`, `libs/nativewindow/include/android/{native_window,hardware_buffer}.h` | `platform/frameworks/native` `593e3052380a`, at `android-17.0.0_r2` | Apache 2.0 | `oxidroid-activity`; one function of `native_window.h`, `oxidroid-xilem` |
+| `include/android/{native_activity,native_window_jni,input,looper,choreographer,configuration,asset_manager}.h`, `libs/arect/include/android/rect.h`, `libs/nativewindow/include/android/{native_window,hardware_buffer}.h` | `platform/frameworks/native` `593e3052380a`, at `android-17.0.0_r2` | Apache 2.0 | `oxidroid-activity`; one function of `native_window.h`, `oxidroid-xilem`; one of it and one of `native_window_jni.h`, `oxidroid-layer` |
 | `liblog/include/android/log.h` | `platform/system/logging` `c9c510f8657a`, the same tag | Apache 2.0 | `oxidroid-activity` |
-| `libc/include/{time,sys/system_properties,bits/timespec}.h`, `libc/kernel/uapi/linux/time.h` | `platform/bionic` `1e1721d77f01`, the same tag | BSD, two clauses; `linux/time.h` is generated from Linux's own and states none: one clock's number was taken | `oxidroid-activity`; the clock, `oxidroid-xilem` |
+| `libc/include/{time,sys/system_properties,bits/timespec}.h`, `libc/kernel/uapi/linux/time.h` | `platform/bionic` `1e1721d77f01`, the same tag | BSD, two clauses; `linux/time.h` is generated from Linux's own and states none: one clock's number was taken | `oxidroid-activity`; the clock, `oxidroid-xilem`, `oxidroid-sound` |
 | `camera/ndk/include/camera/NdkCamera{Manager,Device,CaptureSession,Metadata,MetadataTags,Error}.h`, `NdkCaptureRequest.h`, `media/ndk/include/media/Ndk{Image,ImageReader,MediaError}.h` | `platform/frameworks/av` `358ba8a2ab5c`, the same tag | Apache 2.0 | `oxidroid-camera` |
+| `media/libaaudio/include/aaudio/AAudio.h` | the same project, revision and tag | Apache 2.0 | `oxidroid-sound` |
 | `debuggerd/proto/tombstone.proto` | `platform/system/core`, `android-17.0.0_r2` | says nothing itself; `debuggerd/MODULE_LICENSE_APACHE2`: Apache 2.0 | `oxidroid-ending` |
 | The Java Native Interface: its types and the order of its two tables | Oracle's published specification, version 1.6 | a specification: read, nothing of it copied | `oxidroid-jni` |
 
 `android_set_abort_message` (`oxidroid-activity`) is declared as Rust's own library declares it.
 
-How far a finger goes before it drags, and how long it waits before it presses (`oxidroid-xilem`), are two numbers of
+How far a finger goes before it drags, and how long it waits before it presses (`oxi-view`), are two numbers of
 Android's public `ViewConfiguration`; the rules around them are written here from how Android's own lists behave.
+
+The items of the menu beside a text (`oxidroid-typing`) are eight numbers of "Names and numbers of Android's public resources",
+above: the ids and the words of cut, copy, paste and select all.
 
 ## A font, for tests
 
 `crates/oxidroid-xilem/tests/fonts/Roboto-Regular.ttf`: Copyright 2011 Google Inc., Apache 2.0, whose text is beside it. It is
-the font of Masonry's own tests, from there. No app holds it.
+the font of Masonry's own tests, from there. No app holds it; `oxi-view`'s tests draw with it too.
 
 ## Formats written here
 
@@ -164,5 +169,6 @@ refuses one that is not here, and a line here without its file.
 | `crates/oxidroid-link/symbols/libm.txt` | cut from "Symbols of Android's native libraries", above |
 | `crates/oxidroid-link/symbols/libmediandk.txt` | cut from "Symbols of Android's native libraries", above |
 | `crates/oxidroid-link/symbols/libnativewindow.txt` | cut from "Symbols of Android's native libraries", above |
+| `crates/oxi-view/tests/record/record.txt` | written here, by the test beside it: which rows two small apps drew, when, and sums of their pixels |
 | `crates/oxidroid-xilem/tests/fonts/LICENSE.txt` | the font's licence, the Apache License 2.0 |
 | `crates/oxidroid-xilem/tests/fonts/Roboto-Regular.ttf` | "A font, for tests", above |

@@ -26,7 +26,7 @@ impl Pace {
         }
     }
 
-    /// The rate Android is told, a second: 0 for none, and it chooses.
+    /// The rate a system is told, a second: 0 for none, and it chooses.
     pub fn rate(self) -> f32 {
         match self {
             Pace::Every => 0.0,

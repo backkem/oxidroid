@@ -282,7 +282,7 @@ pub unsafe extern "C" fn Java_rust_android_os_OutcomeReceiver_00024Rust_onResult
         let result = oxidroid_jni::native::arg::<Object>(&result);
         oxidroid_jni::native::callback(env, "android.os.OutcomeReceiver.onResult", |env| {
             match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_result(env, this, result),
+                Some(its) => its.on_result(env, this, result),
                 None => Err(Error::Closed(
                     "rust.android.os.OutcomeReceiver$Rust.onResult",
                 )),
@@ -307,7 +307,7 @@ pub unsafe extern "C" fn Java_rust_android_os_OutcomeReceiver_00024Rust_onError(
         let error = oxidroid_jni::native::arg::<Throwable>(&error);
         oxidroid_jni::native::callback(env, "android.os.OutcomeReceiver.onError", |env| {
             match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_error(env, this, error),
+                Some(its) => its.on_error(env, this, error),
                 None => this.super_on_error(env, error),
             }
         })

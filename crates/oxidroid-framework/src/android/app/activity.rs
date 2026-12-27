@@ -9,7 +9,7 @@ use oxidroid_jni::{
 use crate::android::app::Application;
 use crate::android::content::{Context, Intent};
 use crate::android::os::{Once, Outcome, OutcomeReceiver, OutcomeReceiverRust};
-use crate::android::view::Window;
+use crate::android::view::{View, ViewGroupLayoutParams, Window};
 use crate::android::window::OnBackInvokedDispatcher;
 use crate::java::lang::{Runnable, Void};
 
@@ -47,6 +47,8 @@ impl Activity {
     pub const FULLSCREEN_MODE_REQUEST_ENTER: i32 = 1;
     /// `public static final int FULLSCREEN_MODE_REQUEST_EXIT = 0`.
     pub const FULLSCREEN_MODE_REQUEST_EXIT: i32 = 0;
+    /// `public static final int RESULT_OK = -1`.
+    pub const RESULT_OK: i32 = -1;
 
     /// `public android.content.Intent getIntent()`: the intent that started this activity (a call's
     /// answer, when the notification opened it).
@@ -56,6 +58,19 @@ impl Activity {
     ) -> Result<Option<Local<'l, Intent>>, Error<'l>> {
         static M: Method = Method::new("getIntent");
         env.call::<Activity, _, _>(self, &M, ())
+    }
+
+    /// `public void startActivityForResult(@RequiresPermission android.content.Intent intent, int
+    /// requestCode)`: its answer goes to the activity's `onActivityResult`, which `NativeActivity`
+    /// leaves as it is: `NativeActivity$Rust` hears it.
+    pub fn start_activity_for_result<'l>(
+        &self,
+        env: &mut Env<'l>,
+        intent: Option<&Intent>,
+        request_code: i32,
+    ) -> Result<(), Error<'l>> {
+        static M: Method = Method::new("startActivityForResult");
+        env.call::<Activity, _, _>(self, &M, (intent, request_code))
     }
 
     /// `public void finish()`: closes the activity.
@@ -83,6 +98,18 @@ impl Activity {
     ) -> Result<(), Error<'l>> {
         static M: Method = Method::new("runOnUiThread");
         env.call::<Activity, _, _>(self, &M, (action,))
+    }
+
+    /// `public void addContentView(android.view.View view, android.view.ViewGroup.LayoutParams
+    /// params)`: one more beside what the activity shows.
+    pub fn add_content_view<'l>(
+        &self,
+        env: &mut Env<'l>,
+        view: Option<&View>,
+        params: Option<&ViewGroupLayoutParams>,
+    ) -> Result<(), Error<'l>> {
+        static M: Method = Method::new("addContentView");
+        env.call::<Activity, _, _>(self, &M, (view, params))
     }
 
     /// `public @NonNull android.window.OnBackInvokedDispatcher getOnBackInvokedDispatcher()`.

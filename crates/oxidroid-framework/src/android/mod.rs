@@ -2,10 +2,12 @@
 
 pub mod app;
 pub mod content;
+pub mod database;
 pub mod graphics;
 pub mod net;
 pub mod os;
 pub mod telecom;
+pub mod text;
 pub mod util;
 pub mod view;
 pub mod widget;

@@ -1,0 +1,47 @@
+# The counter.
+0 ms: rows Some(0..1170), b157dc47548332ae
+100 ms: Down(270.0, 636.0), frame true
+108 ms: rows Some(512..768), ee8e42d358db4e77
+160 ms: Up(270.0, 636.0), frame true
+166 ms: rows Some(384..768), 3cd2b51a27fa40bc
+400 ms: Down(273.0, 636.0), frame true
+420 ms: Up(273.0, 636.0), frame true
+425 ms: rows Some(384..768), d782d8726b27cb26
+600 ms: Down(270.0, 636.0), frame true
+616 ms: Move(270.0, 936.0), frame true
+632 ms: Up(270.0, 936.0), frame true
+640 ms: rows None, d782d8726b27cb26
+# The list.
+0 ms: rows Some(0..1170), 4e150a7a15a75a80
+50 ms: Down(270.0, 900.0), frame false
+66 ms: Move(270.0, 868.5), frame true
+70 ms: rows Some(0..1170), 48cd910fd3ab662d
+82 ms: Move(270.0, 837.0), frame true
+86 ms: rows Some(0..1170), 4eaa931693657f5b or 2912e5ca9314fa00
+98 ms: Move(270.0, 805.5), frame true
+102 ms: rows Some(0..1170), ccf545d2ec5089fc
+114 ms: Move(270.0, 774.0), frame true
+118 ms: rows Some(0..1170), 634cd04097d3b79a or 5ff81f99d8577775
+130 ms: Move(270.0, 742.5), frame true
+134 ms: rows Some(0..1170), f39cf1bf5f13f9b6
+146 ms: Move(270.0, 711.0), frame true
+150 ms: rows Some(0..1170), 007fcb62426b0959 or 5b3b48c809a1ba8a
+162 ms: Move(270.0, 679.5), frame true
+166 ms: rows Some(0..1170), b4a26f0033bb3705
+178 ms: Move(270.0, 648.0), frame true
+182 ms: rows Some(0..1170), 24dea121a0cab744 or 72de292041f6badb
+194 ms: Move(270.0, 616.5), frame true
+198 ms: rows Some(0..1170), ddfc0edfc2e925a9
+210 ms: Move(270.0, 585.0), frame true
+214 ms: rows Some(0..1170), f610ac0f467db434 or 641015db2881cec3
+226 ms: Move(270.0, 553.5), frame true
+230 ms: rows Some(0..1170), 7e010fe042dd64e1
+242 ms: Move(270.0, 522.0), frame false
+246 ms: rows None, 7e010fe042dd64e1
+250 ms: Up(270.0, 522.0), frame false
+258 ms: rows None, 7e010fe042dd64e1
+500 ms: Down(63.0, 579.0), frame false
+600 ms: pressed, frame true
+604 ms: rows Some(512..640), 2c5f162a8cba5323
+650 ms: Up(63.0, 579.0), frame true
+660 ms: rows Some(0..1170), 93b348153569783e or 24815fbb99972afd

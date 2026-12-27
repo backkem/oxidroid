@@ -6,8 +6,9 @@ use oxidroid_jni::{Class, ClassCell, Env, Error, Is, JString, Level, Local, Meth
 
 use crate::android::content::pm::PackageManager;
 use crate::android::content::res::Resources;
-use crate::android::content::{ComponentName, Intent, ServiceConnection};
+use crate::android::content::{ComponentName, ContentResolver, Intent, ServiceConnection};
 use crate::android::os::{Bundle, Looper};
+use crate::android::view::Display;
 use crate::java::io::File;
 use crate::java::util::Executor;
 
@@ -53,6 +54,15 @@ impl Context {
         env: &mut Env<'l>,
     ) -> Result<Option<Local<'l, JString>>, Error<'l>> {
         static M: Method = Method::new("getPackageName");
+        env.call::<Context, _, _>(self, &M, ())
+    }
+
+    /// `public abstract android.content.ContentResolver getContentResolver()`.
+    pub fn get_content_resolver<'l>(
+        &self,
+        env: &mut Env<'l>,
+    ) -> Result<Option<Local<'l, ContentResolver>>, Error<'l>> {
+        static M: Method = Method::new("getContentResolver");
         env.call::<Context, _, _>(self, &M, ())
     }
 
@@ -144,6 +154,13 @@ impl Context {
     ) -> Result<bool, Error<'l>> {
         static M: Method = Method::new("stopService");
         env.call::<Context, _, _>(self, &M, (service,))
+    }
+
+    /// `public @NonNull android.view.Display getDisplay()`: the display that an activity is on; a
+    /// context that is on none throws.
+    pub fn get_display<'l>(&self, env: &mut Env<'l>) -> Result<Local<'l, Display>, Error<'l>> {
+        static M: Method = Method::new("getDisplay");
+        env.call::<Context, _, _>(self, &M, ())
     }
 
     /// `public java.util.concurrent.Executor getMainExecutor()`: runs what it is given on the main

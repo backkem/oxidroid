@@ -34,6 +34,12 @@ impl Deref for ClipboardManager {
 }
 
 impl ClipboardManager {
+    /// `public boolean hasPrimaryClip()`.
+    pub fn has_primary_clip<'l>(&self, env: &mut Env<'l>) -> Result<bool, Error<'l>> {
+        static M: Method = Method::new("hasPrimaryClip");
+        env.call::<ClipboardManager, _, _>(self, &M, ())
+    }
+
     /// `public @Nullable android.content.ClipData getPrimaryClip()`.
     pub fn get_primary_clip<'l>(
         &self,

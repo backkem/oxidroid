@@ -8,7 +8,8 @@
 //! a way into Java. Each ending is told once. Android keeps the endings of a package across an
 //! update, so a version that has this tells also how the versions before it ended.
 //!
-//! Pure but for `ask.rs`, which asks Android: the rest runs, and is tested, anywhere.
+//! Pure but for `ask.rs`, which asks Android: the rest runs, and is tested, anywhere. On a system that tells an app nothing
+//! of its endings, an iPhone's, [`keep`] and [`tell`] without any are enough for the panics.
 
 #[cfg(target_os = "android")]
 mod ask;
@@ -89,7 +90,9 @@ pub fn tell(dir: &Path, build: Build, facts: &[String], ends: &[End]) -> Option<
         text.push_str(stood.trim_end());
         text.push('\n');
     }
-    text.push_str("\nHow it ended, the latest first:\n");
+    if !new.is_empty() {
+        text.push_str("\nHow it ended, the latest first:\n");
+    }
     for end in &new {
         text.push_str(&end.line());
         text.push('\n');

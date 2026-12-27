@@ -1158,6 +1158,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
+name = "oxi-view"
+version = "0.1.0"
+dependencies = [
+ "fontique",
+ "imaging_vello_cpu",
+ "masonry",
+ "tokio",
+ "xilem_masonry",
+]
+
+[[package]]
 name = "oxidroid-activity"
 version = "0.1.0"
 
@@ -1217,21 +1228,39 @@ name = "oxidroid-jni"
 version = "0.1.0"
 
 [[package]]
+name = "oxidroid-layer"
+version = "0.1.0"
+dependencies = [
+ "oxidroid-framework",
+ "oxidroid-jni",
+]
+
+[[package]]
 name = "oxidroid-link"
 version = "0.1.0"
+
+[[package]]
+name = "oxidroid-sound"
+version = "0.1.0"
+
+[[package]]
+name = "oxidroid-typing"
+version = "0.1.0"
+dependencies = [
+ "oxidroid-framework",
+ "oxidroid-jni",
+]
 
 [[package]]
 name = "oxidroid-xilem"
 version = "0.1.0"
 dependencies = [
- "fontique",
- "imaging_vello_cpu",
  "masonry",
+ "oxi-view",
  "oxidroid-activity",
  "oxidroid-ending",
  "oxidroid-framework",
  "oxidroid-jni",
- "tokio",
  "xilem_masonry",
 ]
 

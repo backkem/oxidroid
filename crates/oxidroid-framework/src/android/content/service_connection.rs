@@ -152,7 +152,7 @@ pub unsafe extern "C" fn Java_rust_android_content_ServiceConnection_00024Rust_o
             env,
             "android.content.ServiceConnection.onServiceConnected",
             |env| match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_service_connected(env, this, name, service),
+                Some(its) => its.on_service_connected(env, this, name, service),
                 None => Err(Error::Closed(
                     "rust.android.content.ServiceConnection$Rust.onServiceConnected",
                 )),
@@ -179,7 +179,7 @@ pub unsafe extern "C" fn Java_rust_android_content_ServiceConnection_00024Rust_o
             env,
             "android.content.ServiceConnection.onServiceDisconnected",
             |env| match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_service_disconnected(env, this, name),
+                Some(its) => its.on_service_disconnected(env, this, name),
                 None => Err(Error::Closed(
                     "rust.android.content.ServiceConnection$Rust.onServiceDisconnected",
                 )),

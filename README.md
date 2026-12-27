@@ -98,17 +98,22 @@ later.
 |---|---|
 | `oxidroid-build` | Turns a Cargo package into a signed APK with one command |
 | `oxidroid-xilem` | Runs a Xilem view as an app: drawing, touch and the back gesture. You choose the look |
+| `oxi-view` | The part of `oxidroid-xilem` with no Android in it: a Xilem view as pixels, driven by touches or by a mouse and a keyboard, on any system |
 | `oxidroid-activity` | The app's window: its lifecycle, pixels and touches |
 | `oxidroid-framework` | Typed Rust bindings to Android's own classes |
 | `oxidroid-bindgen` | Generates those bindings, for when you need another class |
 | `oxidroid-jni` | Calls between Rust and Android's Java runtime, with types that prevent misuse |
+| `oxidroid-layer` | A surface of your own over a part of the window, for a GPU or a video to draw into |
 | `oxidroid-camera` | Camera frames in greyscale |
+| `oxidroid-sound` | The speaker and the microphone, with the least delay the phone has |
+| `oxidroid-typing` | The on-screen keyboard and Android's copy and paste menu, for an app that draws its own text |
 | `oxidroid-ending` | Tells your app at its next start whether it crashed or Android stopped it |
 | `oxidroid-link` | Creates the Android libraries that Rust links against, from lists of their functions |
 | `oxidroid-apk` | Writes the manifest, resources, zip and signature |
 | `oxidroid-dex` | Writes the few classes Android insists on, directly as DEX |
 
-`cargo doc --no-deps --open` has the details of each. Every crate except `oxidroid-xilem` also works with Rust 1.98.
+`cargo doc --no-deps --open` has the details of each. Every crate except `oxidroid-xilem` and `oxi-view` also works with
+Rust 1.98.
 
 ## When your app crashes
 

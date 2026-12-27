@@ -54,4 +54,10 @@ impl WindowInsetsType {
         static M: Method = Method::new("displayCutout");
         env.call_static::<WindowInsetsType, _, _>(&M, ())
     }
+
+    /// `public static int ime()`: the keyboard on the screen.
+    pub fn ime<'l>(env: &mut Env<'l>) -> Result<i32, Error<'l>> {
+        static M: Method = Method::new("ime");
+        env.call_static::<WindowInsetsType, _, _>(&M, ())
+    }
 }

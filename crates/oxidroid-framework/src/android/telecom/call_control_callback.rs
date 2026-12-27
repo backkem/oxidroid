@@ -210,7 +210,7 @@ pub unsafe extern "C" fn Java_rust_android_telecom_CallControlCallback_00024Rust
             env,
             "android.telecom.CallControlCallback.onSetActive",
             |env| match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_set_active(env, this, was_completed),
+                Some(its) => its.on_set_active(env, this, was_completed),
                 None => Err(Error::Closed(
                     "rust.android.telecom.CallControlCallback$Rust.onSetActive",
                 )),
@@ -237,7 +237,7 @@ pub unsafe extern "C" fn Java_rust_android_telecom_CallControlCallback_00024Rust
             env,
             "android.telecom.CallControlCallback.onSetInactive",
             |env| match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_set_inactive(env, this, was_completed),
+                Some(its) => its.on_set_inactive(env, this, was_completed),
                 None => Err(Error::Closed(
                     "rust.android.telecom.CallControlCallback$Rust.onSetInactive",
                 )),
@@ -263,7 +263,7 @@ pub unsafe extern "C" fn Java_rust_android_telecom_CallControlCallback_00024Rust
         let was_completed = oxidroid_jni::native::arg::<Consumer<Boolean>>(&was_completed);
         oxidroid_jni::native::callback(env, "android.telecom.CallControlCallback.onAnswer", |env| {
             match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_answer(env, this, video_state, was_completed),
+                Some(its) => its.on_answer(env, this, video_state, was_completed),
                 None => Err(Error::Closed(
                     "rust.android.telecom.CallControlCallback$Rust.onAnswer",
                 )),
@@ -293,7 +293,7 @@ pub unsafe extern "C" fn Java_rust_android_telecom_CallControlCallback_00024Rust
             env,
             "android.telecom.CallControlCallback.onDisconnect",
             |env| match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_disconnect(env, this, disconnect_cause, was_completed),
+                Some(its) => its.on_disconnect(env, this, disconnect_cause, was_completed),
                 None => Err(Error::Closed(
                     "rust.android.telecom.CallControlCallback$Rust.onDisconnect",
                 )),
@@ -320,7 +320,7 @@ pub unsafe extern "C" fn Java_rust_android_telecom_CallControlCallback_00024Rust
             env,
             "android.telecom.CallControlCallback.onCallStreamingStarted",
             |env| match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_call_streaming_started(env, this, was_completed),
+                Some(its) => its.on_call_streaming_started(env, this, was_completed),
                 None => Err(Error::Closed(
                     "rust.android.telecom.CallControlCallback$Rust.onCallStreamingStarted",
                 )),

@@ -51,11 +51,16 @@ class android.app.Activity
   member FULLSCREEN_MODE_REQUEST_EXIT
   member getIntent()
   note : the intent that started this activity (a call's answer, when the notification opened it).
+  member RESULT_OK
+  member startActivityForResult(android.content.Intent intent, int requestCode)
+  note : its answer goes to the activity's `onActivityResult`, which `NativeActivity` leaves as it is: `NativeActivity$Rust` hears it.
   member finish()
   note : closes the activity.
   member moveTaskToBack(boolean nonRoot)
   note : what the way back does at the end: the app is out of sight and lives on. `nonRoot`: from any of its activities.
   member runOnUiThread(Runnable action)
+  member addContentView(android.view.View view, android.view.ViewGroup.LayoutParams params)
+  note : one more beside what the activity shows.
   member getOnBackInvokedDispatcher()
   member getApplication()
   member getWindow()
@@ -91,8 +96,15 @@ class android.app.ApplicationExitInfo
   member getTraceInputStream()
   note : the stacks as text after an ANR; after a native crash, the tombstone as a protobuf. Null when Android kept none.
 
-identity android.app.NativeActivity
-note : a type identity only, the activity class the apps name in their manifests: what an intent that opens one names.
+class android.app.NativeActivity
+  module-end : the class Android makes by name, from the manifest's `<activity android:name>`, for an app that is to hear what only an activity's own class is told: `NativeActivity` itself passes none of it on.
+  note : the activity class the apps name in their manifests: what an intent that opens one names.
+  extend
+  made-by-name
+  override onNewIntent(android.content.Intent intent)
+  note , called by Android on the main thread when an activity that is there already (`launchMode` `singleTask`) is asked for by another intent; `getIntent` gives the first one still.
+  override onActivityResult(int requestCode, int resultCode, android.content.Intent data)
+  note , called by Android on the main thread with what came of a `startActivityForResult`, before the activity is in front again.
 
 class android.app.Application
   module-end : the class Android makes by name, from the manifest's `android:name`, before any activity.
@@ -112,6 +124,7 @@ class android.content.Context
   note : what an `Application` and an `Activity` are (each across ancestors that have no bindings: `ContextWrapper`, `ContextThemeWrapper`).
   member ACTIVITY_SERVICE
   member getPackageName()
+  member getContentResolver()
   member getMainLooper()
   member CLIPBOARD_SERVICE
   member getSystemService(String name)
@@ -125,6 +138,8 @@ class android.content.Context
   note : another app's service started by name, which Android refuses when it is not exported.
   member stopService(android.content.Intent service)
   note : an app stops its own service so; the service hears `onDestroy`.
+  member getDisplay()
+  note : the display that an activity is on; a context that is on none throws.
   member getMainExecutor()
   note : runs what it is given on the main thread: what Telecom's answers and callbacks are handed to here.
   member BIND_AUTO_CREATE
@@ -211,30 +226,135 @@ class android.os.PersistableBundle
   member getString(String key)
   member putString(String key, String value)
 
+class android.view.Display
+  member getRefreshRate()
+  note : how many pictures a second the app is given now, which may be fewer than the display shows. The rates it has are in its `toString` alone: `getSupportedModes` answers an array, which is not bound.
+
 class android.view.Window
   note : the activity's window, whose decor view is the top of its views; abstract (Android's own subclass, `PhoneWindow`, is hidden).
   member getDecorView()
   member getInsetsController()
+  member getRootSurfaceControl()
+  note : the window as Android puts it on the screen: where a surface of the app's own can hang. None while the window is not there.
+
+class android.view.AttachedSurfaceControl
+  member buildReparentTransaction(android.view.SurfaceControl child)
+  note : a change that hangs `child` under the window, to be added to and applied; none while the window has no surface.
+
+class android.view.SurfaceControl
+  note : a surface of the app's in the tree of all that Android shows.
+  member release()
+
+class android.view.SurfaceControl.Builder
+  member new()
+  member setName(String name)
+  member setBufferSize(int width, int height)
+  member setOpaque(boolean opaque)
+  member build()
+
+class android.view.SurfaceControl.Transaction
+  note : changes to surfaces, made on the screen together by `apply`.
+  member new()
+  member setBufferSize(android.view.SurfaceControl sc, int w, int h)
+  member setPosition(android.view.SurfaceControl sc, float x, float y)
+  member setLayer(android.view.SurfaceControl sc, int z)
+  member setVisibility(android.view.SurfaceControl sc, boolean visible)
+  member reparent(android.view.SurfaceControl sc, android.view.SurfaceControl newParent)
+  member apply()
+
+class android.view.Surface
+  note : what is drawn into to be seen on a `SurfaceControl`.
+  member new(android.view.SurfaceControl from)
+  member release()
 
 class android.view.WindowInsetsController
   note : what an app says of the system's bars over its window; here only whether what is behind them is light, so that what is written on them is dark.
   member APPEARANCE_LIGHT_STATUS_BARS
   member APPEARANCE_LIGHT_NAVIGATION_BARS
   member setSystemBarsAppearance(int appearance, int mask)
+  member show(int types)
+  note : with `WindowInsets.Type.ime()` the keyboard comes, for the view that has the focus.
+  member hide(int types)
 
 class android.view.View
-  note : a rectangle of the window that draws and is told of input; here only for the window insets, asked of the decor view.
+  note : a rectangle of the window that draws and is told of input; here only for what is asked of the decor view.
   member getRootWindowInsets()
   member setOnApplyWindowInsetsListener(android.view.View.OnApplyWindowInsetsListener listener)
   member onApplyWindowInsets(android.view.WindowInsets insets)
   member requestApplyInsets()
   member performHapticFeedback(int feedbackConstant)
   note : a tick under the finger, when the system's setting is on; needs no permission.
+  member requestUnbufferedDispatch(int source)
+  note : asked of the decor view with a class of `InputDevice`: events of it come as they are made, not gathered for the next frame.
+  member setKeepScreenOn(boolean keepScreenOn)
+  note : while the view is in sight, the screen does not go dark by itself.
+  member requestFocus()
+  member getParent()
+  member setX(float x)
+  member setY(float y)
+  member setContentDescription(CharSequence contentDescription)
+  note : what a reader for those who cannot see says of it.
+  member setSaveEnabled(boolean enabled)
+  note : whether what stands in it is kept with the activity's state.
+  member IMPORTANT_FOR_AUTOFILL_NO
+  member setImportantForAutofill(int mode)
+  member post(Runnable action)
+  note : has it run on the main thread, after what is being done there.
+  member postDelayed(Runnable action, long delayMillis)
+  member new(android.content.Context context)
+  note : one that draws nothing: a place in the window for what is put beside it.
+  member getLayoutParams()
+  note : of the kind that what it lies in has, which looks for no other: to be changed, and set again.
+  member setLayoutParams(android.view.ViewGroup.LayoutParams params)
+  member startActionMode(android.view.ActionMode.Callback callback, int type)
+  note : with `ActionMode.TYPE_FLOATING`, the bubble of Android's own beside this view, which it follows. None if the callback wants none.
+
+class android.view.ActionMode
+  note : what can be done with something for as long as it is chosen: here a bubble of Android's own with its items.
+  member TYPE_FLOATING
+  member finish()
+  member invalidate()
+  note : its items are asked for again.
+
+class android.view.ActionMode.Callback
+  about : what a bubble offers and what comes of it, on the main thread
+  member onCreateActionMode(android.view.ActionMode mode, android.view.Menu menu)
+  member onPrepareActionMode(android.view.ActionMode mode, android.view.Menu menu)
+  member onActionItemClicked(android.view.ActionMode mode, android.view.MenuItem item)
+  member onDestroyActionMode(android.view.ActionMode mode)
+  implement
+
+class android.view.Menu
+  member clear()
+  member add(int groupId, int itemId, int order, int titleRes)
+
+class android.view.MenuItem
+  member getItemId()
+
+class android.view.ViewConfiguration
+  note : what Android takes a touch for.
+  member getLongPressTimeout()
+  note : in ms, as the user has it set.
+
+identity android.view.ViewParent
+note : what a view lies in: a `ViewGroup`, or the window's own root.
+
+class android.view.ViewGroup
+  note : a view with others in it.
+  member removeView(android.view.View view)
+
+class android.view.ViewGroup.LayoutParams
+  note : how large a view is to be in the one it lies in, in pixels.
+  member new(int width, int height)
+  member width
+  member height
+  member MATCH_PARENT
 
 class android.view.HapticFeedbackConstants
   note : the ticks `View.performHapticFeedback` knows; constants only.
   member VIRTUAL_KEY
   member VIRTUAL_KEY_RELEASE
+  member LONG_PRESS
 
 class android.view.View.OnApplyWindowInsetsListener
   about : how a view hands its window insets to Rust: Android calls it on the main thread, before the view lays out, each time the insets change
@@ -244,6 +364,7 @@ class android.view.View.OnApplyWindowInsetsListener
 class android.view.WindowInsets
   note : the parts of the window that the system bars, the display cutout and the keyboard cover, as Android tells a view of them.
   member getInsets(int typeMask)
+  member isVisible(int typeMask)
 
 class android.view.WindowInsets.Type
   note : the kinds of insets, as bits to be or-ed into a `getInsets` mask; static methods only.
@@ -251,6 +372,8 @@ class android.view.WindowInsets.Type
   member navigationBars()
   member systemBars()
   member displayCutout()
+  member ime()
+  note : the keyboard on the screen.
 
 class android.app.AlertDialog
   note : a small window over the activity that asks one thing, in the phone's own look.
@@ -280,11 +403,92 @@ class android.widget.TextView
   member getText()
   member setHint(CharSequence hint)
   member setSingleLine()
+  member setInputType(int type)
+  note : what is written in it (`android.text.InputType`), by which a keyboard chooses its keys and what it does by itself.
+  member setImeOptions(int imeOptions)
+  note : what the keyboard's Enter is, and how it shows itself (`android.view.inputmethod.EditorInfo`).
+  member setOnEditorActionListener(android.widget.TextView.OnEditorActionListener l)
+  member addTextChangedListener(android.text.TextWatcher watcher)
+  member getSelectionStart()
+  member getSelectionEnd()
+  member onTextContextMenuItem(int id)
+  note : does what an item of Android's own menu for text does, by the item's id (`android.R.id.cut`, `copy`, `pasteAsPlainText`, `selectAll`).
+
+class android.widget.TextView.OnEditorActionListener
+  about : how a field of one line says that Enter was pressed, on the main thread
+  member onEditorAction(android.widget.TextView v, int actionId, android.view.KeyEvent event)
+  implement
 
 class android.widget.EditText
   note : a field for text, with the phone's keyboard.
   member new(android.content.Context context)
   member selectAll()
+  member setSelection(int start, int stop)
+
+class android.view.KeyEvent
+  note : a key, where one was pressed for it.
+  member getAction()
+  member ACTION_DOWN
+
+class android.text.InputType
+  note : what is written in a field; constants only.
+  member TYPE_CLASS_TEXT
+  member TYPE_CLASS_NUMBER
+  member TYPE_CLASS_PHONE
+  member TYPE_NUMBER_FLAG_DECIMAL
+  member TYPE_NUMBER_FLAG_SIGNED
+  member TYPE_NUMBER_VARIATION_PASSWORD
+  member TYPE_TEXT_FLAG_AUTO_CORRECT
+  member TYPE_TEXT_FLAG_CAP_SENTENCES
+  member TYPE_TEXT_FLAG_MULTI_LINE
+  member TYPE_TEXT_FLAG_NO_SUGGESTIONS
+  member TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+  member TYPE_TEXT_VARIATION_PASSWORD
+  member TYPE_TEXT_VARIATION_URI
+
+class android.text.Spanned
+  note : a text with marks on parts of it: what is chosen, what a keyboard still composes, who watches it.
+  member SPAN_INCLUSIVE_INCLUSIVE
+
+class android.text.Spannable
+  note : one whose marks can be set.
+  member setSpan(Object what, int start, int end, int flags)
+
+class android.text.Editable
+  note : one that can be changed: what stands in an `EditText`.
+  member replace(int st, int en, CharSequence text)
+
+class android.text.TextWatcher
+  about : how a field says that its text is another, on the main thread
+  member beforeTextChanged(CharSequence s, int start, int count, int after)
+  member onTextChanged(CharSequence s, int start, int before, int count)
+  member afterTextChanged(android.text.Editable s)
+  implement
+
+class android.text.SpanWatcher
+  about : how a text says that a mark on it is another, on the main thread, to one that is such a mark itself
+  member onSpanAdded(android.text.Spannable text, Object what, int start, int end)
+  member onSpanRemoved(android.text.Spannable text, Object what, int start, int end)
+  member onSpanChanged(android.text.Spannable text, Object what, int ostart, int oend, int nstart, int nend)
+  implement
+
+class android.view.inputmethod.BaseInputConnection
+  note : how a keyboard changes a text; here only where the part is that it still composes, -1 if there is none.
+  member getComposingSpanStart(android.text.Spannable text)
+  member getComposingSpanEnd(android.text.Spannable text)
+
+class android.view.inputmethod.EditorInfo
+  note : what a field tells a keyboard of itself; constants only.
+  member IME_ACTION_DONE
+  member IME_ACTION_GO
+  member IME_ACTION_NEXT
+  member IME_ACTION_NONE
+  member IME_ACTION_PREVIOUS
+  member IME_ACTION_SEARCH
+  member IME_ACTION_SEND
+  member IME_FLAG_NO_EXTRACT_UI
+  member IME_FLAG_NO_FULLSCREEN
+  member IME_FLAG_NO_PERSONALIZED_LEARNING
 
 class android.graphics.Insets
   note : four distances in pixels, from the window's left, top, right and bottom edges.
@@ -333,6 +537,15 @@ class android.content.Intent
   member getComponent()
   member new()
   note : an intent of nothing: what a pending intent that only proves who made it holds.
+  member getFlags()
+  member FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY
+  note : Android sets it where the app was opened again from the list of recent ones: what the intent asked for is done long since.
+  member getData()
+  note : what it is about, or null.
+  member ACTION_OPEN_DOCUMENT
+  member CATEGORY_OPENABLE
+  member addCategory(String category)
+  member EXTRA_STREAM
   member ACTION_SEND
   member EXTRA_TEXT
   member setType(String type)
@@ -347,6 +560,7 @@ class android.content.ComponentName
 
 class android.content.ClipboardManager
   note : what `Context.getSystemService(CLIPBOARD_SERVICE)` gives. Android gives an app the clipboard only while it is in front.
+  member hasPrimaryClip()
   member getPrimaryClip()
   member setPrimaryClip(android.content.ClipData clip)
   member clearPrimaryClip()
@@ -360,6 +574,23 @@ class android.content.ClipData
 class android.content.ClipData.Item
   note : one item of a clip: text, an intent or a URI.
   member getText()
+
+class android.content.ContentResolver
+  note : what `Context.getContentResolver` gives: the way to what other apps hand over by a `content` URI.
+  member openInputStream(android.net.Uri uri)
+  note : it throws where the app that has it does not give it, or is gone.
+  member query(android.net.Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder)
+  note : what that app says of it; for a file its name and its size (`android.provider.OpenableColumns`: `_display_name`, `_size`). Null where it says nothing.
+
+class android.database.Cursor
+  note : the rows of an answer; it stands before the first.
+  member moveToFirst()
+  member getColumnIndex(String columnName)
+  note : -1 where there is no such column.
+  member isNull(int columnIndex)
+  member getString(int columnIndex)
+  member getLong(int columnIndex)
+  member close()
 
 class android.net.Uri
   note : a URI, immutable; abstract, made by `parse`.
@@ -445,7 +676,25 @@ class android.os.PowerManager
   note : whether the screen is on for the user.
   member isDeviceIdleMode()
   note : whether the device is in Doze.
+  member isPowerSaveMode()
+  note : whether the battery is being saved.
   member isIgnoringBatteryOptimizations(String packageName)
+  member THERMAL_STATUS_NONE
+  member THERMAL_STATUS_SHUTDOWN
+  member getCurrentThermalStatus()
+  note : how far the device slows down for its heat, from none to its shutting down.
+
+class android.os.BatteryManager
+  note : the battery, as `getSystemService(BATTERY_SERVICE)` gives it.
+  member BATTERY_PROPERTY_CHARGE_COUNTER
+  note : what is left in it, in microampere-hours.
+  member BATTERY_PROPERTY_CURRENT_NOW
+  note : in microamperes; below zero it is being emptied.
+  member BATTERY_PROPERTY_CAPACITY
+  note : in percent of the whole.
+  member getIntProperty(int id)
+  note : `Integer.MIN_VALUE` where the device does not know.
+  member isCharging()
 
 class android.content.pm.ServiceInfo
   note : what the manifest says of a service; here its foreground service types.

@@ -197,7 +197,7 @@ pub unsafe extern "C" fn Java_rust_android_content_BroadcastReceiver_00024Rust_o
         let context = oxidroid_jni::native::arg::<Context>(&context);
         let intent = oxidroid_jni::native::arg::<Intent>(&intent);
         oxidroid_jni::native::call(env, |env| match oxidroid_jni::handle::state(env, this)? {
-            Some(s) => s.on_receive(env, this, context, intent),
+            Some(its) => its.on_receive(env, this, context, intent),
             None => Err(Error::Closed(
                 "rust.android.content.BroadcastReceiver$Rust.onReceive",
             )),

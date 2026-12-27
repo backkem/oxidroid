@@ -38,6 +38,8 @@ pub mod life;
 #[allow(unsafe_code)]
 mod window;
 
+#[cfg(all(target_os = "android", feature = "timelines"))]
+pub use ffi::Timeline;
 #[cfg(all(target_os = "android", panic = "unwind"))]
 pub use ffi::abort;
 #[cfg(target_os = "android")]

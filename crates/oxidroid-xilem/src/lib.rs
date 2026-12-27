@@ -30,6 +30,8 @@
 //! block nothing there, and has nothing to lock. After every call that may change the app its view is made again;
 //! what then differs is drawn, by Vello's renderer on the processor, and only the rows that differ.
 //!
+//! What of this is not Android's is `oxi_view`: the view as pixels and touches.
+//!
 //! How an app looks is its own ([`Look`]); [`Plain`] is Masonry's look, for one that has none.
 //!
 //! # In the manifest
@@ -50,12 +52,7 @@
 #[cfg(any(target_os = "android", test))]
 #[cfg_attr(test, allow(dead_code))]
 mod asked;
-pub mod finger;
-mod letters;
-mod look;
 pub mod marks;
-pub mod pace;
-pub mod raster;
 mod ui;
 
 #[cfg(target_os = "android")]
@@ -68,23 +65,23 @@ mod sys;
 #[cfg(target_os = "android")]
 mod watch;
 
-use std::time::Duration;
-
 use xilem_masonry::WidgetView;
 
 #[cfg(target_os = "android")]
 pub use host::{Beside, Phone, With, start};
 #[cfg(target_os = "android")]
 pub use java::phone;
-pub use letters::Letters;
-pub use look::{Look, Plain, Scroll, Wheel};
+pub use oxi_view::{
+    Asked, Device, Fonts, Insets, LetGo, Letters, Look, Parts, Plain, Scroll, Size, Wants, Wheel,
+    finger, pace, raster,
+};
 #[doc(hidden)]
 pub use oxidroid_activity;
-pub use oxidroid_activity::input::Touch;
+pub use oxidroid_activity::input::{Input, Phase, Touch};
 pub use oxidroid_ending::{Build, Last};
 #[cfg(target_os = "android")]
 pub use sys::{now, on_load, with_activity};
-pub use ui::{Fonts, Parts, Ui, Wants};
+pub use ui::Ui;
 #[cfg(target_os = "android")]
 pub use watch::Watch;
 
@@ -163,6 +160,18 @@ pub trait App: Sized + 'static {
         Self::Look::theme(device)
     }
 
+    /// The window has come, or has another size, or is gone. For an app that lays something of its own over a part of
+    /// it, a layer for a GPU or a video (`oxidroid-layer`): the wish it leaves is done by `App::act`, and the layer
+    /// is laid again for each window, for a new one knows nothing of the last.
+    fn window(&mut self, _window: Option<Size>) {}
+
+    /// A touch, before the interface has it: whether the app keeps it, as it does one on a layer of its own. All of a
+    /// gesture goes where its first finger went, each finger of it, in the window's pixels. The view is not made
+    /// again.
+    fn touched(&mut self, _touch: &Input) -> bool {
+        false
+    }
+
     /// Where one is, in a word or two ("the list", "a call, ringing"), for the log and for the record of how the
     /// app ended. The user may send that on: words of the program's own, so nothing of theirs is in it.
     fn place(&self) -> &'static str {
@@ -212,32 +221,6 @@ pub trait App: Sized + 'static {
     fn act(&mut self, _phone: &Phone) {}
 }
 
-/// The device, as far as it shapes a screen.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub struct Device {
-    /// How far the system's bars and the display's cutout reach into the window.
-    pub insets: Insets,
-    /// The user has it in its dark mode.
-    pub dark: bool,
-    /// How large the user has its letters.
-    pub letters: Letters,
-    /// Nothing is to move.
-    pub still: bool,
-}
-
-/// How far something reaches in from the window's edges, in logical pixels.
-#[derive(Clone, Copy, Debug, Default, PartialEq)]
-pub struct Insets {
-    /// From the left.
-    pub left: f64,
-    /// From the top.
-    pub top: f64,
-    /// From the right.
-    pub right: f64,
-    /// From the bottom.
-    pub bottom: f64,
-}
-
 /// Where the system's way back leads.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum WayBack {
@@ -257,15 +240,4 @@ pub struct Led {
     pub by: f64,
     /// It came in from the right edge, not the left.
     pub right: bool,
-}
-
-/// How a finger let go what it scrolled. Of its way, down is above zero.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub struct LetGo {
-    /// How fast that goes on, in logical pixels a second; none if the finger had stopped before.
-    pub speed: f64,
-    /// How long after the finger's last move it was lifted.
-    pub after: Duration,
-    /// How far that move was from where it came down, in logical pixels.
-    pub far: f64,
 }

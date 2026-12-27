@@ -176,7 +176,7 @@ pub unsafe extern "C" fn Java_rust_android_window_OnBackAnimationCallback_00024R
             env,
             "android.window.OnBackAnimationCallback.onBackStarted",
             |env| match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_back_started(env, this, back_event),
+                Some(its) => its.on_back_started(env, this, back_event),
                 None => Err(Error::Closed(
                     "rust.android.window.OnBackAnimationCallback$Rust.onBackStarted",
                 )),
@@ -203,7 +203,7 @@ pub unsafe extern "C" fn Java_rust_android_window_OnBackAnimationCallback_00024R
             env,
             "android.window.OnBackAnimationCallback.onBackProgressed",
             |env| match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_back_progressed(env, this, back_event),
+                Some(its) => its.on_back_progressed(env, this, back_event),
                 None => Err(Error::Closed(
                     "rust.android.window.OnBackAnimationCallback$Rust.onBackProgressed",
                 )),
@@ -228,7 +228,7 @@ pub unsafe extern "C" fn Java_rust_android_window_OnBackAnimationCallback_00024R
             env,
             "android.window.OnBackAnimationCallback.onBackCancelled",
             |env| match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_back_cancelled(env, this),
+                Some(its) => its.on_back_cancelled(env, this),
                 None => Err(Error::Closed(
                     "rust.android.window.OnBackAnimationCallback$Rust.onBackCancelled",
                 )),
@@ -253,7 +253,7 @@ pub unsafe extern "C" fn Java_rust_android_window_OnBackAnimationCallback_00024R
             env,
             "android.window.OnBackAnimationCallback.onBackInvoked",
             |env| match oxidroid_jni::handle::state(env, this)? {
-                Some(s) => s.on_back_invoked(env, this),
+                Some(its) => its.on_back_invoked(env, this),
                 None => Err(Error::Closed(
                     "rust.android.window.OnBackAnimationCallback$Rust.onBackInvoked",
                 )),

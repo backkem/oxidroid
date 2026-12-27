@@ -4,7 +4,7 @@ use core::ops::Deref;
 
 use oxidroid_jni::{Class, ClassCell, Env, Error, Is, Local, Method, Object};
 
-use crate::android::view::{View, WindowInsetsController};
+use crate::android::view::{AttachedSurfaceControl, View, WindowInsetsController};
 
 /// `public abstract class android.view.Window`: the activity's window, whose decor view is the top
 /// of its views; abstract (Android's own subclass, `PhoneWindow`, is hidden).
@@ -45,6 +45,17 @@ impl Window {
         env: &mut Env<'l>,
     ) -> Result<Option<Local<'l, WindowInsetsController>>, Error<'l>> {
         static M: Method = Method::new("getInsetsController");
+        env.call::<Window, _, _>(self, &M, ())
+    }
+
+    /// `public @Nullable android.view.AttachedSurfaceControl getRootSurfaceControl()`: the window
+    /// as Android puts it on the screen: where a surface of the app's own can hang. None while the
+    /// window is not there.
+    pub fn get_root_surface_control<'l>(
+        &self,
+        env: &mut Env<'l>,
+    ) -> Result<Option<Local<'l, AttachedSurfaceControl>>, Error<'l>> {
+        static M: Method = Method::new("getRootSurfaceControl");
         env.call::<Window, _, _>(self, &M, ())
     }
 }

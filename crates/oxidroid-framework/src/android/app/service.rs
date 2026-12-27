@@ -263,7 +263,7 @@ pub unsafe extern "C" fn Java_rust_android_app_Service_00024Rust_onCreate(
     unsafe {
         let this = oxidroid_jni::native::this::<ServiceRust>(&this);
         oxidroid_jni::native::call(env, |env| match oxidroid_jni::handle::state(env, this)? {
-            Some(s) => s.on_create(env, this),
+            Some(its) => its.on_create(env, this),
             None => this.super_on_create(env),
         })
     }
@@ -286,7 +286,7 @@ pub unsafe extern "C" fn Java_rust_android_app_Service_00024Rust_onStartCommand(
         let this = oxidroid_jni::native::this::<ServiceRust>(&this);
         let intent = oxidroid_jni::native::arg::<Intent>(&intent);
         oxidroid_jni::native::call(env, |env| match oxidroid_jni::handle::state(env, this)? {
-            Some(s) => s.on_start_command(env, this, intent, flags, start_id),
+            Some(its) => its.on_start_command(env, this, intent, flags, start_id),
             None => this.super_on_start_command(env, intent, flags, start_id),
         })
     }
@@ -307,7 +307,7 @@ pub unsafe extern "C" fn Java_rust_android_app_Service_00024Rust_onBind(
         let this = oxidroid_jni::native::this::<ServiceRust>(&this);
         let intent = oxidroid_jni::native::arg::<Intent>(&intent);
         oxidroid_jni::native::object(env, |env| match oxidroid_jni::handle::state(env, this)? {
-            Some(s) => s.on_bind(env, this, intent),
+            Some(its) => its.on_bind(env, this, intent),
             None => Err(Error::Closed("rust.android.app.Service$Rust.onBind")),
         })
     }
@@ -326,7 +326,7 @@ pub unsafe extern "C" fn Java_rust_android_app_Service_00024Rust_onDestroy(
     unsafe {
         let this = oxidroid_jni::native::this::<ServiceRust>(&this);
         oxidroid_jni::native::call(env, |env| match oxidroid_jni::handle::state(env, this)? {
-            Some(s) => s.on_destroy(env, this),
+            Some(its) => its.on_destroy(env, this),
             None => this.super_on_destroy(env),
         })
     }

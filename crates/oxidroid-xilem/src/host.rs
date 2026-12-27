@@ -38,7 +38,7 @@ use crate::pace::Pace;
 use crate::raster::Way;
 use crate::watch::Watch;
 use crate::{
-    App, Build, Device, Fonts, Insets, Led, Letters, Parts, Ui, Wants, WayBack, java, sys,
+    App, Build, Device, Fonts, Insets, Led, Letters, Parts, Size, Ui, Wants, WayBack, java, sys,
 };
 
 /// The identifier the input queue answers the app thread's looper with.
@@ -469,6 +469,8 @@ struct AppThread<A: App, B> {
     window: Option<Window>,
     /// The window has shown nothing yet: all of it is to be posted.
     fresh: bool,
+    /// The window as the app was last told of it.
+    laid: Option<Size>,
     queue: Option<InputQueue>,
     device: Device,
     phone: Phone,
@@ -526,6 +528,7 @@ fn run<A: App, B: Beside<A>>(
         ui: None,
         window: None,
         fresh: true,
+        laid: None,
         queue: None,
         device: Device {
             insets: Insets::default(),
@@ -757,6 +760,7 @@ impl<A: App, B: Beside<A>> AppThread<A, B> {
                 self.window = None;
                 self.at(Step::Interface);
                 self.marks.window(false);
+                self.lay(None);
                 if let (true, Some(ui)) = (self.beside.measures(), self.ui.as_mut()) {
                     info("the run is given up: the window is gone");
                     self.beside.give_up(ui);
@@ -775,6 +779,15 @@ impl<A: App, B: Beside<A>> AppThread<A, B> {
             Command::Destroy => return false,
         }
         true
+    }
+
+    /// The app is told of the window, when it is another than the one it knows of.
+    fn lay(&mut self, window: Option<Size>) {
+        if let Some(ui) = self.ui.as_mut().filter(|_| self.laid != window) {
+            self.laid = window;
+            let wants = ui.laid(window);
+            self.act(wants);
+        }
     }
 
     fn device_changed(&mut self) {
@@ -816,6 +829,11 @@ impl<A: App, B: Beside<A>> AppThread<A, B> {
             let now = sys::now();
             marks.did(did(input), place, now);
             marks.at(Who::App, Step::Interface, now);
+            if ui.as_mut().is_some_and(|ui| ui.keeps(input)) {
+                events += 1;
+                marks.at(Who::App, Step::Events, sys::now());
+                return true;
+            }
             // A finger would change what is measured.
             if let (Some(ui), Some((touch, at)), false) = (ui.as_mut(), first(input), measuring) {
                 for place in passed {
@@ -1017,6 +1035,16 @@ impl<A: App, B: Beside<A>> AppThread<A, B> {
             // What the window shows is no longer known.
             self.fresh = true;
             log(Priority::Error, &format!("a frame not drawn: {e}"));
+        }
+        // After the frame, which is the interface's first look at the window's size.
+        if let (Some(_), Some(ui)) = (&self.window, &self.ui) {
+            let (width, height) = ui.window();
+            let scale = self.settings.scale;
+            self.lay(Some(Size {
+                width,
+                height,
+                scale,
+            }));
         }
     }
 

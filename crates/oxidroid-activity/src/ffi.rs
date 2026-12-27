@@ -79,6 +79,8 @@ enum AInputQueue {}
 enum AInputEvent {}
 enum ALooper {}
 enum AChoreographer {}
+#[cfg(feature = "timelines")]
+enum AChoreographerFrameCallbackData {}
 enum AConfiguration {}
 enum AAssetManager {}
 
@@ -147,6 +149,32 @@ unsafe extern "C" {
         callback: unsafe extern "C" fn(frame_time_nanos: i64, data: *mut c_void),
         data: *mut c_void,
     );
+
+    // android/choreographer.h, API 33.
+    #[cfg(feature = "timelines")]
+    fn AChoreographer_postVsyncCallback(
+        choreographer: *mut AChoreographer,
+        callback: unsafe extern "C" fn(*const AChoreographerFrameCallbackData, *mut c_void),
+        data: *mut c_void,
+    );
+    #[cfg(feature = "timelines")]
+    fn AChoreographerFrameCallbackData_getFrameTimeNanos(
+        data: *const AChoreographerFrameCallbackData,
+    ) -> i64;
+    #[cfg(feature = "timelines")]
+    fn AChoreographerFrameCallbackData_getFrameTimelinesLength(
+        data: *const AChoreographerFrameCallbackData,
+    ) -> usize;
+    #[cfg(feature = "timelines")]
+    fn AChoreographerFrameCallbackData_getFrameTimelineDeadlineNanos(
+        data: *const AChoreographerFrameCallbackData,
+        index: usize,
+    ) -> i64;
+    #[cfg(feature = "timelines")]
+    fn AChoreographerFrameCallbackData_getFrameTimelineExpectedPresentationTimeNanos(
+        data: *const AChoreographerFrameCallbackData,
+        index: usize,
+    ) -> i64;
 
     // android/configuration.h, API 9.
     fn AConfiguration_new() -> *mut AConfiguration;
@@ -405,6 +433,23 @@ thread_local! {
     static FRAME: Cell<Option<i64>> = const { Cell::new(None) };
 }
 
+#[cfg(feature = "timelines")]
+thread_local! {
+    /// The timelines of that frame, where it was asked for with them.
+    static TIMELINES: Cell<Vec<Timeline>> = const { Cell::new(Vec::new()) };
+}
+
+/// A way that a frame may take to the display, as Android reckons it; in ns of the monotonic clock.
+#[cfg(feature = "timelines")]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
+pub struct Timeline {
+    /// By when the frame must be handed over, drawn, to go this way.
+    pub deadline: i64,
+    /// When it is then expected on the display.
+    pub shown: i64,
+}
+
 /// The calling thread's choreographer: frame callbacks, timed to the display. Not `Send`: it is
 /// the thread's, and its callback is called there.
 pub struct Choreographer {
@@ -415,6 +460,33 @@ pub struct Choreographer {
 /// The frame callback: notes the frame's time for [`Choreographer::take_frame`].
 unsafe extern "C" fn on_frame(frame_time_nanos: i64, _data: *mut c_void) {
     FRAME.with(|frame| frame.set(Some(frame_time_nanos)));
+}
+
+/// The same, with the frame's timelines for [`Choreographer::take_timelines`].
+#[cfg(feature = "timelines")]
+unsafe extern "C" fn on_vsync(data: *const AChoreographerFrameCallbackData, _: *mut c_void) {
+    // SAFETY: Android's data, which is valid during the callback; an index is below the length it says.
+    let (at, timelines) = unsafe {
+        let timelines =
+            (0..AChoreographerFrameCallbackData_getFrameTimelinesLength(data)).map(|index| {
+                Timeline {
+                deadline: AChoreographerFrameCallbackData_getFrameTimelineDeadlineNanos(
+                    data, index,
+                ),
+                shown:
+                    AChoreographerFrameCallbackData_getFrameTimelineExpectedPresentationTimeNanos(
+                        data, index,
+                    ),
+            }
+            });
+        let timelines = timelines.collect();
+        (
+            AChoreographerFrameCallbackData_getFrameTimeNanos(data),
+            timelines,
+        )
+    };
+    FRAME.with(|frame| frame.set(Some(at)));
+    TIMELINES.with(|of| of.set(timelines));
 }
 
 impl Choreographer {
@@ -441,6 +513,26 @@ impl Choreographer {
                 std::ptr::null_mut(),
             )
         };
+    }
+
+    /// The same, and [`Choreographer::take_timelines`] gives the ways it may take.
+    #[cfg(feature = "timelines")]
+    pub fn post_frame_with_timelines(&self) {
+        // SAFETY: as in `post_frame`.
+        unsafe {
+            AChoreographer_postVsyncCallback(
+                self.choreographer.as_ptr(),
+                on_vsync,
+                std::ptr::null_mut(),
+            )
+        };
+    }
+
+    /// The timelines of the frame that [`Choreographer::take_frame`] gave, the earliest first; none if it was not asked
+    /// for with them.
+    #[cfg(feature = "timelines")]
+    pub fn take_timelines(&self) -> Vec<Timeline> {
+        TIMELINES.with(Cell::take)
     }
 
     /// The time of the frame called back for since the last take, in ns of the monotonic clock.
@@ -516,7 +608,9 @@ impl InputQueue {
         self.drain_passed(|input, _| handle(input));
     }
 
-    /// The same, with where a finger that moved was on its way, the earliest first.
+    /// The same, with where a finger that moved was on its way, the earliest first. Android says the moves of all
+    /// fingers in one event; here each is told of by itself, the gesture's first before the others, and the way of
+    /// the first alone.
     pub fn drain_passed(&mut self, mut handle: impl FnMut(&Input, &[Passed]) -> bool) {
         let mut passed = Vec::new();
         let queue = self.queue.as_ptr();
@@ -535,7 +629,11 @@ impl InputQueue {
             let input = unsafe { read_event(event) };
             // SAFETY: the same.
             unsafe { read_passed(event, &mut passed) };
-            let handled = handle(&input, &passed);
+            let mut handled = handle(&input, &passed);
+            // SAFETY: the same.
+            for other in unsafe { others_moved(event) } {
+                handled |= handle(&other, &[]);
+            }
             // SAFETY: finishes the event taken above, once.
             unsafe { AInputQueue_finishEvent(queue, event, c_int::from(handled)) };
         }
@@ -571,6 +669,31 @@ unsafe fn read_passed(event: *mut AInputEvent, passed: &mut Vec<Passed>) {
                 at: uptime(AMotionEvent_getHistoricalEventTime(event, i)),
             }));
         }
+    }
+}
+
+/// The moves of the fingers after the first, if the event is a move: [`read_event`] tells of the first.
+///
+/// # Safety
+/// `event` is an event taken from a queue and not yet finished.
+unsafe fn others_moved(event: *mut AInputEvent) -> Vec<Input> {
+    // SAFETY: per the function's contract, for every call below; each index is below the pointer count.
+    unsafe {
+        if AInputEvent_getType(event) != AINPUT_EVENT_TYPE_MOTION
+            || AMotionEvent_getAction(event) & AMOTION_EVENT_ACTION_MASK != 2
+        {
+            return Vec::new();
+        }
+        let pointers = AMotionEvent_getPointerCount(event);
+        let one = |index| Input::Touch {
+            phase: Phase::Move,
+            pointer: AMotionEvent_getPointerId(event, index),
+            pointers,
+            x: AMotionEvent_getX(event, index),
+            y: AMotionEvent_getY(event, index),
+            at: uptime(AMotionEvent_getEventTime(event)),
+        };
+        (1..pointers).map(one).collect()
     }
 }
 

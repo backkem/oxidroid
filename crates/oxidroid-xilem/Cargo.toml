@@ -19,18 +19,11 @@ missing_docs = "deny"
 [dependencies]
 oxidroid-activity = { path = "../oxidroid-activity" }
 oxidroid-ending = { path = "../oxidroid-ending" }
+# The view, its touches and its pixels, with nothing of Android in it.
+oxi-view = { path = "../oxi-view" }
 # Xilem's views on Masonry's widgets, without the desktop's window (`xilem` itself brings winit).
 xilem_masonry = "=0.5.0"
 masonry = { version = "=0.5.0", default-features = false }
-# Vello's CPU renderer behind the imaging crate, as Masonry's own tests use it.
-imaging_vello_cpu = "=0.0.3"
-# Xilem's views are handed a runtime for their tasks; in Xilem's tree already.
-tokio = { version = "1.54", default-features = false, features = ["rt"] }
-
-# Parley's, in the tree already. On Linux it looks for the system's fonts by a library of the system: when it runs, so
-# that nothing of it is wanted to build this.
-[target.'cfg(target_os = "linux")'.dependencies]
-fontique = { version = "0.12", default-features = false, features = ["fontconfig-dlopen"] }
 
 [target.'cfg(target_os = "android")'.dependencies]
 oxidroid-framework = { path = "../oxidroid-framework" }

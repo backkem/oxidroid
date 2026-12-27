@@ -1,0 +1,15 @@
+[package]
+name = "oxidroid-layer"
+description = "A layer of an app's own over a part of its activity's window: a native window for whatever draws into one, a GPU or a video, apart from what the activity draws"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+oxidroid-framework = { path = "../oxidroid-framework" }
+oxidroid-jni = { path = "../oxidroid-jni" }

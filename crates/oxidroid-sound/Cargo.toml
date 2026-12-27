@@ -1,0 +1,11 @@
+[package]
+name = "oxidroid-sound"
+description = "The phone's speaker and microphone as samples: opened for the least delay, filled and heard in a closure, opened again when headphones come or go, closed when dropped"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

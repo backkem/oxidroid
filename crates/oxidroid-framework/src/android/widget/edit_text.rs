@@ -52,4 +52,15 @@ impl EditText {
         static M: Method = Method::new("selectAll");
         env.call::<EditText, _, _>(self, &M, ())
     }
+
+    /// `public void setSelection(int start, int stop)`.
+    pub fn set_selection<'l>(
+        &self,
+        env: &mut Env<'l>,
+        start: i32,
+        stop: i32,
+    ) -> Result<(), Error<'l>> {
+        static M: Method = Method::new("setSelection");
+        env.call::<EditText, _, _>(self, &M, (start, stop))
+    }
 }

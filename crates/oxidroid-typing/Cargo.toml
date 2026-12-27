@@ -1,0 +1,15 @@
+[package]
+name = "oxidroid-typing"
+description = "Android's keyboards for an app that draws its own text: what they write, choose, compose and correct, by a text field of Android's that nobody sees"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+oxidroid-framework = { path = "../oxidroid-framework" }
+oxidroid-jni = { path = "../oxidroid-jni" }

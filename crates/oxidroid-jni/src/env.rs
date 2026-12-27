@@ -7,7 +7,7 @@ use crate::class::{
     Class, Constructor, FINAL, Field, Id, LOOKUPS, Loaded, Method, NOT_INSTANTIABLE, REACHABLE,
     Shared, c, dotted,
 };
-use crate::raw::{Jni, jint, jobject};
+use crate::raw::{JNIEnv, Jni, jint, jobject};
 use crate::refs::{raw, view};
 use crate::sig::{Args, Ret, Seal, Sig, returned};
 use crate::{Error, JClass, JString, Local, Object, Throwable, vm};
@@ -72,6 +72,17 @@ impl<'l> Env<'l> {
 
     pub(crate) fn jni(&self) -> Jni {
         self.jni
+    }
+
+    /// This thread's environment and the reference to `obj` as they are, for a function of a native library that
+    /// takes them (`ANativeWindow_fromSurface`). Both are good for as long as `call` runs, on this thread; the
+    /// reference is not `call`'s to delete, and an exception it leaves pending is met by the next call of Java.
+    pub fn lend<T: Class, R>(
+        &mut self,
+        obj: &T,
+        call: impl FnOnce(*mut JNIEnv, jobject) -> R,
+    ) -> R {
+        call(self.jni.0, raw(obj))
     }
 
     /// `Ok`, or the pending exception taken (cleared) as an error.

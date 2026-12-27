@@ -112,5 +112,8 @@
 //! }
 //! ```
 
+// A method has as many parameters as Android gave it.
+#![allow(clippy::too_many_arguments)]
+
 pub mod android;
 pub mod java;

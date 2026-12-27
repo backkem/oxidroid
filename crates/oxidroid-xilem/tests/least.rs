@@ -9,7 +9,8 @@ use masonry::layout::AsUnit;
 use masonry::peniko::{Blob, Color};
 use oxidroid_xilem::raster::Way;
 use oxidroid_xilem::{
-    App, Device, Fonts, Insets, Last, LetGo, Letters, Look, Plain, Touch, Ui, WayBack,
+    App, Device, Fonts, Input, Insets, Last, LetGo, Letters, Look, Phase, Plain, Size, Touch, Ui,
+    WayBack,
 };
 use xilem_masonry::WidgetView;
 use xilem_masonry::style::Style;
@@ -22,6 +23,10 @@ struct Least {
     wish: Option<&'static str>,
     news: u32,
     let_go: Option<LetGo>,
+    /// What it heard of its window, and of touches of its own: those whose finger came down in the window's lowest
+    /// tenth.
+    windows: Vec<Option<Size>>,
+    own: Vec<Phase>,
 }
 
 impl App for Least {
@@ -32,6 +37,8 @@ impl App for Least {
             wish: None,
             news: 0,
             let_go: None,
+            windows: Vec::new(),
+            own: Vec::new(),
         }
     }
 
@@ -50,6 +57,21 @@ impl App for Least {
 
     fn news(&mut self) {
         self.news += 1;
+    }
+
+    fn window(&mut self, window: Option<Size>) {
+        self.windows.push(window);
+    }
+
+    fn touched(&mut self, touch: &Input) -> bool {
+        let Input::Touch { phase, y, .. } = *touch else {
+            return false;
+        };
+        let own = !self.own.is_empty() || y >= 720.0;
+        if own {
+            self.own.push(phase);
+        }
+        own
     }
 
     fn let_go(&mut self, how: LetGo) {
@@ -103,6 +125,44 @@ fn a_press_leaves_its_wish_for_the_host() {
     let mut ui = least();
     assert!(tap(&mut ui, 0));
     assert_eq!(ui.take(|app| app.wish.take()), Some("share"));
+}
+
+fn finger(phase: Phase, y: f32) -> Input {
+    Input::Touch {
+        phase,
+        pointer: 0,
+        pointers: 1,
+        x: 200.0,
+        y,
+        at: Duration::ZERO,
+    }
+}
+
+/// A layer of the app's own has its touches: wherever a gesture goes, it stays with who had its first finger.
+#[test]
+fn a_gesture_is_all_the_apps_or_all_the_interfaces() {
+    let mut ui = least();
+    // Down on the interface, and dragged onto the layer: none of it is the app's.
+    assert!(!ui.keeps(&finger(Phase::Down, 100.0)));
+    assert!(!ui.keeps(&finger(Phase::Move, 750.0)));
+    assert!(!ui.keeps(&finger(Phase::Up, 750.0)));
+    // Down on the layer, and dragged off it.
+    assert!(ui.keeps(&finger(Phase::Down, 750.0)));
+    assert!(ui.keeps(&finger(Phase::Move, 100.0)));
+    assert!(ui.keeps(&finger(Phase::Up, 100.0)));
+    assert_eq!(ui.app().own, [Phase::Down, Phase::Move, Phase::Up]);
+}
+
+#[test]
+fn an_app_that_hears_of_its_window_may_leave_a_wish() {
+    let mut ui = least();
+    let size = Size {
+        width: 400,
+        height: 800,
+        scale: 2.0,
+    };
+    assert!(ui.laid(Some(size)).acted && ui.laid(None).acted);
+    assert_eq!(ui.app().windows, [Some(size), None]);
 }
 
 /// The phone does what the app wishes only when the host is told that there may be a wish: a step back and

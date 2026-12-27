@@ -42,4 +42,10 @@ impl WindowInsets {
         static M: Method = Method::new("getInsets");
         env.call::<WindowInsets, _, _>(self, &M, (type_mask,))
     }
+
+    /// `public boolean isVisible(int typeMask)`.
+    pub fn is_visible<'l>(&self, env: &mut Env<'l>, type_mask: i32) -> Result<bool, Error<'l>> {
+        static M: Method = Method::new("isVisible");
+        env.call::<WindowInsets, _, _>(self, &M, (type_mask,))
+    }
 }

@@ -1,6 +1,6 @@
 [package]
 name = "oxidroid-ending"
-description = "How an Android app last ended, told at its next start: its panics kept, and what Android says of its processes"
+description = "How an app last ended, told at its next start: its panics kept, and on Android what the system says of its processes"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
