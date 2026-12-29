@@ -1,0 +1,16 @@
+[package]
+name = "oxidroid-first-stage"
+description = "The first program of the emulated phone: makes the file systems and devices that Android expects, and becomes Android's own init"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "first-stage"
+path = "src/main.rs"
+test = false

@@ -99,6 +99,41 @@ cargo oxidroid sign counter.apk --key mine.pem --out counter-signed.apk
 Apps run on 64-bit ARM devices with Android 11 (API 30) or later. Apps with a Xilem screen need Android 14 (API 34) or
 later.
 
+## Without a phone
+
+You can also try an app on an emulated phone on your PC: the real Android 17, from Android's own open source build, running
+on [wasmshim](https://github.com/backkem/wasmshim). No SDK, no virtual machine, no account.
+
+```sh
+rustup target add aarch64-unknown-linux-musl
+cargo install --locked wasm-tools
+git clone https://github.com/backkem/wasmshim ../wasmshim
+cargo oxidroid wasmshim ../wasmshim
+cargo oxidroid phone aosp_cf_arm64_only_phone-img-17174557.zip --save
+cargo oxidroid run -p counter --script examples/counter/day.txt
+```
+
+You download the Android image (1.3 GB) yourself, from the page that
+[docs/test-ground-licences.md](docs/test-ground-licences.md) links to. Read that page before you do. It also says why you
+shouldn't pass on the image, or anything made from it.
+
+`run` builds the app, installs it, starts it and then follows the script, line by line. Let a script `wait` a second before
+its first picture, as an app may draw a little after it has started. The pictures go to `target/pictures`, with what the
+app wrote to Android's log. It fails if your app crashes. Every run starts from the same saved phone, so nothing is left over
+from the last one. If there is none yet, `run` saves one first.
+
+**It is slow.** Everything is computed by your processor, the graphics too. On a PC with 24 threads it took:
+
+| | Time | Memory |
+|---|---|---|
+| Building wasmshim, once (`wasmshim`) | 6 minutes | 5 GB |
+| Making the phone and saving it, once (`phone --save`) | half an hour | 2.5 GB |
+| Installing and starting an app, from the saved phone | 3 minutes | 3.5 GB |
+| The whole example, with its three pictures | 8 minutes | 3.5 GB |
+
+It takes about 5 GB of disk space in `target`, besides the image. There is no sound, camera or network yet, and no window to
+watch: you only see the pictures. For how an app feels, you still need a phone.
+
 ## What's inside
 
 | Crate | What it does |
@@ -118,6 +153,8 @@ later.
 | `oxidroid-link` | Creates the Android libraries that Rust links against, from lists of their functions |
 | `oxidroid-apk` | Writes the manifest, resources, zip and signature |
 | `oxidroid-dex` | Writes the few classes Android insists on, directly as DEX |
+| `oxidroid-ground` | Runs an app on an emulated phone on your PC, and is what `cargo oxidroid` starts |
+| `oxidroid-first-stage` | The emulated phone's first program, which hands over to Android |
 
 `cargo doc --no-deps --open` has the details of each. Every crate except `oxidroid-xilem` and `oxi-view` also works with
 Rust 1.98.

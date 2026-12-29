@@ -131,8 +131,29 @@ made here, and `apksigner` finds the signatures good.
 | Android's binary XML, resource table and string pool | `oxidroid-apk` | the structures and comments of `libs/androidfw/include/androidfw/ResourceTypes.h` (`platform/frameworks/base` `008444ab4b0b`, SHA-256 `ef2f3bdcfb0da9a8f95c70bcc0a32f91ae1d476e8166fa194c9d76a5078439ce`), read at the tag above; Apache 2.0, at its head |
 | The signature's schemes 2 and 3 | `oxidroid-apk` | `https://source.android.com/docs/security/features/apksigning`, its pages `v2` and `v3`; Apache 2.0: `https://source.android.com/license`. The attribute that guards scheme 2 against having scheme 3 taken out (`0xbeeff00d`) is as `apksigner` writes it |
 | Zip | `oxidroid-apk` | PKWARE's `APPNOTE.TXT`; the padding's extra field (`0xd935`) is as `zipalign` writes it |
+| Zip and its Zip64, one entry read | `oxidroid-ground` | the same `APPNOTE.TXT` |
+| Android's sparse image, read | `oxidroid-ground` | the structures and comments of `libsparse/sparse_format.h` (`platform/system/core`); Apache 2.0, at its head |
+| The table of logical partitions, read | `oxidroid-ground` | the structures and comments of `fs_mgr/liblp/include/liblp/metadata_format.h` (the same project); Apache 2.0, at its head |
+| Tar, with the records of `pax` | `oxidroid-ground` | POSIX.1-2017, `pax`; the name of the record for an extended attribute (`SCHILY.xattr`) is as GNU tar and `star` write it |
+| Base 64, read | `oxidroid-ground` | RFC 4648 |
 | PKCS#12, a key's store | `oxidroid-apk` | RFC 7292, and RFC 5652 for the encrypted part |
 | DEX, version 035 to 037 | `oxidroid-dex` | "Dalvik executable format" and "Dalvik bytecode" at `https://source.android.com/docs/core/runtime`; Apache 2.0: `https://source.android.com/license`. Its digests: RFC 1950 and FIPS 180-4 |
+
+## For a run on the test ground alone
+
+Neither an app nor what builds one holds any of this. [`docs/test-ground-licences.md`](docs/test-ground-licences.md) says of each part who
+fetches it, and under which licence it is given out.
+
+- **wasmshim**, at a commit that `crates/oxidroid-ground/Cargo.toml` names: its reader of EROFS is linked into `oxidroid-ground`, and into no
+  app. MIT or Apache 2.0. The phone runs on a wasmshim that its user fetches.
+- **An image of Android**, fetched by its user. Nothing of it is here. `crates/oxidroid-ground/data/set.txt` names the files that
+  are taken from it: facts, found by booting it and adding what it asked for.
+- **What the phone is told of its hardware** (`crates/oxidroid-ground/src/machine.rs`, `src/image/own.rs`): properties by name and value, as the image's
+  own settings read them, and the process groups its kernel does without, by name and place, in the form of the image's own
+  `system/etc/cgroups.json`. Facts.
+- **What the first program mounts, and in which order** (`crates/oxidroid-first-stage`): what the first stage of Android's `init` does before it
+  mounts its partitions, `init/first_stage_init.cpp` of `platform/system/core`; Apache 2.0, at its head. Facts: names, options and numbers. The
+  code is our own.
 
 ## Every other file in the repository
 
@@ -172,3 +193,5 @@ refuses one that is not here, and a line here without its file.
 | `crates/oxi-view/tests/record/record.txt` | written here, by the test beside it: which rows two small apps drew, when, and sums of their pixels |
 | `crates/oxidroid-xilem/tests/fonts/LICENSE.txt` | the font's licence, the Apache License 2.0 |
 | `crates/oxidroid-xilem/tests/fonts/Roboto-Regular.ttf` | "A font, for tests", above |
+| `crates/oxidroid-ground/data/set.txt` | written here: which files of an Android image the emulated phone is made of |
+| `examples/counter/day.txt` | written here: what happens to the example on the emulated phone |

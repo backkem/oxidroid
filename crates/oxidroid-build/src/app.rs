@@ -51,6 +51,8 @@ pub struct Settings {
 pub struct Made {
     /// The APK.
     pub apk: Vec<u8>,
+    /// The app's name on a phone: `package` in its manifest.
+    pub package: String,
     /// The app's library with all its names, which the one in the APK is without: what reads the trace of a crash. The
     /// two have one build id.
     pub library: Vec<u8>,
@@ -260,6 +262,7 @@ impl App {
         }
         Ok(Made {
             apk,
+            package: about.package.clone(),
             library: whole,
             checked,
         })

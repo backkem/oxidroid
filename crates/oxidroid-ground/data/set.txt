@@ -1,0 +1,202 @@
+# What of an Android image the phone is made of: every name is a file's or a directory's in the image, by its place on the phone.
+#
+#   /a/directory/      with all that is in it
+#   /a/file            alone; a link stays a link
+#   = /a/directory     without what is in it, and made if the image has none: something is mounted there
+#
+# It was found by booting Android 17 (build 17174557) and adding what it asked for, so what is left out is what nothing asked for:
+# the tools of a developer's shell, the parts of a real phone's radio, and the programs that format a disk.
+
+# Where something is mounted, or where Android looks for something that this phone has not.
+= /apex
+= /bootstrap-apex
+= /config
+= /data
+= /data_mirror
+= /debug_ramdisk
+= /dev
+= /linkerconfig
+= /metadata
+= /mnt
+= /odm_dlkm
+= /oem
+= /postinstall
+= /second_stage_resources
+= /storage
+= /tmp
+
+# The names at the root that lead elsewhere, and what the first program sets for all others.
+/bin
+/etc
+/init.environ.rc
+/system/system_ext
+
+# The system: its modules, its libraries, the framework with its code made ready, the apps it comes with.
+/system/apex/
+/system/app/
+/system/bin/bootstrap/
+/system/build.prop
+/system/etc/
+/system/fonts/
+/system/framework/
+/system/lib64/
+/system/priv-app/
+/system/usr/
+
+# Its programs: what `init` starts, what those start, and what is typed to the phone.
+/system/bin/aconfigd-system
+/system/bin/am
+/system/bin/apexd
+/system/bin/app_process64
+/system/bin/audioserver
+/system/bin/bootanimation
+/system/bin/bootstat
+/system/bin/bpfloader
+/system/bin/casefolding_remover
+/system/bin/clean_scratch_files
+/system/bin/cmd
+/system/bin/credstore
+/system/bin/dumpsys
+/system/bin/extra_free_kbytes.sh
+/system/bin/flags_health_check
+/system/bin/gatekeeperd
+/system/bin/getprop
+/system/bin/gpuservice
+/system/bin/gsid
+/system/bin/hw/android.system.suspend-service
+/system/bin/idmap2d
+/system/bin/incidentd
+/system/bin/init
+/system/bin/installd
+/system/bin/ip
+/system/bin/ip6tables
+/system/bin/ip6tables-restore
+/system/bin/iptables
+/system/bin/iptables-restore
+/system/bin/kcmdlinectrl
+/system/bin/kcmdlinemodprobe
+/system/bin/keystore2
+/system/bin/linker64
+/system/bin/lmkd
+/system/bin/logcat
+/system/bin/logd
+/system/bin/mediaextractor
+/system/bin/mediametrics
+/system/bin/mediaserver
+/system/bin/misctrl
+/system/bin/mmd
+/system/bin/modprobe
+/system/bin/netd
+/system/bin/odsign
+/system/bin/pm
+/system/bin/pmgd
+/system/bin/prng_seeder
+/system/bin/reboot
+/system/bin/recovery-persist
+/system/bin/recovery-refresh
+/system/bin/remount
+/system/bin/rm
+/system/bin/screencap
+/system/bin/secilc
+/system/bin/service
+/system/bin/servicemanager
+/system/bin/sh
+/system/bin/storaged
+/system/bin/surfaceflinger
+/system/bin/timeout
+/system/bin/tombstoned
+/system/bin/toolbox
+/system/bin/toybox
+/system/bin/ueventd
+/system/bin/usbd
+/system/bin/vdc
+/system/bin/vold
+/system/bin/vold_prepare_subdirs
+/system/bin/wm
+/system/xbin/su
+
+# What a maker adds to the system, and the product's apps and settings.
+/system_ext/app/
+/system_ext/etc/
+/system_ext/framework/
+/system_ext/priv-app/
+/system_ext/apex/com.android.compos.apex
+/system_ext/bin/hw/android.hardware.audio.parameter_parser.example_service
+/system_ext/bin/hw/android.hidl.allocator@1.0-service
+/system_ext/bin/hwservicemanager
+/product/app/
+/product/etc/
+/product/overlay/
+/product/priv-app/
+/product/lib64/libjni_eglfence.so
+/product/lib64/libjni_filtershow_filters.so
+/product/lib64/libjni_jpegstream.so
+/product/lib64/libjni_jpegutil.so
+/product/lib64/libjni_latinime.so
+/product/lib64/libjni_tinyplanet.so
+
+# The hardware's half: of the virtual phone's own programs those that work without its host. No camera, no Bluetooth, no radio.
+/vendor/apex/com.android.hardware.audio.apex
+/vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
+/vendor/apex/com.android.hardware.graphics.composer.drm_hwcomposer.apex
+/vendor/apex/com.android.hardware.keymint.rust_nonsecure.apex
+/vendor/apex/com.android.hardware.npu.cf.apex
+/vendor/apex/com.android.hardware.power.apex
+/vendor/apex/com.google.cf.gralloc.apex
+/vendor/apex/com.google.cf.health.apex
+/vendor/apex/com.google.cf.vulkan.pastel.apex
+/vendor/bin/hw/android.hardware.biometrics.face-service.default
+/vendor/bin/hw/android.hardware.biometrics.fingerprint-service.default
+/vendor/bin/hw/android.hardware.motioncontext-service.default
+/vendor/bin/hw/android.hardware.sensors-service.multihal
+/vendor/bin/modprobe
+/vendor/build.prop
+/vendor/etc/init/
+/vendor/etc/permissions/
+/vendor/etc/selinux/
+/vendor/etc/sensors/
+/vendor/etc/vintf/
+/vendor/overlay/
+/vendor/etc/audio_effects_config.xml
+/vendor/etc/audio_policy_configuration.xml
+/vendor/etc/audio_policy_volumes.xml
+/vendor/etc/bluetooth_with_le_audio_policy_configuration_7_0.xml
+/vendor/etc/default_volume_tables.xml
+/vendor/etc/dma_heap.json
+/vendor/etc/linker.config.pb
+/vendor/etc/primary_audio_policy_configuration.xml
+/vendor/etc/r_submix_audio_policy_configuration.xml
+/vendor/etc/surround_sound_configuration_5_0.xml
+/vendor/etc/ueventd.rc
+/vendor/etc/usb_audio_policy_configuration.xml
+/vendor/lib64/android.hardware.common-V2-ndk.so
+/vendor/lib64/android.hardware.common.fmq-V1-ndk.so
+/vendor/lib64/android.hardware.graphics.allocator-V2-ndk.so
+/vendor/lib64/android.hardware.graphics.common-V7-ndk.so
+/vendor/lib64/android.hardware.graphics.common@1.0.so
+/vendor/lib64/android.hardware.graphics.common@1.1.so
+/vendor/lib64/android.hardware.graphics.common@1.2.so
+/vendor/lib64/android.hardware.graphics.mapper@4.0.so
+/vendor/lib64/android.hardware.motioncontext-V1-ndk.so
+/vendor/lib64/android.hardware.sensors-V3-ndk.so
+/vendor/lib64/android.hardware.sensors@1.0.so
+/vendor/lib64/android.hardware.sensors@2.0-ScopedWakelock.so
+/vendor/lib64/android.hardware.sensors@2.0.so
+/vendor/lib64/android.hardware.sensors@2.1.so
+/vendor/lib64/android.system.suspend-V1-ndk.so
+/vendor/lib64/hw/mapper.minigbm.so
+/vendor/lib64/libaconfig_storage_read_api_cc.so
+/vendor/lib64/libbase.so
+/vendor/lib64/libc++.so
+/vendor/lib64/libcutils.so
+/vendor/lib64/libdmabufheap.so
+/vendor/lib64/libdrm.so
+/vendor/lib64/libfmq.so
+/vendor/lib64/libgralloctypes.so
+/vendor/lib64/libhidlbase.so
+/vendor/lib64/libminigbm_gralloc.so
+/vendor/lib64/libpower.so
+/vendor/lib64/libutils.so
+/vendor/lib64/server_configurable_flags.so
+/odm/etc/build.prop
+/odm/etc/selinux/

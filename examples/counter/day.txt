@@ -1,0 +1,13 @@
+# What happens to the counter on the emulated phone: `cargo oxidroid run -p counter --script examples/counter/day.txt`.
+# The screen has 720 by 1280 pixels, and the button is a little below its middle.
+wait 1000
+picture nothing-yet
+tap 360 708
+tap 360 708
+wait 500
+picture two
+key home
+wait 300
+start
+wait 1000
+picture still-two

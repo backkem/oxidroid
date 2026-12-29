@@ -1,4 +1,4 @@
 [alias]
-# An app, built, signed and checked: `cargo oxidroid build -p hello`.
-oxidroid = "run --quiet --package oxidroid-build --"
+# An app, built, signed and checked: `cargo oxidroid build -p hello`. And run: `cargo oxidroid run -p counter`.
+oxidroid = "run --quiet --package oxidroid-ground --"
 xtask = "run --quiet --package xtask --"

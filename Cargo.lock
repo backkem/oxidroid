@@ -1217,10 +1217,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "oxidroid-first-stage"
+version = "0.1.0"
+
+[[package]]
 name = "oxidroid-framework"
 version = "0.1.0"
 dependencies = [
  "oxidroid-jni",
+]
+
+[[package]]
+name = "oxidroid-ground"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "oxidroid-build",
+ "sha2",
+ "wasmshim-linux-erofs",
 ]
 
 [[package]]
@@ -2367,6 +2381,11 @@ checksum = "3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e"
 dependencies = [
  "unicode-ident",
 ]
+
+[[package]]
+name = "wasmshim-linux-erofs"
+version = "0.0.0"
+source = "git+https://github.com/backkem/wasmshim?rev=d7523e71511a7eae1317e04ec915e08cf29f038c#d7523e71511a7eae1317e04ec915e08cf29f038c"
 
 [[package]]
 name = "web-time"

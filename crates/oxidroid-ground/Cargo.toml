@@ -1,0 +1,21 @@
+[package]
+name = "oxidroid-ground"
+description = "Runs an Android app on an emulated phone on this machine: makes the phone from an image of Android's own open source build, and starts apps on it"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"
+
+[dependencies]
+oxidroid-build = { path = "../oxidroid-build" }
+# What a zip's entry is packed by: the image comes in one.
+flate2 = "1.1"
+# Whether the image is the one that was tried.
+sha2 = { version = "0.11.1", default-features = false }
+# Reads the file system of Android's partitions, EROFS. From wasmshim, which runs the phone too.
+wasmshim-linux-erofs = { git = "https://github.com/backkem/wasmshim", rev = "d7523e71511a7eae1317e04ec915e08cf29f038c" }
