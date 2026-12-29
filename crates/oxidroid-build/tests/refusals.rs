@@ -5,7 +5,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, PoisonError};
 
-use oxidroid_build::{App, Made, Settings, check, key, make_key, updates};
+use oxidroid_build::{App, Made, Settings, check, key, make_key, sign_again, updates};
 use oxidroid_link::built::Built;
 
 const MANIFEST: &str = r#"<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.small">
@@ -210,4 +210,23 @@ fn a_key_that_does_not_open_or_is_another() {
     let why = updates(&made.apk, &other).unwrap_err().to_string();
     assert!(why.starts_with("signed by another key"), "{why}");
     assert!(make_key(&dir.join("other.pem"), "Other").is_err());
+}
+
+#[test]
+fn another_key_signs_what_was_built_without_it() {
+    let dir = package("again", MANIFEST, LIBRARY);
+    let here = build(&dir).unwrap();
+    fs::remove_file(dir.join("key.pem")).unwrap();
+    let there = build(&dir).unwrap();
+    assert_ne!(here.apk, there.apk);
+
+    let key = key(&dir.join("key.pem"), None).unwrap();
+    let (again, checked) = sign_again(&here.apk, &key).unwrap();
+    assert_eq!(again, there.apk);
+    assert_eq!(checked.fingerprint, key.fingerprint());
+
+    let mut other = here.apk;
+    let at = other.len() / 2;
+    other[at] ^= 1;
+    assert!(sign_again(&other, &key).is_err());
 }

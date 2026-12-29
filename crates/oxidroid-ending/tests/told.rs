@@ -3,7 +3,7 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use oxidroid_ending::{Build, End, Reason, keep, stood_still, tell, tombstone, went_on};
+use oxidroid_ending::{Build, End, Reason, keep, says, stood_still, tell, tombstone, went_on};
 
 const BUILD: Build = Build {
     name: "Look",
@@ -189,6 +189,10 @@ fn a_run_that_panics() {
         return;
     };
     keep(Path::new(&dir), BUILD);
+    if let Ok(words) = std::env::var("ENDING_SAYS") {
+        says("which way is not known yet");
+        says(&words);
+    }
     for i in 0..std::env::var("ENDING_STOOD").map_or(0, |n| n.parse().unwrap_or(0)) {
         stood_still(&format!("for the {i}th time"));
         if i == 0 {
@@ -211,6 +215,7 @@ fn a_panic_is_kept_for_the_next_start() {
             .args(["--exact", "a_run_that_panics"])
             .env("ENDING_DIR", &dir)
             .env("ENDING_WORDS", words)
+            .env("ENDING_SAYS", format!("by the way of {words:?}"))
             .output();
         assert!(ran.expect("a process").status.success());
     };
@@ -219,10 +224,16 @@ fn a_panic_is_kept_for_the_next_start() {
     run("");
     let last = tell(&dir, BUILD, &[], &[]).expect("told");
     assert_eq!(last.line, "Look stopped last time: a panic.");
-    for part in ["thread raster", "tests/told.rs", "out of the ordinary"] {
+    for part in [
+        "thread raster",
+        "tests/told.rs",
+        "out of the ordinary",
+        "The run before said: by the way of \"out",
+    ] {
         let text = last.text.replace('\\', "/");
         assert!(text.contains(part), "{part} in {text}");
     }
+    assert!(!last.text.contains("not known yet"), "{}", last.text);
     run("");
     assert_eq!(tell(&dir, BUILD, &[], &[]), None);
 }

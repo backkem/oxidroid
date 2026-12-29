@@ -387,6 +387,7 @@ class android.app.AlertDialog.Builder
   member setView(android.view.View view)
   member setPositiveButton(CharSequence text, android.content.DialogInterface.OnClickListener listener)
   member setNegativeButton(CharSequence text, android.content.DialogInterface.OnClickListener listener)
+  member setCancelable(boolean cancelable)
   member create()
 
 identity android.content.DialogInterface

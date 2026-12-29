@@ -99,6 +99,16 @@ impl AlertDialogBuilder {
         env.call::<AlertDialogBuilder, _, _>(self, &M, (text, listener))
     }
 
+    /// `public android.app.AlertDialog.Builder setCancelable(boolean cancelable)`.
+    pub fn set_cancelable<'l>(
+        &self,
+        env: &mut Env<'l>,
+        cancelable: bool,
+    ) -> Result<Option<Local<'l, AlertDialogBuilder>>, Error<'l>> {
+        static M: Method = Method::new("setCancelable");
+        env.call::<AlertDialogBuilder, _, _>(self, &M, (cancelable,))
+    }
+
     /// `public android.app.AlertDialog create()`.
     pub fn create<'l>(
         &self,

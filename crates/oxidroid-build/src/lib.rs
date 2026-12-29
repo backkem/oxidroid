@@ -25,6 +25,7 @@
 //! 6. [`check`], over what came out.
 //!
 //! The same sources and the same key give the same APK, byte for byte, as far as rustc gives the same library.
+//! [`sign_again`] puts another key's signature on it, where that key is and the sources are not.
 //!
 //! The program of the same name does this from the command line.
 
@@ -36,6 +37,6 @@ mod library;
 mod notices;
 
 pub use app::{App, Made, Settings};
-pub use check::{Checked, check};
+pub use check::{Checked, check, sign_again};
 pub use error::Error;
 pub use keys::{key, key_of_this_machine, make_key, updates};

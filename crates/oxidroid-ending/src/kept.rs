@@ -15,6 +15,8 @@ type Kept = (&'static str, &'static str);
 pub(crate) const PANIC: Kept = ("ending-panic.txt", "ending-panic-before.txt");
 /// The times it stood still.
 pub(crate) const STOOD: Kept = ("ending-stood.txt", "ending-stood-before.txt");
+/// What it said of itself.
+pub(crate) const SAID: Kept = ("ending-said.txt", "ending-said-before.txt");
 /// How many of one run are kept: an app that stands still again and again fills no phone.
 const MOST: usize = 20;
 /// Before a line that says it went on.
@@ -47,7 +49,9 @@ impl fmt::Display for Build {
 /// Called again (each time Android makes the activity) it does nothing more.
 pub fn keep(dir: &Path, build: Build) {
     RUN.get_or_init(|| {
-        for (now, before) in [PANIC, STOOD] {
+        // Of the run before this one alone, which may have said nothing.
+        let _ = std::fs::remove_file(dir.join(SAID.1));
+        for (now, before) in [PANIC, STOOD, SAID] {
             let _ = std::fs::rename(dir.join(now), dir.join(before));
         }
         let file: PathBuf = dir.join(PANIC.0);
@@ -66,6 +70,15 @@ pub fn keep(dir: &Path, build: Build) {
         }));
         (dir.to_owned(), build)
     });
+}
+
+/// What this run is like, for whoever reads how it ended: a way it had to choose on this phone. Told with an ending of this run and
+/// never by itself. The words take the place of those before them; nothing before [`keep`].
+pub fn says(words: &str) {
+    if let Some((dir, _)) = RUN.get() {
+        // Not written: the text lacks it.
+        let _ = std::fs::write(dir.join(SAID.0), words);
+    }
 }
 
 /// The app found that it stands still, or did: `words` say what it knows of it. Kept to be

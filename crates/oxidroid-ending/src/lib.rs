@@ -1,7 +1,7 @@
 //! How an app last ended, for a user who has no debugger: a panic kept in a file before the
 //! process is gone, and at the next start what Android itself says of how the app's processes
 //! ended, with the stacks of a native fault. An app that finds it stood still says so too
-//! ([`stood_still`], [`went_on`]). It makes a line for the screen and a text to be sent;
+//! ([`stood_still`], [`went_on`]), and what its run is like ([`says`]). It makes a line for the screen and a text to be sent;
 //! showing the one and sending the other are the app's, and nothing leaves the phone by itself.
 //!
 //! An app calls [`keep`] once its directory is known, and `last` (on Android) on a thread that has
@@ -24,7 +24,7 @@ use std::path::Path;
 #[cfg(target_os = "android")]
 pub use ask::last;
 pub use end::{End, Reason};
-pub use kept::{Build, keep, stood_still, went_on};
+pub use kept::{Build, keep, says, stood_still, went_on};
 pub use tombstone::tombstone;
 
 /// The file that says up to when the endings were told.
@@ -79,6 +79,9 @@ pub fn tell(dir: &Path, build: Build, facts: &[String], ends: &[End]) -> Option<
     for fact in facts {
         text.push_str(fact);
         text.push('\n');
+    }
+    if let Some(said) = kept::take(dir, kept::SAID) {
+        text.push_str(&format!("The run before said: {}\n", said.trim_end()));
     }
     if let Some(panic) = panic {
         text.push_str("\nThe panic it kept:\n");

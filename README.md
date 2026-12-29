@@ -87,6 +87,13 @@ cargo oxidroid build -p counter --key mine.pem --out counter.apk
 cargo oxidroid check counter.apk
 ```
 
+The key doesn't have to be where the app is built, for example on a build server. Build there with the test key, and sign
+where your key is. You get the same bytes as if you had built with it:
+
+```sh
+cargo oxidroid sign counter.apk --key mine.pem --out counter-signed.apk
+```
+
 ### What it runs on
 
 Apps run on 64-bit ARM devices with Android 11 (API 30) or later. Apps with a Xilem screen need Android 14 (API 34) or

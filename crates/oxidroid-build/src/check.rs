@@ -2,7 +2,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use oxidroid_apk::{Signed, read};
+use oxidroid_apk::{Entry, Key, Signed, read, sign, write};
 use oxidroid_link::LIBRARIES;
 use oxidroid_link::built::Built;
 
@@ -70,6 +70,30 @@ pub fn check(apk: &[u8]) -> Result<Checked, Error> {
     }
     notices::check(&with)?;
     Ok(checked)
+}
+
+/// `apk`, which this crate built, signed with `key` in the place of whoever signed it: the same bytes as if it had been
+/// built with that key. So the key of an app need never be where the app is built. The APK is checked as it came and as
+/// it goes.
+///
+/// # Errors
+/// It does not pass [`check`], or the key cannot sign.
+pub fn sign_again(apk: &[u8], key: &Key) -> Result<(Vec<u8>, Checked), Error> {
+    check(apk)?;
+    let entries = read(apk)?;
+    let entries: Vec<Entry> = entries
+        .iter()
+        .map(|entry| Entry {
+            name: entry.name,
+            data: entry.data,
+        })
+        .collect();
+    let signed = sign(&write(&entries)?, key)?;
+    let checked = check(&signed)?;
+    if checked.fingerprint != key.fingerprint() {
+        return Err(Error::new("signed with another key than was given"));
+    }
+    Ok((signed, checked))
 }
 
 /// What `file` says of itself, once it is found to be a library that Android loads.

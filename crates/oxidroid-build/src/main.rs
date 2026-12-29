@@ -5,12 +5,13 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use oxidroid_build::{
-    App, Checked, Error, Settings, check, key, key_of_this_machine, make_key, updates,
+    App, Checked, Error, Settings, check, key, key_of_this_machine, make_key, sign_again, updates,
 };
 
 const USAGE: &str = "\
 usage: oxidroid-build build [--manifest-path FILE] [-p PACKAGE] [--key FILE] [--out FILE] [--debug]
                             [-- CARGO'S OWN ...]
+       oxidroid-build sign APK --key FILE --out FILE
        oxidroid-build check APK
        oxidroid-build key new FILE NAME
        oxidroid-build key show FILE
@@ -19,6 +20,8 @@ build  builds the app, signs it and checks it. Without --key it is signed with a
        good for trying it and for nothing else. An APK that is there already is
        written over only if it was signed by the same key. Beside it goes its library with all its names,
        which reads the trace of a crash; the one in the APK is without them.
+sign   signs an APK that `build` made with another key, in the place of the one it has: for a key that is kept
+       elsewhere than where the app is built. The bytes are those that `build` with that key gives.
 check  looks an APK over that `build` made.
 key    makes a key and its certificate, for NAME; or says whose a key is.
 
@@ -32,6 +35,9 @@ fn main() -> ExitCode {
             Some(asked) => asked.build().map_err(|e| e.to_string()),
             None => Err(USAGE.to_owned()),
         },
+        ["sign", apk, "--key", file, "--out", out] => {
+            signed(Path::new(apk), Path::new(file), Path::new(out)).map_err(|e| e.to_string())
+        }
         ["check", apk] => fs::read(apk)
             .map_err(|e| format!("{apk}: {e}"))
             .and_then(|bytes| check(&bytes).map_err(|e| format!("{apk}: {e}")))
@@ -58,6 +64,20 @@ fn main() -> ExitCode {
 
 fn password() -> Option<String> {
     std::env::var("OXIDROID_KEY_PASSWORD").ok()
+}
+
+/// Signs the APK `apk` with the key in `file`, and writes it to `out`.
+fn signed(apk: &Path, file: &Path, out: &Path) -> Result<(), Error> {
+    let key = key(file, password().as_deref())?;
+    let bytes = fs::read(apk).map_err(|e| Error::at(apk, e))?;
+    if let Ok(before) = fs::read(out) {
+        updates(&before, &key).map_err(|e| Error::at(out, e))?;
+    }
+    let (bytes, checked) = sign_again(&bytes, &key).map_err(|e| Error::at(apk, e))?;
+    fs::write(out, &bytes).map_err(|e| Error::at(out, e))?;
+    say(&checked);
+    println!("{}: {} bytes", out.display(), bytes.len());
+    Ok(())
 }
 
 /// What `build` was asked for.

@@ -151,6 +151,10 @@ class android/app/AlertDialog$Builder class 34-or-before
   member create()Landroid/app/AlertDialog; 34-or-before
     modifiers public
     returns Landroid/app/AlertDialog;
+  member setCancelable(Z)Landroid/app/AlertDialog$Builder; 34-or-before
+    modifiers public
+    returns Landroid/app/AlertDialog$Builder;
+    param Z
   member setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder; 34-or-before
     modifiers public
     returns Landroid/app/AlertDialog$Builder;

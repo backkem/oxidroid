@@ -78,7 +78,7 @@ pub use oxi_view::{
 #[doc(hidden)]
 pub use oxidroid_activity;
 pub use oxidroid_activity::input::{Input, Phase, Touch};
-pub use oxidroid_ending::{Build, Last};
+pub use oxidroid_ending::{Build, Last, says};
 #[cfg(target_os = "android")]
 pub use sys::{now, on_load, with_activity};
 pub use ui::Ui;
